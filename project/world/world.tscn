@@ -19,7 +19,6 @@ mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1916297761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
-visible = false
 shape = SubResource("BoxShape3D_qr8yy")
 
 [node name="Block" type="StaticBody3D" parent="." unique_id=1757461681]
@@ -31,7 +30,6 @@ mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Block" unique_id=796481948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
-visible = false
 shape = SubResource("BoxShape3D_qr8yy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1938607050]

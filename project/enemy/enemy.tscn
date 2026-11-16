@@ -3,21 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://ejrho7oqbrb4" path="res://enemy/Paper_Goomba.png" id="1_2mvqj"]
 [ext_resource type="Script" uid="uid://b143ko3waf1im" path="res://enemy/enemy.gd" id="1_ofsxj"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_scxef"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ofsxj"]
-albedo_texture = ExtResource("1_2mvqj")
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
 size = Vector3(1.199585, 1, 0.41204834)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_ofsxj")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=335316870]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0.3, 0)
-mesh = SubResource("PlaneMesh_scxef")
-surface_material_override/0 = SubResource("StandardMaterial3D_ofsxj")
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=984655672]
+transform = Transform3D(0.24908632, 0.02135423, 0, -0.02135423, 0.24908632, 0, 0, 0, 0.25, 0, 0.27066854, 0)
+texture = ExtResource("1_2mvqj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.0063354503, 0.3, 0.006)
