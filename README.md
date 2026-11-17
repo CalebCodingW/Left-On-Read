@@ -4,6 +4,9 @@ A 3D game inspiried by Paper Mario and Bug Fables by Caleb Wilson
 
 ## Controls:
 
+WASD = MOVE
+SPACEBAR = JUMP
+
 
 ## Assets and Credits
 
