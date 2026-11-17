@@ -19,3 +19,12 @@ mesh = SubResource("BoxMesh_oyive")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1670371184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
 shape = SubResource("BoxShape3D_r5c1i")
+
+[node name="PlayerSpot" type="Marker3D" parent="." unique_id=375110981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
+
+[node name="EnemySpot" type="Marker3D" parent="." unique_id=161583992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, 0)
+
+[node name="StageCamera" type="Camera3D" parent="." unique_id=2105641484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6531955, 4.6852646)

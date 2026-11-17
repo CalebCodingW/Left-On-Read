@@ -10,9 +10,10 @@ size = Vector3(1.1035156, 1.0383301, 0.35482788)
 script = ExtResource("1_rkbax")
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=909614090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0, 0, 1, 0, 0.457, 0)
 flip_h = true
 pixel_size = 0.0012
+shaded = true
 texture = ExtResource("2_ebx5c")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=473443194]
