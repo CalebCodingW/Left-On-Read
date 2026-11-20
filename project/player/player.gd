@@ -1,9 +1,9 @@
 class_name Player
 extends CharacterBody3D
 
-const SPEED := 5.0
+const SPEED := 4.0
 const JUMP_VELOCITY := 3.5
-const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
+const FLIP_SPEED_DEGREES_PER_SECOND := 1200.0
 
 var _can_move := true
 var _is_facing_right := true

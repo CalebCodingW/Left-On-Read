@@ -8,7 +8,7 @@ enum State { MOVING, WAITING, IN_BATTLE }
 const SPEED := 1.5
 const MOVE_TIME := 1.5
 const WAIT_TIME := 3.0
-const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
+const FLIP_SPEED_DEGREES_PER_SECOND := 1200.0
 
 @export var direction := Vector3.RIGHT
 
