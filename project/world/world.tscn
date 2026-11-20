@@ -32,7 +32,7 @@ size = Vector3(1, 1, 3.9308472)
 material = SubResource("StandardMaterial3D_r5c1i")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fuhuk"]
-size = Vector3(0.79785156, 1, 1)
+size = Vector3(0.79785156, 1.0437012, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmdvd"]
 
@@ -193,6 +193,7 @@ shape = SubResource("BoxShape3D_r5c1i")
 disabled = true
 
 [node name="Path" type="StaticBody3D" parent="." unique_id=1278030553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.023593307, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path" unique_id=1278833947]
 transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 0.36727512, -0.46435744, 3.2649953)
@@ -203,7 +204,7 @@ transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="Path2" type="StaticBody3D" parent="." unique_id=142790991]
-transform = Transform3D(0.9598053, 0, 0.2806667, 0, 1, 0, -0.2806667, 0, 0.9598053, -0.89638734, 0, -3.0328119)
+transform = Transform3D(0.9598053, 0, 0.2806667, 0, 1, 0, -0.2806667, 0, 0.9598053, -0.89638734, -0.020430088, -3.0328119)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path2" unique_id=923639230]
 transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 0.36727512, -0.46435744, 3.2649953)
@@ -221,7 +222,7 @@ transform = Transform3D(0.98768884, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Path3" unique_id=349262894]
-transform = Transform3D(0.98768884, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768884, 0.40814877, -0.46435744, 3.0136776)
+transform = Transform3D(0.98768884, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768884, 0.40814877, -0.47792065, 3.0136774)
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="Path4" type="StaticBody3D" parent="." unique_id=60796615]
@@ -232,7 +233,7 @@ transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Path4" unique_id=1484761000]
-transform = Transform3D(0.9876885, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.9876885, 0.44977295, -0.46435744, 2.7508702)
+transform = Transform3D(0.9876885, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.9876885, 0.45, -0.484, 2.751)
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="Stair" type="StaticBody3D" parent="." unique_id=1500491917]
@@ -242,7 +243,7 @@ transform = Transform3D(-0.18171562, 0, 0.7431852, 0, 0.7, 0, -2.5986545, 0, -0.
 mesh = SubResource("PrismMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Stair" unique_id=1629174470]
-transform = Transform3D(0.99939084, -0.030404918, 0.017132292, 0, 0.4909037, 0.8712137, -0.034899496, -0.87068295, 0.49060467, 0.21260297, -0.15914306, -1.4355371)
+transform = Transform3D(0.99939084, -0.030404918, 0.017132292, 0, 0.4909037, 0.8712137, -0.034899496, -0.87068295, 0.49060467, 0.21364592, -0.18628077, -1.4056711)
 shape = SubResource("BoxShape3D_fuhuk")
 
 [node name="EndGoalStage" type="StaticBody3D" parent="." unique_id=242065032]

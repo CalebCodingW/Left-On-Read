@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d4grngn7rebkr"]
+
+[ext_resource type="Script" uid="uid://c1kvv5m2lmxh5" path="res://command_menu/command_menu.gd" id="1_rbe84"]
+[ext_resource type="PackedScene" uid="uid://cq17aumgdh38w" path="res://command_menu/command_block.tscn" id="1_xp78k"]
+
+[node name="CommandMenu" type="Node3D" unique_id=1363264371]
+script = ExtResource("1_rbe84")
+
+[node name="AttackBlock" parent="." unique_id=912688867 instance=ExtResource("1_xp78k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+
+[node name="FleeBlock" parent="." unique_id=1283668654 instance=ExtResource("1_xp78k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+command = 1
+label_text = "FLEE"
+block_color = Color(0.4680791, 0.28659004, 0.47122753, 1)

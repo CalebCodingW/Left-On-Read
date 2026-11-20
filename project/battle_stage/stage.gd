@@ -1,9 +1,17 @@
 class_name BattleStage
 extends Node3D
 
+signal command_selected(command: CommandBlock.Command)
+
 @onready var _player_spot: Marker3D = $PlayerSpot
 @onready var _enemy_spot: Marker3D = $EnemySpot
 @onready var _stage_camera: Camera3D = $StageCamera
+@onready var _command_menu: CommandMenu = $CommandMenu
+
+
+func _ready() -> void:
+	_command_menu.close()
+	_command_menu.command_selected.connect(command_selected.emit)
 
 
 func get_player_position() -> Vector3:
@@ -16,3 +24,7 @@ func get_enemy_position() -> Vector3:
 
 func activate_camera() -> void:
 	_stage_camera.make_current()
+
+
+func open_command_menu() -> void:
+	_command_menu.open()

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cq17aumgdh38w"]
+
+[ext_resource type="Script" uid="uid://kejiqbem6tac" path="res://command_menu/command_block.gd" id="1_unad6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oyive"]
+
+[node name="CommandBlock" type="Node3D" unique_id=912688867]
+script = ExtResource("1_unad6")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1518720248]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Label" type="Label3D" parent="." unique_id=772287404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.275, 0.565)

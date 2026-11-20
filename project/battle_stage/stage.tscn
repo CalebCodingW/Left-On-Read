@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bpp2j56fpwgpl"]
 
 [ext_resource type="Script" uid="uid://0qxfeijumub" path="res://battle_stage/stage.gd" id="1_x2gog"]
+[ext_resource type="PackedScene" uid="uid://d4grngn7rebkr" path="res://command_menu/command_menu.tscn" id="2_s1463"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_oyive"]
 size = Vector3(11.984596, 1, 4.0144043)
@@ -11,14 +12,17 @@ size = Vector3(11.960205, 1, 4.002411)
 [node name="Stage" type="Node3D" unique_id=1295124641]
 script = ExtResource("1_x2gog")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1087712099]
+[node name="StageFloor" type="StaticBody3D" parent="." unique_id=1087712099]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=188007517]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StageFloor" unique_id=188007517]
 mesh = SubResource("BoxMesh_oyive")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1670371184]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageFloor" unique_id=1670371184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
 shape = SubResource("BoxShape3D_r5c1i")
+
+[node name="CommandMenu" parent="." unique_id=1363264371 instance=ExtResource("2_s1463")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.0708952, 2.1262627, 0)
 
 [node name="PlayerSpot" type="Marker3D" parent="." unique_id=375110981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
