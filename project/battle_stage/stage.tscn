@@ -30,5 +30,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
 [node name="EnemySpot" type="Marker3D" parent="." unique_id=161583992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, 0)
 
-[node name="StageCamera" type="Camera3D" parent="." unique_id=2105641484]
+[node name="BattleCamera" type="Camera3D" parent="." unique_id=2105641484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6531955, 4.6852646)

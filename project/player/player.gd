@@ -4,11 +4,14 @@ extends CharacterBody3D
 const SPEED := 4.0
 const JUMP_VELOCITY := 3.5
 const FLIP_SPEED_DEGREES_PER_SECOND := 1200.0
+const WALK_SPEED_THRESHOLD := 0.1
 
 var _can_move := true
 var _is_facing_right := true
 
-@onready var _sprite: Node3D = $Sprite
+@onready var health: Health = $Health
+@onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
+@onready var _camera: Camera3D = $Camera3D
 
 
 func _physics_process(delta: float) -> void:
@@ -18,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	var input_direction := Vector2.ZERO
 	if _can_move:
 		input_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 
 	var direction := (transform.basis * Vector3(input_direction.x, 0.0, input_direction.y)).normalized()
@@ -31,12 +34,17 @@ func _physics_process(delta: float) -> void:
 
 	_update_facing(input_direction.x, delta)
 	move_and_slide()
+	_update_animation()
 
 
 func enter_battle() -> void:
 	_can_move = false
 	velocity = Vector3.ZERO
 	_is_facing_right = true
+	
+func exit_battle() -> void:
+	_can_move = true
+	_camera.make_current()
 
 
 func _update_facing(horizontal_input: float, delta: float) -> void:
@@ -51,3 +59,11 @@ func _update_facing(horizontal_input: float, delta: float) -> void:
 		target_rotation,
 		FLIP_SPEED_DEGREES_PER_SECOND * delta
 	)
+
+
+func _update_animation() -> void:
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var is_walking := is_on_floor() and horizontal_speed > WALK_SPEED_THRESHOLD
+	var animation_name := &"walk" if is_walking else &"idle"
+	if _sprite.animation != animation_name:
+		_sprite.play(animation_name)

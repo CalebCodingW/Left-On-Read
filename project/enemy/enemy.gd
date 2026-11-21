@@ -18,7 +18,7 @@ var _is_facing_right := true
 
 @onready var _sprite: Sprite3D = $Sprite3D
 @onready var _touch_area: Area3D = $TouchArea
-
+@onready var health: Health = $Health
 
 func _ready() -> void:
 	add_to_group("enemies")

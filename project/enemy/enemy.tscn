@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ejrho7oqbrb4" path="res://enemy/Paper_Goomba.png" id="1_2mvqj"]
 [ext_resource type="Script" uid="uid://b143ko3waf1im" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_ppra6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
 size = Vector3(1.199585, 1, 0.41204834)
@@ -25,3 +26,6 @@ shape = SubResource("BoxShape3D_2mvqj")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TouchArea" unique_id=1202779265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004058838, 0.33496094, 0)
 shape = SubResource("BoxShape3D_oyive")
+
+[node name="Health" type="Node" parent="." unique_id=625281821]
+script = ExtResource("3_ppra6")

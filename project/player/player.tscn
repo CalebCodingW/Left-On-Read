@@ -1,20 +1,51 @@
 [gd_scene format=3 uid="uid://bpv27qfqh0v11"]
 
 [ext_resource type="Script" uid="uid://c1nrxit4nj6i5" path="res://player/player.gd" id="1_rkbax"]
-[ext_resource type="Texture2D" uid="uid://bkg5ta7rs6v00" path="res://player/Paper_Mario.png" id="2_ebx5c"]
+[ext_resource type="Texture2D" uid="uid://c36jmt6kol2i5" path="res://player/player_Idle.png" id="2_rkbax"]
+[ext_resource type="Texture2D" uid="uid://cjfudj3yii2a8" path="res://player/Walk_1.png" id="3_yw30f"]
+[ext_resource type="Texture2D" uid="uid://drvcfldcqyjln" path="res://player/Walk_2.png" id="4_qjkh3"]
+[ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="5_qjkh3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
 size = Vector3(1.1035156, 1.0383301, 0.35482788)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rkbax")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("2_rkbax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yw30f")
+}, {
+"duration": 0.5,
+"texture": ExtResource("2_rkbax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qjkh3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
 
 [node name="Player" type="CharacterBody3D" unique_id=1580392294]
 script = ExtResource("1_rkbax")
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=909614090]
-transform = Transform3D(0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0, 0, 1, 0, 0.457, 0)
-flip_h = true
-pixel_size = 0.0012
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51646394, 0)
+visible = false
+pixel_size = 0.001
 shaded = true
-texture = ExtResource("2_ebx5c")
+texture = ExtResource("2_rkbax")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=473443194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.52233887, 0.006)
@@ -22,3 +53,13 @@ shape = SubResource("BoxShape3D_oyive")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1164399561]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 1.2216557, 4.9978957)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1670153545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51069796, 0)
+pixel_size = 0.001
+sprite_frames = SubResource("SpriteFrames_oyive")
+animation = &"walk"
+
+[node name="Health" type="Node" parent="." unique_id=566680274]
+script = ExtResource("5_qjkh3")
+maximum = 10

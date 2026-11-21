@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkg5ta7rs6v00"
-path.s3tc="res://.godot/imported/Paper_Mario.png-399c46288c6c5007f5983e6a09690bd5.s3tc.ctex"
+uid="uid://c36jmt6kol2i5"
+path.s3tc="res://.godot/imported/player_Idle.png-7ba6feb1b54b0786cfbe8edeca92d1aa.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://player/Paper_Mario.png"
-dest_files=["res://.godot/imported/Paper_Mario.png-399c46288c6c5007f5983e6a09690bd5.s3tc.ctex"]
+source_file="res://player/player_Idle.png"
+dest_files=["res://.godot/imported/player_Idle.png-7ba6feb1b54b0786cfbe8edeca92d1aa.s3tc.ctex"]
 
 [params]
 

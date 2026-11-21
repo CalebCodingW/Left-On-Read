@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bi55kas265j65" path="res://world/world.gd" id="1_4717r"]
 [ext_resource type="PackedScene" uid="uid://brisjj30l5gan" path="res://enemy/enemy.tscn" id="2_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bpp2j56fpwgpl" path="res://battle_stage/stage.tscn" id="4_h5o24"]
+[ext_resource type="PackedScene" uid="uid://cju118cgyke33" path="res://battle_hud/battle_hud.tscn" id="5_mmdvd"]
+[ext_resource type="Script" uid="uid://ckuhykok0kd14" path="res://battle/battle.gd" id="6_fn3g3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
 size = Vector3(10.0052185, 1, 9.996197)
@@ -225,3 +227,8 @@ mesh = SubResource("PrismMesh_oyive")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Stair" unique_id=1629174470]
 transform = Transform3D(0.99939084, -0.030404918, 0.017132292, 0, 0.4909037, 0.8712137, -0.034899496, -0.87068295, 0.49060467, 0.21364592, -0.18628077, -1.4056711)
 shape = SubResource("BoxShape3D_fuhuk")
+
+[node name="BattleHud" parent="." unique_id=766972459 instance=ExtResource("5_mmdvd")]
+
+[node name="Battle" type="Node" parent="." unique_id=440677244]
+script = ExtResource("6_fn3g3")

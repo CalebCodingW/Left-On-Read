@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cju118cgyke33"]
+
+[ext_resource type="Script" uid="uid://cmiv5feq7dx7m" path="res://battle_hud/battle_hud.gd" id="1_hq2rt"]
+
+[node name="BattleHud" type="CanvasLayer" unique_id=766972459]
+script = ExtResource("1_hq2rt")
+
+[node name="PlayerHealthLabel" type="Label" parent="." unique_id=81195749]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "10/10"
+
+[node name="EnemyHealthLabel" type="Label" parent="." unique_id=314810840]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -49.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "4/4"
+horizontal_alignment = 2
