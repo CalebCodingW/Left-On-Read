@@ -24,16 +24,16 @@ material = SubResource("StandardMaterial3D_21tev")
 [sub_resource type="QuadMesh" id="QuadMesh_oyive"]
 material = SubResource("StandardMaterial3D_qr8yy")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
+size = Vector3(15.997307, 5.7487793, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5nlmj"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_21tev"]
 material = SubResource("StandardMaterial3D_5nlmj")
 size = Vector3(0.289, 6.45, 4.001)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
-size = Vector3(15.997307, 5.7487793, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(16.023788, 6.458191, 1)
@@ -53,78 +53,70 @@ shape = SubResource("BoxShape3D_r5c1i")
 
 [node name="StageCurtain" type="StaticBody3D" parent="." unique_id=87772751]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StageCurtain" unique_id=325430018]
-transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 0, 5.159, -0.5045132)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="StageCurtain" unique_id=1644844869]
-transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 3.3340147, 5.1593547, -0.5043831)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="StageCurtain" unique_id=924652128]
-transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, -3.339793, 5.1593547, -0.5043831)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="StageCurtain" unique_id=1581302110]
+[node name="TopCurtain1" type="MeshInstance3D" parent="StageCurtain" unique_id=1581302110]
 transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, -6.667656, 5.1593547, -0.5043831)
 mesh = SubResource("CylinderMesh_oyive")
 surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="StageCurtain" unique_id=159819004]
-transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 6.699559, 5.1593547, -0.5043831)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="StageCurtain" unique_id=671126059]
-transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, 5.0645804, 4.6901917, -0.7423911)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="StageCurtain" unique_id=754947698]
-transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, 1.6893916, 4.6901917, -0.7423911)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="StageCurtain" unique_id=702666635]
-transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, -1.6671212, 4.6901917, -0.7423911)
-mesh = SubResource("CylinderMesh_oyive")
-surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="StageCurtain" unique_id=337879181]
+[node name="TopCurtain2" type="MeshInstance3D" parent="StageCurtain" unique_id=337879181]
 transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, -4.9931087, 4.6901917, -0.7423911)
 mesh = SubResource("CylinderMesh_oyive")
 surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
 
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="StageCurtain" unique_id=2127846913]
+[node name="TopCurtain3" type="MeshInstance3D" parent="StageCurtain" unique_id=924652128]
+transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, -3.339793, 5.1593547, -0.5043831)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain4" type="MeshInstance3D" parent="StageCurtain" unique_id=702666635]
+transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, -1.6671212, 4.6901917, -0.7423911)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain5" type="MeshInstance3D" parent="StageCurtain" unique_id=325430018]
+transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 0, 5.159, -0.5045132)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain6" type="MeshInstance3D" parent="StageCurtain" unique_id=754947698]
+transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, 1.6893916, 4.6901917, -0.7423911)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain7" type="MeshInstance3D" parent="StageCurtain" unique_id=1644844869]
+transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 3.3340147, 5.1593547, -0.5043831)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain8" type="MeshInstance3D" parent="StageCurtain" unique_id=671126059]
+transform = Transform3D(2.802, 0, 0, 0, -8.331391e-08, -2.679, 0, 1.906, -1.1710281e-07, 5.0645804, 4.6901917, -0.7423911)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtain9" type="MeshInstance3D" parent="StageCurtain" unique_id=159819004]
+transform = Transform3D(3.339, 0, 0, 0, -1.0084217e-07, -3.214, 0, 2.307, -1.404884e-07, 6.699559, 5.1593547, -0.5043831)
+mesh = SubResource("CylinderMesh_oyive")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1463")
+
+[node name="TopCurtainBar" type="MeshInstance3D" parent="StageCurtain" unique_id=2127846913]
 transform = Transform3D(16.43, 0, 0, 0, 1.215, 0, 0, 0, 0.145, 0, 5.07, -0.5145132)
 mesh = SubResource("BoxMesh_qr8yy")
 
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="StageCurtain" unique_id=1054769755]
+[node name="LeftCurtain1" type="MeshInstance3D" parent="StageCurtain" unique_id=1054769755]
 transform = Transform3D(1.76, 0, 0, 0, 5.94, 0, 0, 0, 1, -7.051258, 3.6676433, -0.24195844)
 mesh = SubResource("QuadMesh_oyive")
 
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="StageCurtain" unique_id=258072671]
+[node name="LeftCurtain2" type="MeshInstance3D" parent="StageCurtain" unique_id=258072671]
 transform = Transform3D(1.76, 0, 0, 0, 5.94, 0, 0, 0, 1, -6.7611523, 3.8000705, -0.34824497)
 mesh = SubResource("QuadMesh_oyive")
 
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="StageCurtain" unique_id=250004646]
+[node name="RightCurtain1" type="MeshInstance3D" parent="StageCurtain" unique_id=250004646]
 transform = Transform3D(1.76, 0, 0, 0, 5.94, 0, 0, 0, 1, 7.0679054, 3.6676433, -0.24195844)
 mesh = SubResource("QuadMesh_oyive")
 
-[node name="MeshInstance3D14" type="MeshInstance3D" parent="StageCurtain" unique_id=1272366186]
+[node name="RightCurtain2" type="MeshInstance3D" parent="StageCurtain" unique_id=1272366186]
 transform = Transform3D(1.76, 0, 0, 0, 5.94, 0, 0, 0, 1, 6.847102, 3.8000705, -0.34824497)
 mesh = SubResource("QuadMesh_oyive")
-
-[node name="MeshInstance3D15" type="MeshInstance3D" parent="StageCurtain" unique_id=309286062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.156767, 2.7253342, -0.00033950806)
-mesh = SubResource("BoxMesh_21tev")
-
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="StageCurtain" unique_id=1822121053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.14, 2.725, 0)
-mesh = SubResource("BoxMesh_21tev")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageCurtain" unique_id=1043981071]
 visible = false
@@ -132,9 +124,17 @@ shape = SubResource("BoxShape3D_oyive")
 
 [node name="StageWall" type="StaticBody3D" parent="." unique_id=366038945]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StageWall" unique_id=55094674]
+[node name="StageBackWall" type="MeshInstance3D" parent="StageWall" unique_id=55094674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037624836, 3.0743897, -2)
 mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="StackRightWall" type="MeshInstance3D" parent="StageWall" unique_id=1822121053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.14, 2.725, 0)
+mesh = SubResource("BoxMesh_21tev")
+
+[node name="StageLeftWall" type="MeshInstance3D" parent="StageWall" unique_id=309286062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.156767, 2.7253342, -0.00033950806)
+mesh = SubResource("BoxMesh_21tev")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageWall" unique_id=1233656664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006, 2.725, -2.009)
