@@ -20,13 +20,13 @@ animations = [{
 "speed": 1.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 1.0,
 "texture": ExtResource("2_rkbax")
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_yw30f")
 }, {
-"duration": 0.5,
+"duration": 1.0,
 "texture": ExtResource("2_rkbax")
 }, {
 "duration": 1.0,
@@ -34,7 +34,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 4.0
+"speed": 6.0
 }]
 
 [node name="Player" type="CharacterBody3D" unique_id=1580392294]
@@ -52,7 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.52233887, 0.006)
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1164399561]
-transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 1.2216557, 4.9978957)
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 1.2216557, 4.1988587)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1670153545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51069796, 0)
