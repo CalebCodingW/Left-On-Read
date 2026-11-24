@@ -15,6 +15,8 @@ script = ExtResource("1_ofsxj")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=984655672]
 transform = Transform3D(0.24908632, 0.02135423, 0, -0.02135423, 0.24908632, 0, 0, 0, 0.25, 0, 0.27066854, 0)
+shaded = true
+alpha_cut = 1
 texture = ExtResource("1_2mvqj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]

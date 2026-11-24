@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://0qxfeijumub" path="res://battle_stage/stage.gd" id="1_x2gog"]
 [ext_resource type="PackedScene" uid="uid://d4grngn7rebkr" path="res://command_menu/command_menu.tscn" id="2_s1463"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_5nlmj"]
+size = Vector3(16.013931, 0.22998047, 3.3427887)
+
 [sub_resource type="BoxMesh" id="BoxMesh_oyive"]
-size = Vector3(16.000788, 1, 4.0144043)
+size = Vector3(16.000788, 1, 3.21521)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fuhuk"]
+size = Vector3(16.024994, 0.26953125, 3.4999924)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
-size = Vector3(11.960205, 1, 4.002411)
+size = Vector3(15.991516, 1, 3.3425217)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_oyive"]
 height = 0.054260254
@@ -43,12 +49,20 @@ script = ExtResource("1_x2gog")
 
 [node name="StageFloor" type="StaticBody3D" parent="." unique_id=1087712099]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StageFloor" unique_id=188007517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0059537888, 0, 0)
+[node name="TopFloor" type="MeshInstance3D" parent="StageFloor" unique_id=405709586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0004196167, 0.38500977, -0.3324051)
+mesh = SubResource("BoxMesh_5nlmj")
+
+[node name="MiddleFloor" type="MeshInstance3D" parent="StageFloor" unique_id=188007517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0059537888, 0, -0.39959717)
 mesh = SubResource("BoxMesh_oyive")
 
+[node name="BottomFloor" type="MeshInstance3D" parent="StageFloor" unique_id=1187405052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009384155, -0.6566181, 1.2501335)
+mesh = SubResource("BoxMesh_fuhuk")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageFloor" unique_id=1670371184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008453369, 0, -0.3319446)
 shape = SubResource("BoxShape3D_r5c1i")
 
 [node name="StageCurtain" type="StaticBody3D" parent="." unique_id=87772751]
