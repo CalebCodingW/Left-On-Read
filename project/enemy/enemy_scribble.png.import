@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ejrho7oqbrb4"
-path.s3tc="res://.godot/imported/Paper_Goomba.png-34fad7fa4cc318833be831918dc8b0f4.s3tc.ctex"
+uid="uid://5mf821ju1ew0"
+path.s3tc="res://.godot/imported/enemy_scribble.png-12a737345c2e849009c8a406047a1798.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://enemy/Paper_Goomba.png"
-dest_files=["res://.godot/imported/Paper_Goomba.png-34fad7fa4cc318833be831918dc8b0f4.s3tc.ctex"]
+source_file="res://enemy/enemy_scribble.png"
+dest_files=["res://.godot/imported/enemy_scribble.png-12a737345c2e849009c8a406047a1798.s3tc.ctex"]
 
 [params]
 

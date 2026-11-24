@@ -2,6 +2,7 @@ class_name Battle
 extends Node
 
 signal enemy_defeated
+signal fled
 
 const ATTACK_DAMAGE := 2
 const ENEMY_DAMAGE := 2
@@ -11,6 +12,13 @@ var _player: Player
 var _enemy: Enemy
 var _stage: BattleStage
 var _is_player_turn := false
+
+@onready var _flee_prompt: Flee = $Flee
+
+
+func _ready() -> void:
+	_flee_prompt.succeeded.connect(fled.emit)
+	_flee_prompt.failed.connect(_run_enemy_turn)
 
 
 func start(player: Player, enemy: Enemy, stage: BattleStage) -> void:
@@ -23,8 +31,11 @@ func start(player: Player, enemy: Enemy, stage: BattleStage) -> void:
 func choose_command(command: CommandBlock.Command) -> void:
 	if not _is_player_turn:
 		return
-	if command == CommandBlock.Command.ATTACK:
-		_attack()
+	match command:
+		CommandBlock.Command.ATTACK:
+			_attack()
+		CommandBlock.Command.FLEE:
+			_start_flee()
 
 
 func _begin_player_turn() -> void:
@@ -39,10 +50,18 @@ func _attack() -> void:
 	if _enemy.health.current == 0:
 		enemy_defeated.emit()
 		return
+	await _run_enemy_turn()
 
+
+func _start_flee() -> void:
+	_is_player_turn = false
+	_stage.close_command_menu()
+	_flee_prompt.start()
+
+
+func _run_enemy_turn() -> void:
 	await get_tree().create_timer(ENEMY_TURN_DELAY).timeout
 	_player.health.take_damage(ENEMY_DAMAGE)
 	if _player.health.current == 0:
 		return
-
 	_begin_player_turn()

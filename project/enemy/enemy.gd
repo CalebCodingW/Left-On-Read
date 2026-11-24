@@ -47,6 +47,10 @@ func _physics_process(delta: float) -> void:
 func enter_battle() -> void:
 	_state = State.IN_BATTLE
 	direction = Vector3.LEFT
+	
+func exit_battle() -> void:
+	_state = State.WAITING
+	_timer = WAIT_TIME
 
 
 func _advance_state() -> void:

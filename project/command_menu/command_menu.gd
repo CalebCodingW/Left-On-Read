@@ -23,6 +23,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move_selection(1)
 	elif event.is_action_pressed("jump"):
 		command_selected.emit(_blocks[_selected_index].command)
+		get_viewport().set_input_as_handled()
 
 
 func open() -> void:

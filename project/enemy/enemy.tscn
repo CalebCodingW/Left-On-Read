@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brisjj30l5gan"]
 
-[ext_resource type="Texture2D" uid="uid://ejrho7oqbrb4" path="res://enemy/Paper_Goomba.png" id="1_2mvqj"]
 [ext_resource type="Script" uid="uid://b143ko3waf1im" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="Texture2D" uid="uid://5mf821ju1ew0" path="res://enemy/enemy_scribble.png" id="2_ppra6"]
 [ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_ppra6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
@@ -14,10 +14,10 @@ size = Vector3(0.75042725, 0.6699219, 0.48718262)
 script = ExtResource("1_ofsxj")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=984655672]
-transform = Transform3D(0.24908632, 0.02135423, 0, -0.02135423, 0.24908632, 0, 0, 0, 0.25, 0, 0.27066854, 0)
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0.33894888, 0)
 shaded = true
 alpha_cut = 1
-texture = ExtResource("1_2mvqj")
+texture = ExtResource("2_ppra6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.0063354503, 0.3, 0.006)

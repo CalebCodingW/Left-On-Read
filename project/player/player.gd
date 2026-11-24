@@ -1,10 +1,14 @@
 class_name Player
 extends CharacterBody3D
 
-const SPEED := 4.0
+const SPEED := 5.0
 const JUMP_VELOCITY := 3.5
-const FLIP_SPEED_DEGREES_PER_SECOND := 1200.0
+const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const WALK_SPEED_THRESHOLD := 0.1
+const INVINCIBILITY_TIME := 3.0
+const BLINK_INTERVAL := 0.1
+
+var is_invincible := false
 
 var _can_move := true
 var _is_facing_right := true
@@ -41,10 +45,27 @@ func enter_battle() -> void:
 	_can_move = false
 	velocity = Vector3.ZERO
 	_is_facing_right = true
-	
+
+
 func exit_battle() -> void:
 	_can_move = true
 	_camera.make_current()
+
+
+func start_invincibility() -> void:
+	is_invincible = true
+	_blink()
+	await get_tree().create_timer(INVINCIBILITY_TIME).timeout
+	is_invincible = false
+
+
+func _blink() -> void:
+	var blink_count := roundi(INVINCIBILITY_TIME / (BLINK_INTERVAL * 2.0))
+	var blink_tween := create_tween().set_loops(blink_count)
+	blink_tween.tween_callback(_sprite.hide)
+	blink_tween.tween_interval(BLINK_INTERVAL)
+	blink_tween.tween_callback(_sprite.show)
+	blink_tween.tween_interval(BLINK_INTERVAL)
 
 
 func _update_facing(horizontal_input: float, delta: float) -> void:

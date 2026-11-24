@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bpp2j56fpwgpl" path="res://battle_stage/stage.tscn" id="4_h5o24"]
 [ext_resource type="PackedScene" uid="uid://cju118cgyke33" path="res://battle_hud/battle_hud.tscn" id="5_mmdvd"]
 [ext_resource type="Script" uid="uid://ckuhykok0kd14" path="res://battle/battle.gd" id="6_fn3g3"]
+[ext_resource type="PackedScene" uid="uid://cxt15cmb6vsrs" path="res://flee/flee.tscn" id="8_4papg"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/grass_texture.tres" id="8_ai45w"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qr8yy"]
@@ -20,7 +21,7 @@ background_mode = 2
 sky = SubResource("Sky_r5c1i")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc4t8"]
-albedo_color = Color(0.33685502, 0.5589146, 0.22673774, 1)
+albedo_color = Color(0.6702791, 0.6742608, 0.6462344, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
 material = SubResource("StandardMaterial3D_sc4t8")
@@ -53,7 +54,7 @@ environment = SubResource("Environment_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07969165, 0)
 
 [node name="Enemy" parent="." unique_id=1075235436 instance=ExtResource("2_tcf2h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7592987, -3.5774426)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5532483, -3.5774426)
 
 [node name="Stage" parent="." unique_id=1295124641 instance=ExtResource("4_h5o24")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.043056, 0, 0)
@@ -62,6 +63,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.043056, 0, 0)
 
 [node name="Battle" type="Node" parent="." unique_id=440677244]
 script = ExtResource("6_fn3g3")
+
+[node name="Flee" parent="Battle" unique_id=466754963 instance=ExtResource("8_4papg")]
 
 [node name="Sunlight" type="DirectionalLight3D" parent="." unique_id=1938607050]
 transform = Transform3D(0.8746197, 0.29446164, -0.38513985, 0, 0.79441464, 0.6073758, 0.4848096, -0.5312229, 0.6948107, -3.108749, 5.755, 4.582)

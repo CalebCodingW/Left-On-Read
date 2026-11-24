@@ -10,6 +10,7 @@ const SCALE_TIME := 0.1
 @export var label_text := "ATTACK"
 @export var block_color := Color.ORANGE
 
+
 var _scale_tween: Tween
 
 @onready var _mesh: MeshInstance3D = $Mesh

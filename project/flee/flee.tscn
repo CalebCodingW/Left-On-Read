@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cxt15cmb6vsrs"]
+
+[ext_resource type="Script" uid="uid://dmd6st8f71dr3" path="res://flee/flee.gd" id="1_q31rh"]
+
+[node name="Flee" type="CanvasLayer" unique_id=466754963]
+script = ExtResource("1_q31rh")
+
+[node name="Label" type="Label" parent="." unique_id=1949773714]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "RUN!"
+horizontal_alignment = 1
+vertical_alignment = 1
