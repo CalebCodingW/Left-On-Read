@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ckuhykok0kd14" path="res://battle/battle.gd" id="6_fn3g3"]
 [ext_resource type="PackedScene" uid="uid://cxt15cmb6vsrs" path="res://flee/flee.tscn" id="8_4papg"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/grass_texture.tres" id="8_ai45w"]
+[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/paper_ground.tres" id="9_fyhu2"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qr8yy"]
 panorama = ExtResource("2_sc4t8")
@@ -20,12 +21,15 @@ sky_material = SubResource("PanoramaSkyMaterial_qr8yy")
 background_mode = 2
 sky = SubResource("Sky_r5c1i")
 
+[sub_resource type="QuadMesh" id="QuadMesh_r5c1i"]
+material = ExtResource("9_fyhu2")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc4t8"]
 albedo_color = Color(0.6702791, 0.6742608, 0.6462344, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
 material = SubResource("StandardMaterial3D_sc4t8")
-size = Vector3(10.0052185, 1, 9.996197)
+size = Vector3(10.0052185, 9.671387, 9.996197)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(10.037109, 1, 10.009064)
@@ -37,6 +41,7 @@ material = ExtResource("8_ai45w")
 size = Vector3(0.8383789, 0.35546875, 0.101882935)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5c1i"]
+albedo_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_oyive"]
 material = SubResource("StandardMaterial3D_r5c1i")
@@ -74,8 +79,12 @@ shadow_normal_bias = 0.0
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=985357894]
 
+[node name="PaperFloor" type="MeshInstance3D" parent="Floor" unique_id=1419250517]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0.0057388544, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=87681205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -0.5, -0.005678177)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8356934, -0.005678177)
 mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1916297761]
@@ -85,8 +94,12 @@ shape = SubResource("BoxShape3D_qr8yy")
 [node name="UpperFloor" type="StaticBody3D" parent="." unique_id=1757461681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -6.624241)
 
+[node name="PaperFloor" type="MeshInstance3D" parent="UpperFloor" unique_id=105938627]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="UpperFloor" unique_id=1171750232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -0.5, -0.005678177)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
 mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=796481948]
