@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://s85f4tr1y3w5"]
+
+[ext_resource type="Texture2D" uid="uid://bctcfn8oxgnmb" path="res://world/textures/tree_back.png" id="1_g0g27"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_g0g27")

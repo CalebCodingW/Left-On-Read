@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c3sr458j1gbe1"]
 
-[ext_resource type="Texture2D" uid="uid://isomqgwj3fnd" path="res://world/level_exit_side.png" id="1_lkh8n"]
+[ext_resource type="Texture2D" uid="uid://isomqgwj3fnd" path="res://world/textures/level_exit_side.png" id="1_lkh8n"]
 
 [resource]
 transparency = 2

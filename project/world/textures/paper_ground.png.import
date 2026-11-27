@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://isomqgwj3fnd"
-path.s3tc="res://.godot/imported/level_exit_side.png-7f8a658f0b1d1b33d81a0339545ecaed.s3tc.ctex"
+uid="uid://jbcu5ub0kyi0"
+path.s3tc="res://.godot/imported/paper_ground.png-00c4989fbe6c813600cdbfbf0e86e71d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://world/level_exit_side.png"
-dest_files=["res://.godot/imported/level_exit_side.png-7f8a658f0b1d1b33d81a0339545ecaed.s3tc.ctex"]
+source_file="res://world/textures/paper_ground.png"
+dest_files=["res://.godot/imported/paper_ground.png-00c4989fbe6c813600cdbfbf0e86e71d.s3tc.ctex"]
 
 [params]
 

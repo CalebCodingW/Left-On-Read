@@ -1,9 +1,7 @@
 class_name Level
 extends Node3D
 
-signal exit_reached(next_level_path: String)
-
-@onready var _player_spawn: Marker3D = $PlayerSpawn
+signal exit_reached(next_level_path: String, spawn_name: StringName)
 
 
 func _ready() -> void:
@@ -13,5 +11,6 @@ func _ready() -> void:
 			level_exit.player_entered.connect(exit_reached.emit)
 
 
-func get_spawn_position() -> Vector3:
-	return _player_spawn.global_position
+func get_spawn_position(spawn_name: StringName) -> Vector3:
+	var spawn_point := get_node(NodePath(spawn_name)) as Marker3D
+	return spawn_point.global_position

@@ -1,6 +1,7 @@
 extends Node3D
 
 const EXIT_WALK_TIME := 1.0
+const STARTING_SPAWN_NAME := &"PlayerSpawn"
 
 @export var starting_level: PackedScene
 
@@ -24,10 +25,10 @@ func _ready() -> void:
 	_stage.command_selected.connect(_battle.choose_command)
 	_battle.enemy_defeated.connect(_end_battle)
 	_battle.fled.connect(_flee_battle)
-	_load_level(starting_level)
+	_load_level(starting_level, STARTING_SPAWN_NAME)
 
 
-func _load_level(level_scene: PackedScene) -> void:
+func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
 	if _current_level:
 		_level_holder.remove_child(_current_level)
 		_current_level.queue_free()
@@ -39,17 +40,17 @@ func _load_level(level_scene: PackedScene) -> void:
 		enemy.player_touched.connect(_start_battle)
 		enemy.health.changed.connect(_battle_hud.show_enemy_health)
 
-	_player.global_position = _current_level.get_spawn_position()
+	_player.global_position = _current_level.get_spawn_position(spawn_name)
 
 
-func _change_level(next_level_path: String) -> void:
+func _change_level(next_level_path: String, spawn_name: StringName) -> void:
 	if _is_changing_level or _is_in_battle:
 		return
 	_is_changing_level = true
 	_player.start_auto_walk()
 	await _screen_fade.fade_out(EXIT_WALK_TIME)
 	_player.lock_movement()
-	_load_level(load(next_level_path) as PackedScene)
+	_load_level(load(next_level_path) as PackedScene, spawn_name)
 	await _screen_fade.fade_in()
 	_player.unlock_movement()
 	_is_changing_level = false

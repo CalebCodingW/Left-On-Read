@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://da0vssqoo43vh"]
 
-[ext_resource type="Material" uid="uid://c3sr458j1gbe1" path="res://world/level_exit_side.tres" id="1_hf8xi"]
+[ext_resource type="Material" uid="uid://c3sr458j1gbe1" path="res://world/textures/level_exit_side.tres" id="1_hf8xi"]
 [ext_resource type="Script" uid="uid://ceftlb5w7noyy" path="res://level_exit/level_exit.gd" id="1_ssvao"]
-[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/paper_ground.tres" id="2_ssvao"]
+[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/textures/paper_ground.tres" id="2_ssvao"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_oyive"]
 size = Vector3(1.9997559, 0.49902344, 0.9692383)
@@ -11,7 +11,7 @@ size = Vector3(1.9997559, 0.49902344, 0.9692383)
 size = Vector3(3.8039246, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
-size = Vector3(2.1133423, 1.3920898, 1)
+size = Vector3(1.9179764, 1.3920898, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_uq66f"]
 material = ExtResource("1_hf8xi")
@@ -34,7 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020248413, 0, -0.5086886)
 shape = SubResource("BoxShape3D_r5c1i")
 
 [node name="CollisionTrigger" type="CollisionShape3D" parent="." unique_id=940178427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.689373, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01758957, 0.689373, -0.5)
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="LevelSideSouth" type="MeshInstance3D" parent="." unique_id=374674503]
