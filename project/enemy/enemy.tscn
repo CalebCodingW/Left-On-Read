@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_ppra6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
-size = Vector3(1.199585, 1, 0.41204834)
+size = Vector3(0.9410095, 1, 0.17045593)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
-size = Vector3(0.75042725, 0.6699219, 0.48718262)
+size = Vector3(0.6592865, 0.6699219, 0.48718262)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_ofsxj")
@@ -20,13 +20,13 @@ alpha_cut = 1
 texture = ExtResource("2_ppra6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.0063354503, 0.3, 0.006)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.0017486587, 0.3, 0.0018114634)
 shape = SubResource("BoxShape3D_2mvqj")
 
 [node name="TouchArea" type="Area3D" parent="." unique_id=1354755198]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TouchArea" unique_id=1202779265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004058838, 0.33496094, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005470276, 0.33496094, 0)
 shape = SubResource("BoxShape3D_oyive")
 
 [node name="Health" type="Node" parent="." unique_id=625281821]

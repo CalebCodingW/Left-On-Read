@@ -1,6 +1,10 @@
 extends Node3D
 
+@export var starting_level: PackedScene
+
 var _is_in_battle := false
+var _is_changing_level := false
+var _current_level: Level
 var _current_enemy: Enemy
 var _player_return_position := Vector3.ZERO
 var _enemy_return_position := Vector3.ZERO
@@ -9,20 +13,47 @@ var _enemy_return_position := Vector3.ZERO
 @onready var _stage: BattleStage = $Stage
 @onready var _battle_hud: BattleHud = $BattleHud
 @onready var _battle: Battle = $Battle
+@onready var _level_holder: Node3D = $LevelHolder
+@onready var _screen_fade: ScreenFade = $ScreenFade
 
 
 func _ready() -> void:
-	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
-		enemy.player_touched.connect(_start_battle)
-		enemy.health.changed.connect(_battle_hud.show_enemy_health)
 	_player.health.changed.connect(_battle_hud.show_player_health)
 	_stage.command_selected.connect(_battle.choose_command)
 	_battle.enemy_defeated.connect(_end_battle)
 	_battle.fled.connect(_flee_battle)
+	_load_level(starting_level)
+
+
+func _load_level(level_scene: PackedScene) -> void:
+	if _current_level:
+		_level_holder.remove_child(_current_level)
+		_current_level.queue_free()
+
+	_current_level = level_scene.instantiate() as Level
+	_level_holder.add_child(_current_level)
+	_current_level.exit_reached.connect(_change_level)
+	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
+		enemy.player_touched.connect(_start_battle)
+		enemy.health.changed.connect(_battle_hud.show_enemy_health)
+
+	_player.global_position = _current_level.get_spawn_position()
+
+
+func _change_level(next_level_path: String) -> void:
+	if _is_changing_level or _is_in_battle:
+		return
+	_is_changing_level = true
+	_player.lock_movement()
+	await _screen_fade.fade_out()
+	_load_level(load(next_level_path) as PackedScene)
+	await _screen_fade.fade_in()
+	_player.unlock_movement()
+	_is_changing_level = false
 
 
 func _start_battle(enemy: Enemy) -> void:
-	if _is_in_battle or _player.is_invincible:
+	if _is_in_battle or _is_changing_level or _player.is_invincible:
 		return
 	_is_in_battle = true
 	_current_enemy = enemy

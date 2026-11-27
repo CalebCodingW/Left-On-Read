@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://j7n3oo6aufcy"]
+
+[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://level_1/level_1.gd" id="1_10lpg"]
+[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/paper_ground.tres" id="1_kw4bk"]
+[ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_3ockh"]
+[ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/grass_texture.tres" id="2_10lpg"]
+[ext_resource type="PackedScene" uid="uid://brisjj30l5gan" path="res://enemy/enemy.tscn" id="3_3ockh"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_r5c1i"]
+material = ExtResource("1_kw4bk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc4t8"]
+albedo_color = Color(0.6702791, 0.6742608, 0.6462344, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
+material = SubResource("StandardMaterial3D_sc4t8")
+size = Vector3(10.0052185, 9.671387, 9.996197)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
+size = Vector3(10.037109, 1, 10.009064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5c1i"]
+albedo_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_oyive"]
+material = SubResource("StandardMaterial3D_r5c1i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuhuk"]
+size = Vector3(0.79785156, 1.0617676, 1.0249023)
+
+[sub_resource type="QuadMesh" id="QuadMesh_oyive"]
+material = ExtResource("2_10lpg")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
+size = Vector3(0.8383789, 0.35546875, 0.101882935)
+
+[node name="Level1" type="Node3D" unique_id=693254459]
+script = ExtResource("1_10lpg")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=297678476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18524647, 2.6475925)
+
+[node name="LevelExit" parent="." unique_id=397645361 instance=ExtResource("2_3ockh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9916687, -0.029084444, -3.659833)
+next_level_path = "uid://bakb7u3lg7lsr"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=957845043]
+
+[node name="PaperFloor" type="MeshInstance3D" parent="Floor" unique_id=1523404878]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0.0057388544, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1416837979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8356934, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1225368034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="UpperFloor" type="StaticBody3D" parent="." unique_id=1189875302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -6.624241)
+
+[node name="PaperFloor" type="MeshInstance3D" parent="UpperFloor" unique_id=725800954]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="PaperSidewall" type="MeshInstance3D" parent="UpperFloor" unique_id=1878275481]
+transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UpperFloor" unique_id=1416777075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=991004031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="Stair" type="StaticBody3D" parent="." unique_id=204543419]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stair" unique_id=301059691]
+transform = Transform3D(-1.1461126e-07, 0, 0.752, 0, 0.705, 0, -2.622, 0, -3.2870965e-08, 0.2048477, 0.13120615, -1.6332713)
+mesh = SubResource("PrismMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stair" unique_id=1154461258]
+transform = Transform3D(1, 0, 0, 0, 0.87630665, -0.4817537, 0, 0.4817537, 0.87630665, 0.213, -0.2247653, -1.4390649)
+shape = SubResource("BoxShape3D_fuhuk")
+
+[node name="Grass1" type="StaticBody3D" parent="." unique_id=1945784715]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 1.9692965, 0.19999999, 0.6953049)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass1" unique_id=1313445449]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass1" unique_id=1395873400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass2" type="StaticBody3D" parent="." unique_id=710182619]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.1308494, 0.2, 1.913816)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass2" unique_id=61990416]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass2" unique_id=2036296757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass3" type="StaticBody3D" parent="." unique_id=2006673842]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 2.0546324, 0.2, 3.3279831)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass3" unique_id=818337129]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass3" unique_id=1870269428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass4" type="StaticBody3D" parent="." unique_id=2031616160]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -1.3473442, 0.2, 2.2570436)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass4" unique_id=1434445327]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass4" unique_id=5011622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass5" type="StaticBody3D" parent="." unique_id=1907262163]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -2.6478648, 0.2, 1.4228563)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass5" unique_id=552592441]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass5" unique_id=86467132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass6" type="StaticBody3D" parent="." unique_id=1357599117]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -1.6170056, 0.2, -0.11588144)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Grass6" unique_id=181145317]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, -0.00031912327, 0, 0.013255358)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass6" unique_id=743906335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Enemy" parent="." unique_id=1075235436 instance=ExtResource("3_3ockh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5532483, -3.5774426)

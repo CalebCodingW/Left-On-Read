@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://da0vssqoo43vh"]
+
+[ext_resource type="Material" uid="uid://c3sr458j1gbe1" path="res://world/level_exit_side.tres" id="1_hf8xi"]
+[ext_resource type="Script" uid="uid://ceftlb5w7noyy" path="res://level_exit/level_exit.gd" id="1_ssvao"]
+[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/paper_ground.tres" id="2_ssvao"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oyive"]
+size = Vector3(1.9997559, 0.49902344, 0.9692383)
+
+[sub_resource type="QuadMesh" id="QuadMesh_uq66f"]
+material = ExtResource("1_hf8xi")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oyive"]
+material = ExtResource("2_ssvao")
+size = Vector2(2, 3.815)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+size = Vector3(2.1133423, 0.5136719, 1)
+
+[node name="LevelExit" type="Area3D" unique_id=397645361]
+script = ExtResource("1_ssvao")
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1223988191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.49880207)
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="LevelSideSouth" type="MeshInstance3D" parent="." unique_id=374674503]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_uq66f")
+
+[node name="LevelSideNorth" type="MeshInstance3D" parent="." unique_id=755076650]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.0004907)
+mesh = SubResource("QuadMesh_uq66f")
+
+[node name="LevelBack" type="MeshInstance3D" parent="." unique_id=54262977]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 0.5, -0.5049977)
+mesh = SubResource("QuadMesh_uq66f")
+
+[node name="LevelFront" type="MeshInstance3D" parent="." unique_id=169582918]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0.5, -0.505)
+mesh = SubResource("QuadMesh_uq66f")
+
+[node name="PaperGround" type="MeshInstance3D" parent="." unique_id=328261613]
+transform = Transform3D(-2.1637137e-08, 0, 0.525, 0, 1, 0, -0.495, 0, -2.2948479e-08, 0, 0.50703216, -0.50225604)
+mesh = SubResource("PlaneMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=940178427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25016406, -0.5)
+shape = SubResource("BoxShape3D_oyive")

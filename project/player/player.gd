@@ -42,14 +42,22 @@ func _physics_process(delta: float) -> void:
 
 
 func enter_battle() -> void:
-	_can_move = false
-	velocity = Vector3.ZERO
+	lock_movement()
 	_is_facing_right = true
 
 
 func exit_battle() -> void:
-	_can_move = true
+	unlock_movement()
 	_camera.make_current()
+
+
+func lock_movement() -> void:
+	_can_move = false
+	velocity = Vector3.ZERO
+
+
+func unlock_movement() -> void:
+	_can_move = true
 
 
 func start_invincibility() -> void:

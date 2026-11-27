@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bakb7u3lg7lsr"]
+
+[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://level_1/level_1.gd" id="1_hs8la"]
+[ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/paper_ground.tres" id="2_cimb1"]
+[ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_th2oh"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_r5c1i"]
+material = ExtResource("2_cimb1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc4t8"]
+albedo_color = Color(0.6702791, 0.6742608, 0.6462344, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5c1i"]
+material = SubResource("StandardMaterial3D_sc4t8")
+size = Vector3(10.0052185, 9.671387, 9.996197)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
+size = Vector3(10.037109, 1, 10.009064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5c1i"]
+albedo_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_oyive"]
+material = SubResource("StandardMaterial3D_r5c1i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuhuk"]
+size = Vector3(0.79785156, 1.0617676, 1.0249023)
+
+[node name="Level2" type="Node3D" unique_id=693254459]
+script = ExtResource("1_hs8la")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=297678476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18524647, 2.6475925)
+
+[node name="LevelExit" parent="." unique_id=397645361 instance=ExtResource("2_th2oh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.72916, -0.016803801, -3.3431168)
+next_level_path = "uid://j7n3oo6aufcy"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=957845043]
+
+[node name="PaperFloor" type="MeshInstance3D" parent="Floor" unique_id=1523404878]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0.0057388544, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1416837979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8356934, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1225368034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="UpperFloor" type="StaticBody3D" parent="." unique_id=1189875302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -6.624241)
+
+[node name="PaperFloor" type="MeshInstance3D" parent="UpperFloor" unique_id=725800954]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="PaperSidewall" type="MeshInstance3D" parent="UpperFloor" unique_id=1878275481]
+transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UpperFloor" unique_id=1416777075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=991004031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="Stair" type="StaticBody3D" parent="." unique_id=204543419]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stair" unique_id=301059691]
+transform = Transform3D(-1.1461126e-07, 0, 0.752, 0, 0.705, 0, -2.622, 0, -3.2870965e-08, 0.2048477, 0.13120615, -1.6332713)
+mesh = SubResource("PrismMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stair" unique_id=1154461258]
+transform = Transform3D(1, 0, 0, 0, 0.87630665, -0.4817537, 0, 0.4817537, 0.87630665, 0.213, -0.2247653, -1.4390649)
+shape = SubResource("BoxShape3D_fuhuk")
