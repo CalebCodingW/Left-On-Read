@@ -1,5 +1,7 @@
 extends Node3D
 
+const EXIT_WALK_TIME := 1.0
+
 @export var starting_level: PackedScene
 
 var _is_in_battle := false
@@ -44,8 +46,9 @@ func _change_level(next_level_path: String) -> void:
 	if _is_changing_level or _is_in_battle:
 		return
 	_is_changing_level = true
+	_player.start_auto_walk()
+	await _screen_fade.fade_out(EXIT_WALK_TIME)
 	_player.lock_movement()
-	await _screen_fade.fade_out()
 	_load_level(load(next_level_path) as PackedScene)
 	await _screen_fade.fade_in()
 	_player.unlock_movement()

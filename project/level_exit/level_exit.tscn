@@ -7,6 +7,12 @@
 [sub_resource type="BoxMesh" id="BoxMesh_oyive"]
 size = Vector3(1.9997559, 0.49902344, 0.9692383)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
+size = Vector3(3.8039246, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+size = Vector3(2.1133423, 1.3920898, 1)
+
 [sub_resource type="QuadMesh" id="QuadMesh_uq66f"]
 material = ExtResource("1_hf8xi")
 
@@ -14,15 +20,22 @@ material = ExtResource("1_hf8xi")
 material = ExtResource("2_ssvao")
 size = Vector2(2, 3.815)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
-size = Vector3(2.1133423, 0.5136719, 1)
-
 [node name="LevelExit" type="Area3D" unique_id=397645361]
 script = ExtResource("1_ssvao")
 
-[node name="Box" type="MeshInstance3D" parent="." unique_id=1223988191]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=919987254]
+
+[node name="Box" type="MeshInstance3D" parent="StaticBody3D" unique_id=1223988191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.49880207)
 mesh = SubResource("BoxMesh_oyive")
+
+[node name="Walkway" type="CollisionShape3D" parent="StaticBody3D" unique_id=211532537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020248413, 0, -0.5086886)
+shape = SubResource("BoxShape3D_r5c1i")
+
+[node name="CollisionTrigger" type="CollisionShape3D" parent="." unique_id=940178427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.689373, -0.5)
+shape = SubResource("BoxShape3D_oyive")
 
 [node name="LevelSideSouth" type="MeshInstance3D" parent="." unique_id=374674503]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -43,7 +56,3 @@ mesh = SubResource("QuadMesh_uq66f")
 [node name="PaperGround" type="MeshInstance3D" parent="." unique_id=328261613]
 transform = Transform3D(-2.1637137e-08, 0, 0.525, 0, 1, 0, -0.495, 0, -2.2948479e-08, 0, 0.50703216, -0.50225604)
 mesh = SubResource("PlaneMesh_oyive")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=940178427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25016406, -0.5)
-shape = SubResource("BoxShape3D_oyive")

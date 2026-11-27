@@ -13,6 +13,8 @@ var is_invincible := false
 var _can_move := true
 var _is_facing_right := true
 
+var _auto_walk_input := Vector2.ZERO
+
 @onready var health: Health = $Health
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
 @onready var _camera: Camera3D = $Camera3D
@@ -22,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	var input_direction := Vector2.ZERO
+	var input_direction := _auto_walk_input
 	if _can_move:
 		input_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -53,11 +55,17 @@ func exit_battle() -> void:
 
 func lock_movement() -> void:
 	_can_move = false
+	_auto_walk_input = Vector2.ZERO
 	velocity = Vector3.ZERO
 
 
 func unlock_movement() -> void:
 	_can_move = true
+
+
+func start_auto_walk() -> void:
+	_can_move = false
+	_auto_walk_input = Vector2(velocity.x, velocity.z).normalized()
 
 
 func start_invincibility() -> void:

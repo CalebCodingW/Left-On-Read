@@ -30,10 +30,10 @@ size = Vector3(0.79785156, 1.0617676, 1.0249023)
 script = ExtResource("1_hs8la")
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=297678476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18524647, 2.6475925)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5915127, 0.72573054, -2.7977848)
 
 [node name="LevelExit" parent="." unique_id=397645361 instance=ExtResource("2_th2oh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.72916, -0.016803801, -3.3431168)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.0112677, -0.03533481, -3.337074)
 next_level_path = "uid://j7n3oo6aufcy"
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=957845043]
