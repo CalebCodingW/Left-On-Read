@@ -24,7 +24,7 @@ size = Vector3(10.037109, 1, 10.009064)
 script = ExtResource("1_hs8la")
 
 [node name="Level1Spawn" type="Marker3D" parent="." unique_id=88533210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2957006, 0, -2.850566)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5518017, 0.47903264, -2.850566)
 
 [node name="LevelExit" parent="." unique_id=397645361 instance=ExtResource("2_th2oh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.0112677, -0.03533481, -3.337074)
