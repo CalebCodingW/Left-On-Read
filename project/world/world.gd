@@ -16,6 +16,7 @@ var _enemy_return_position := Vector3.ZERO
 @onready var _stage: BattleStage = $Stage
 @onready var _battle_hud: BattleHud = $BattleHud
 @onready var _battle: Battle = $Battle
+@onready var _battle_transition: BattleTransition = $BattleTransition
 @onready var _level_holder: Node3D = $LevelHolder
 @onready var _screen_fade: ScreenFade = $ScreenFade
 
@@ -64,17 +65,17 @@ func _start_battle(enemy: Enemy) -> void:
 	_player_return_position = _player.global_position
 	_enemy_return_position = enemy.global_position
 
-	_player.global_position = _stage.get_player_position()
 	_player.enter_battle()
-
-	enemy.global_position = _stage.get_enemy_position()
 	enemy.enter_battle()
+	await _battle_transition.cover()
 
+	_player.global_position = _stage.get_player_position()
+	enemy.global_position = _stage.get_enemy_position()
 	_stage.activate_camera()
-
 	_battle_hud.show_player_health(_player.health.current, _player.health.maximum)
 	_battle_hud.show_enemy_health(enemy.health.current, enemy.health.maximum)
 	_battle_hud.open()
+	await _battle_transition.reveal()
 
 	_battle.start(_player, enemy, _stage)
 

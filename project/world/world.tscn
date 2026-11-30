@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ckuhykok0kd14" path="res://battle/battle.gd" id="6_fn3g3"]
 [ext_resource type="PackedScene" uid="uid://cxt15cmb6vsrs" path="res://flee/flee.tscn" id="8_4papg"]
 [ext_resource type="PackedScene" uid="uid://q1utgg1m24g8" path="res://screen_fade/screen_fade.tscn" id="8_ai45w"]
+[ext_resource type="PackedScene" uid="uid://dd26g5gxqiamf" path="res://battle_transition/battle_transition.tscn" id="9_fyhu2"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qr8yy"]
 panorama = ExtResource("2_sc4t8")
@@ -45,6 +46,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.043056, 0, 0)
 script = ExtResource("6_fn3g3")
 
 [node name="Flee" parent="Battle" unique_id=466754963 instance=ExtResource("8_4papg")]
+
+[node name="BattleTransition" parent="." unique_id=1984522030 instance=ExtResource("9_fyhu2")]
 
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("8_ai45w")]
 
