@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dd26g5gxqiamf"]
+
+[ext_resource type="Script" uid="uid://djvjr81m51v7b" path="res://battle_transition/battle_transition.gd" id="1_6v4d7"]
+[ext_resource type="Shader" uid="uid://3vjmv7ap760u" path="res://battle_transition/ink_brush.gdshader" id="1_ei4ns"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3epr"]
+shader = ExtResource("1_ei4ns")
+shader_parameter/progress = 0.0
+shader_parameter/ink_color = Color(0.045, 0.04, 0.055, 1)
+shader_parameter/angle = -10.0
+shader_parameter/stroke_count = 5
+shader_parameter/edge_softness = 0.2
+shader_parameter/dry_brush = 0.6
+shader_parameter/splatter = 0.5
+shader_parameter/wash = 0.4
+shader_parameter/invert = false
+shader_parameter/rect_aspect = 1.7778
+shader_parameter/seed = 0.0
+
+[node name="BattleTransition" type="CanvasLayer" unique_id=1984522030]
+layer = 100
+script = ExtResource("1_6v4d7")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=812173875]
+material = SubResource("ShaderMaterial_h3epr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

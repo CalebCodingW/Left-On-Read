@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://q12iswtxm0ay"]
+
+[ext_resource type="Texture2D" uid="uid://blm5rupjblpd" path="res://world/textures/log_texture.png" id="1_vbxpx"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_vbxpx")

@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://m4jlcmc52aop" path="res://world/textures/tree_base.tres" id="6_ifsuo"]
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_vrrqt"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_rqqjs"]
+[ext_resource type="Material" uid="uid://q12iswtxm0ay" path="res://world/textures/log_texture.tres" id="9_vrrqt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -68,6 +69,7 @@ material = ExtResource("8_rqqjs")
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ac4m7"]
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_oyive"]
+material = ExtResource("9_vrrqt")
 radial_steps = 10
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21tev"]
@@ -594,7 +596,7 @@ transform = Transform3D(0.452, 0, 0, 0, 0.85, 0, 0, 0, 0.452, -0.052423477, 0.89
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ForestFences/ForestFence5" unique_id=1363494152]
-transform = Transform3D(0.61, 0, 0, 0, 1, 0, 0, 0, 1, 2.3333657, 1.2761723, -6.8365316)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 1, 2.4121015, 1.2761723, -6.8365316)
 shape = SubResource("BoxShape3D_21tev")
 
 [node name="ForestFence6" type="StaticBody3D" parent="ForestFences" unique_id=1534381436]
@@ -633,5 +635,5 @@ transform = Transform3D(0.452, 0, 0, 0, 0.85, 0, 0, 0, 0.452, -0.052423477, 0.89
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ForestFences/ForestFence6" unique_id=68163139]
-transform = Transform3D(0.61, 0, 0, 0, 1, 0, 0, 0, 1, 2.3333657, 1.2761723, -6.8365316)
+transform = Transform3D(0.69, 0, 0, 0, 1, 0, 0, 0, 1, 2.4813294, 1.2761723, -6.8365316)
 shape = SubResource("BoxShape3D_21tev")
