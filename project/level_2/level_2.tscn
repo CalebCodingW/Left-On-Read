@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://level_1/level_1.gd" id="1_hs8la"]
 [ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/textures/paper_ground.tres" id="2_cimb1"]
 [ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_th2oh"]
+[ext_resource type="Material" uid="uid://30q8kmissj8c" path="res://world/textures/bridge_log.tres" id="4_th2oh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -20,7 +21,19 @@ size = Vector3(10.0052185, 9.671387, 9.996197)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(10.037109, 1, 10.009064)
 
-[sub_resource type="QuadMesh" id="QuadMesh_oyive"]
+[sub_resource type="BoxMesh" id="BoxMesh_th2oh"]
+size = Vector3(1.3115845, 0.99224854, 0.5053711)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_r1vgp"]
+material = ExtResource("4_th2oh")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+size = Vector3(2.6791382, 1, 31.821884)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_oyive"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oyive"]
+height = 3.1157227
 
 [node name="Level2" type="Node3D" unique_id=693254459]
 script = ExtResource("1_hs8la")
@@ -84,12 +97,163 @@ mesh = SubResource("BoxMesh_r5c1i")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
 shape = SubResource("BoxShape3D_qr8yy")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1043479675]
+[node name="Bridge" type="StaticBody3D" parent="." unique_id=1043479675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.97556)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=198049546]
-transform = Transform3D(1.985, 0, 0, 0, -1.4016056e-06, 1, 0, -32.065, -4.371139e-08, 0, 0.493, 0)
-mesh = SubResource("QuadMesh_oyive")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bridge" unique_id=198049546]
+transform = Transform3D(1.985, 0, 0, 0, -1.4016056e-06, 1, 0, -32.065, -4.371139e-08, -0.0047856215, 0.24568555, 0.059692383)
+mesh = SubResource("BoxMesh_th2oh")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1759576858]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6912243, 0)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bridge" unique_id=129093016]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 15.348267)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bridge" unique_id=402829700]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.36974192, 0.5064471, 14.212569)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bridge" unique_id=862198262]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 13.084316)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bridge" unique_id=1900948653]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.08912885, 0.5064471, 11.953407)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bridge" unique_id=76647640]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 10.829761)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bridge" unique_id=842925696]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.04589224, 0.5064471, 9.715396)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bridge" unique_id=1357495029]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 8.589595)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bridge" unique_id=612046813]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.2706704, 0.5064471, 7.4506073)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bridge" unique_id=1056214234]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 6.316517)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Bridge" unique_id=626801112]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.34065866, 0.5064471, 5.1962013)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Bridge" unique_id=815525522]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 4.072666)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Bridge" unique_id=179561710]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.09379125, 0.5064471, 2.9563904)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Bridge" unique_id=1756671145]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, 1.82271)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Bridge" unique_id=1092290044]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.09048748, 0.5064471, 0.6691551)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Bridge" unique_id=1207824664]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.96599996, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, -0.55563927)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Bridge" unique_id=723022643]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.15425706, 0.5064471, -1.6913376)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Bridge" unique_id=1889746843]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, -2.8195896)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="Bridge" unique_id=66223848]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.13871336, 0.5064471, -3.9504986)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="Bridge" unique_id=883008196]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, -5.0741463)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="Bridge" unique_id=249769059]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.107554436, 0.5064471, -6.188511)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="Bridge" unique_id=580205278]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, -7.314312)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="Bridge" unique_id=1716166126]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.30625868, 0.5064471, -8.453297)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="Bridge" unique_id=1008557207]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0, 0.5064471, -9.587383)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="Bridge" unique_id=1138246478]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.08053517, 0.5064471, -10.707699)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="Bridge" unique_id=1140298083]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.24856687, 0.5064471, -11.831234)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="Bridge" unique_id=555876311]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, -0.10457635, 0.5064471, -12.947514)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="Bridge" unique_id=2088928285]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.04798627, 0.5064471, -14.081196)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="Bridge" unique_id=102153917]
+transform = Transform3D(-2.2117963e-08, 0, 1.595, 0, 0.966, 0, -0.506, 0, -6.971967e-08, 0.13762283, 0.5064471, -15.234745)
+mesh = SubResource("PlaneMesh_r1vgp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge" unique_id=1539448625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005706787, -0.004442394, -0.14876938)
+shape = SubResource("BoxShape3D_oyive")
+
+[node name="BridgePoles" type="StaticBody3D" parent="." unique_id=46112018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49235058, -7.429227)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BridgePoles" unique_id=2096220387]
+transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, -1.5634007, 0.788, -0.26873207)
+mesh = SubResource("TubeTrailMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BridgePoles" unique_id=1120532953]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, -1.572406, 0.7870252, -0.25481844)
+shape = SubResource("CylinderShape3D_oyive")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BridgePoles" unique_id=724306877]
+transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, 1.5538163, 0.788, -0.26873207)
+mesh = SubResource("TubeTrailMesh_oyive")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BridgePoles" unique_id=531726615]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, 1.5569826, 0.7870252, -0.25481844)
+shape = SubResource("CylinderShape3D_oyive")
+
+[node name="BridgePoles2" type="StaticBody3D" parent="." unique_id=168106795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49235058, -39.87261)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BridgePoles2" unique_id=556577573]
+transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, -1.5634007, 0.788, -0.26873207)
+mesh = SubResource("TubeTrailMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BridgePoles2" unique_id=297461660]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, -1.572406, 0.7870252, -0.25481844)
+shape = SubResource("CylinderShape3D_oyive")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BridgePoles2" unique_id=224381842]
+transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, 1.5538163, 0.788, -0.26873207)
+mesh = SubResource("TubeTrailMesh_oyive")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BridgePoles2" unique_id=1566347223]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, 1.5569826, 0.7870252, -0.25481844)
+shape = SubResource("CylinderShape3D_oyive")

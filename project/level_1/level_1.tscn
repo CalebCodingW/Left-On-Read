@@ -34,6 +34,9 @@ size = Vector3(501.0689, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(10.037109, 1, 10.009064)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_6x405"]
+size = Vector3(10.016006, 1.6171875, 0.26837158)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21tev"]
 albedo_color = Color(0, 0, 0, 1)
 
@@ -47,6 +50,9 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_21tev"]
 material = SubResource("StandardMaterial3D_5nlmj")
 size = Vector3(1, 1, 274.91528)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5nlmj"]
+size = Vector3(9.99292, 1, 5.512085)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrrqt"]
 albedo_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
@@ -152,6 +158,10 @@ mesh = SubResource("BoxMesh_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
 shape = SubResource("BoxShape3D_qr8yy")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Floor" unique_id=2076293057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008430481, 0.79540384, 5.08942)
+shape = SubResource("BoxShape3D_6x405")
+
 [node name="UpperFloor" type="StaticBody3D" parent="." unique_id=1189875302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -6.624241)
 
@@ -167,10 +177,6 @@ mesh = SubResource("QuadMesh_r5c1i")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.55, -0.005, -4.8419256, 2.250976)
 mesh = SubResource("BoxMesh_r5c1i")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=991004031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.55, 0, -0.5, 2.241404)
-shape = SubResource("BoxShape3D_qr8yy")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="UpperFloor" unique_id=2007212380]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0017204881, -0.004999995, -0.4949999)
 mesh = SubResource("BoxMesh_qr8yy")
@@ -182,6 +188,10 @@ mesh = SubResource("BoxMesh_21tev")
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="UpperFloor" unique_id=679359125]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 5.0041447, -0.00875926, 2.249)
 mesh = SubResource("BoxMesh_21tev")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=1135416343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032958984, -0.49565122, 2.2470274)
+shape = SubResource("BoxShape3D_5nlmj")
 
 [node name="Stair" type="StaticBody3D" parent="." unique_id=204543419]
 

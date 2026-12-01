@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://30q8kmissj8c"]
+
+[ext_resource type="Texture2D" uid="uid://bqtw4sl76vekw" path="res://world/textures/bridge_log.png" id="1_nkac7"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_nkac7")
