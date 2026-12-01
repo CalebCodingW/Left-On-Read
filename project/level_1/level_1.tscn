@@ -112,6 +112,9 @@ material = SubResource("StandardMaterial3D_qr8yy")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5nlmj"]
 
+[sub_resource type="FogMaterial" id="FogMaterial_oyive"]
+density = 0.593
+
 [node name="Level1" type="Node3D" unique_id=693254459]
 script = ExtResource("1_10lpg")
 
@@ -287,6 +290,37 @@ mesh = SubResource("QuadMesh_5nlmj")
 transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
 shape = SubResource("CylinderShape3D_ac4m7")
 
+[node name="Tree9" type="StaticBody3D" parent="ForestTrees" unique_id=1521773061]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -2.303985, 1.4950944, -5.6232843)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=77721250]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=1195079132]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=1003152628]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=125509996]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=1031792861]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="ForestTrees/Tree9" unique_id=1486111242]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ForestTrees/Tree9" unique_id=894012132]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
 [node name="Tree2" type="StaticBody3D" parent="ForestTrees" unique_id=1484693535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3831816, 0.88709986, -0.59458554)
 
@@ -408,6 +442,99 @@ transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2
 mesh = SubResource("QuadMesh_5nlmj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ForestTrees/Tree5" unique_id=164658162]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree6" type="StaticBody3D" parent="ForestTrees" unique_id=612854626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.723908, 0.88709986, 5.212826)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=245349180]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=1229014380]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=1724947499]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=717239356]
+transform = Transform3D(1.7928072, -0.2360276, 0.07895109, 0.23625247, 1.794515, 0, -0.07827565, 0.010305188, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=1589127390]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="ForestTrees/Tree6" unique_id=1475876367]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ForestTrees/Tree6" unique_id=700206176]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree7" type="StaticBody3D" parent="ForestTrees" unique_id=1904250996]
+transform = Transform3D(1.125, 0, 0, 0, 1.125, 0, 0, 0, 1.125, -3.3462975, 0.9864086, 5.301593)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=58724309]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=448699748]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=830313889]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=2064103356]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=53310799]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="ForestTrees/Tree7" unique_id=364974198]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ForestTrees/Tree7" unique_id=441502034]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree8" type="StaticBody3D" parent="ForestTrees" unique_id=911948565]
+transform = Transform3D(0.845, 0, 0, 0, 0.845, 0, 0, 0, 0.845, 2.473213, 1.2036341, -5.287112)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=159335683]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=1550074023]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=1731404782]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=957527797]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=1783212011]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="ForestTrees/Tree8" unique_id=1617321699]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ForestTrees/Tree8" unique_id=1362481795]
 transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
 shape = SubResource("CylinderShape3D_ac4m7")
 
@@ -627,11 +754,11 @@ navigation_mesh = SubResource("NavigationMesh_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5364774, 3.5795548)
 
 [node name="PaperFloor" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=1523404878]
-transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0.006, -0.025)
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0.006, 0.73904)
 mesh = SubResource("QuadMesh_r5c1i")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=270524769]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -5.005, 4.994)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -5.005, 5.7624)
 mesh = SubResource("QuadMesh_fuhuk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=1416837979]
@@ -639,15 +766,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8356934, -0.005678
 mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=122674646]
-transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.004, -0.001, 4.986)
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.004, -0.001, 5.7486153)
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=1722051568]
-transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, 5.002, -0.001, -0.012)
+transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, 5.002, -0.001, 0.74724203)
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=1113160993]
-transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, -5.003, -0.001, -0.012)
+transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, -5.003, -0.001, 0.7415438)
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor" unique_id=1225368034]
@@ -714,3 +841,815 @@ mesh = SubResource("CylinderMesh_oyive")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Path" unique_id=803434055]
 transform = Transform3D(1.455, 0, 0, 0, 0.12, 0, 0, 0, 1.455, 0.1813376, -0.09210387, 3.517232)
 shape = SubResource("CylinderShape3D_5nlmj")
+
+[node name="Background" type="Node3D" parent="." unique_id=392892762]
+
+[node name="BackgroundTrees" type="Node3D" parent="Background" unique_id=729595690]
+
+[node name="Tree1" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=331718855]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -8.336426, 1.377, -16.71052)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=1922907613]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=1557351330]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=631171339]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=86771367]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=1686574670]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree1" unique_id=1237839896]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree1" unique_id=1813094145]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree2" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1755255526]
+transform = Transform3D(5.19, 0, 0, 0, 5.19, 0, 0, 0, 5.19, -3.4277182, 1.377, -20.439766)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=2080711035]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=1801722271]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=1883876181]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=474161577]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=1666433631]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree2" unique_id=1441424488]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree2" unique_id=1634097193]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree3" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=5753233]
+transform = Transform3D(3.795, 0, 0, 0, 3.795, 0, 0, 0, 3.795, 0.049031973, 1.377, -13.888532)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=1194723068]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=1887090722]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=372647921]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=627391687]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=1475345994]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree3" unique_id=89072316]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree3" unique_id=1678425127]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree4" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=238000242]
+transform = Transform3D(3.795, 0, 0, 0, 3.795, 0, 0, 0, 3.795, -5.4754066, -6.0726595, -16.77631)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=2019451847]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=1340604577]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=1731208667]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=815262194]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=1747306270]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree4" unique_id=2055801321]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree4" unique_id=142276922]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree5" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1776960644]
+transform = Transform3D(2.075, 0, 0, 0, 2.075, 0, 0, 0, 2.075, -3.2203507, 0.023890376, -8.782548)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=1791513618]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=1233025548]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=1465065767]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=402443385]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=1079522474]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree5" unique_id=2058788998]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree5" unique_id=10056445]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree6" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1460338843]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.0084114, -4.533194, -13.942445)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=1063956726]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=2111014902]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=688373201]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=2123450775]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=83200905]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree6" unique_id=140003151]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree6" unique_id=348142042]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree7" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1216901224]
+transform = Transform3D(5.19, 0, 0, 0, 5.19, 0, 0, 0, 5.19, 7.0059404, -0.08664024, -19.642492)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=394919043]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=2022688150]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=699767481]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=1360821210]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=1507769111]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree7" unique_id=1812006525]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree7" unique_id=605271345]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree8" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=931859662]
+transform = Transform3D(2.211391, 0, -1.0311886, 0, 2.44, 0, 1.0311886, 0, 2.211391, 7.7420206, -1.175825, 3.4775982)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=450776966]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=621801416]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=458001348]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=767209452]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=1295349084]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree8" unique_id=84965085]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree8" unique_id=1759901907]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree9" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=2000261096]
+transform = Transform3D(2.1643064, 0, -1.1266667, 0, 2.44, 0, 1.1266667, 0, 2.1643064, 9.818622, -0.68578756, 1.2261333)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=375967338]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=1181003516]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=1106286914]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=1977795895]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=1424110583]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree9" unique_id=1915204624]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree9" unique_id=2070519487]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree10" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=153242170]
+transform = Transform3D(2.0463562, 0, -1.3289193, 0, 2.44, 0, 1.3289193, 0, 2.0463562, 8.629988, -0.68578756, -1.2212567)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=974191126]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=1281697166]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=1605588502]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=1543934688]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=1821835120]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree10" unique_id=880674530]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree10" unique_id=275746117]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree11" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=585007951]
+transform = Transform3D(1.6479065, 0, -1.2193868, 0, 2.05, 0, 1.2193868, 0, 1.6479065, 7.27, -2.905, 0.49098045)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=1841954834]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=298565031]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=1516608143]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=910913906]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=1003838518]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree11" unique_id=1735224707]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree11" unique_id=1994071242]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree12" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1660854537]
+transform = Transform3D(1.8962361, 0, 1.5355418, 0, 2.44, 0, -1.5355418, 0, 1.8962361, -7.075555, -0.68578756, 1.0552688)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=1710259268]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=1950265887]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=430189182]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=1499541127]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=1580452047]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree12" unique_id=1004036682]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree12" unique_id=30435894]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree13" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=23865955]
+transform = Transform3D(1.2383937, 0, 2.102375, 0, 2.44, 0, -2.102375, 0, 1.2383937, -6.696259, -0.68578756, 5.396672)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=1107741120]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=1220288455]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=1029800978]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=724876834]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=1435089784]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree13" unique_id=1036230716]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree13" unique_id=1900361863]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree14" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=841629748]
+transform = Transform3D(2.2290509, 0, 0.9924374, 0, 2.44, 0, -0.9924374, 0, 2.2290509, -7.02283, -0.68578756, -4.9133124)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=2032198173]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=566290633]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=852545606]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=1551859950]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=556469238]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree14" unique_id=1860361842]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree14" unique_id=840473867]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree15" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=964670868]
+transform = Transform3D(4.265, 0, 0, 0, 4.265, 0, 0, 0, 4.265, 7.0059404, -0.08664024, -10.059753)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=61199496]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=1521573272]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=1134610667]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=737938075]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=521489887]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree15" unique_id=1633467060]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree15" unique_id=326326902]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree16" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1829331009]
+transform = Transform3D(3.525, 0, 0, 0, 3.525, 0, 0, 0, 3.525, 9.069178, -0.08664024, -7.3231764)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=1729351703]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=739632816]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=160549430]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=467901983]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=1358402388]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree16" unique_id=2144987877]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree16" unique_id=863986034]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree18" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1332603961]
+transform = Transform3D(3.14, 0, 0, 0, 3.14, 0, 0, 0, 3.14, 7.955591, -6.524608, -6.487178)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=935634401]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=219233311]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=1946535241]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=1678274615]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=739185873]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree18" unique_id=483975045]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree18" unique_id=1279356867]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree17" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=294832157]
+transform = Transform3D(3.3228114, 0, 1.1766692, 0, 3.525, 0, -1.1766692, 0, 3.3228114, -8.9618, -0.08664024, -8.970746)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=915463111]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=158210644]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=866258906]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=739996460]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=189785322]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree17" unique_id=4553953]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree17" unique_id=569287930]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree19" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1808966380]
+transform = Transform3D(8.925, 0, 0, 0, 8.925, 0, 0, 0, 8.925, -9.071849, 1.377, -22.792637)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=1206523573]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=2115297776]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=1326278332]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=658437251]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=1792439623]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree19" unique_id=843086500]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree19" unique_id=1589138879]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree20" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=374163592]
+transform = Transform3D(8.455, 0, 0, 0, 8.455, 0, 0, 0, 8.455, 8.91196, 1.377, -22.792637)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=1053762549]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=1233164854]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=1659347427]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=608164572]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=1298335782]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree20" unique_id=644105082]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree20" unique_id=478124147]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree21" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=440316275]
+transform = Transform3D(7.7669945, 0, -2.2271497, 0, 8.08, 0, 2.2271497, 0, 7.7669945, 21.317844, 1.377, -17.90213)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=1073696227]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=1365715720]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=2060868030]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=1323967447]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=1765859821]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree21" unique_id=1608669620]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree21" unique_id=81059961]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree22" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=909987516]
+transform = Transform3D(7.1670475, 0, 3.7309287, 0, 8.08, 0, -3.7309287, 0, 7.1670475, -17.535862, 1.377, -15.649813)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=1378171092]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=1907848269]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=1126853807]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=1223176568]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=575297732]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree22" unique_id=95730580]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree22" unique_id=1363910064]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree23" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=488409576]
+transform = Transform3D(4.6750846, 0, 5.101959, 0, 6.92, 0, -5.101959, 0, 4.6750846, -17.535862, -2.3648634, -6.811016)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=2049257635]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=748967599]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=1612833332]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=218978204]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=980439971]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree23" unique_id=895665438]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree23" unique_id=589530241]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Tree24" type="StaticBody3D" parent="Background/BackgroundTrees" unique_id=1257210933]
+transform = Transform3D(5.222591, 0, -4.539929, 0, 6.92, 0, 4.539929, 0, 5.222591, 17.38499, -2.3648634, -6.811016)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=1461693135]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=1131554886]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=810388182]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_qr8yy")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=189694346]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=791959805]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_21tev")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Background/BackgroundTrees/Tree24" unique_id=1882854218]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/BackgroundTrees/Tree24" unique_id=1891812641]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_ac4m7")
+
+[node name="Grass1" type="StaticBody3D" parent="Background" unique_id=1665577044]
+transform = Transform3D(4.86, 0, 0, 0, 4.86, 0, 0, 0, 4.86, -1.8366616, -0.32922477, -11.613106)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Background/Grass1" unique_id=1691229420]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, 0, 0, 0)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/Grass1" unique_id=1749267906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass2" type="StaticBody3D" parent="Background" unique_id=1256551741]
+transform = Transform3D(7.21, 0, 0, 0, 7.21, 0, 0, 0, 7.21, -6.3823824, -0.6962399, -13.171526)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Background/Grass2" unique_id=442202408]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, 0, 0, 0)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/Grass2" unique_id=354556077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass3" type="StaticBody3D" parent="Background" unique_id=1058269105]
+transform = Transform3D(7.21, 0, 0, 0, 7.21, 0, 0, 0, 7.21, 4.6892357, -0.6962399, -13.505647)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Background/Grass3" unique_id=607319802]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, 0, 0, 0)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/Grass3" unique_id=619779501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="Grass4" type="StaticBody3D" parent="Background" unique_id=710347405]
+transform = Transform3D(4.625, 0, 0, 0, 4.625, 0, 0, 0, 4.625, 7.0352707, -3.2227776, 2.4628305)
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Background/Grass4" unique_id=1033473180]
+transform = Transform3D(0.84000003, 0, 0, 0, 0.35, 0, 0, 0, 1.077, 0, 0, 0)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/Grass4" unique_id=136448527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.009)
+shape = SubResource("BoxShape3D_r5c1i")
+disabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1640325591]
+transform = Transform3D(0.8433914, -0.49084765, 0.21853945, 0, 0.4067366, 0.9135455, -0.53729963, -0.7704764, 0.3430382, 1.1470323, 3.8846784, 4.9219193)
+light_energy = 4.603
+light_volumetric_fog_energy = 1.317
+light_specular = 5.411
+shadow_enabled = true
+shadow_transmittance_bias = 1.634
+spot_range = 5.756
+spot_attenuation = 1.16
+spot_angle = 19.61
+spot_angle_attenuation = 0.5358825
+
+[node name="FogVolume" type="FogVolume" parent="SpotLight3D" unique_id=700008736]
+transform = Transform3D(1.000001, -1.1920929e-07, 1.3411045e-07, 2.0861626e-07, 1.000001, -8.940697e-08, 4.4703484e-08, 5.9604645e-08, 1.0000013, 0.059360743, 0.43527317, -3.594347)
+material = SubResource("FogMaterial_oyive")

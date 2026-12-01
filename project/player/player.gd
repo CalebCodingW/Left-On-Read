@@ -43,6 +43,9 @@ func _physics_process(delta: float) -> void:
 	_update_facing(input_direction.x, delta)
 	move_and_slide()
 	_update_animation()
+	
+func activate_camera() -> void:
+	$Camera3D.make_current()
 
 
 func enter_battle() -> void:

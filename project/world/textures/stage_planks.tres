@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cbux64itgwl0b"]
+
+[ext_resource type="Texture2D" uid="uid://d2sl5718orn4y" path="res://world/textures/stage_planks.png" id="1_vo0bc"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_vo0bc")

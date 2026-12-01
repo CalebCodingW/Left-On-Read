@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cijvxxq0nyomk"]
+
+[ext_resource type="Texture2D" uid="uid://dlvc4ayruu0sr" path="res://world/textures/stage_side_curtain.png" id="1_pw75o"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_pw75o")

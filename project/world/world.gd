@@ -2,6 +2,7 @@ extends Node3D
 
 const EXIT_WALK_TIME := 1.0
 const STARTING_SPAWN_NAME := &"PlayerSpawn"
+const BATTLE_EXIT_FADE_TIME := 2.0
 
 @export var starting_level: PackedScene
 
@@ -82,15 +83,19 @@ func _start_battle(enemy: Enemy) -> void:
 
 
 func _end_battle() -> void:
+	await _screen_fade.fade_out(BATTLE_EXIT_FADE_TIME)
 	_current_enemy.queue_free()
 	_return_to_overworld()
+	await _screen_fade.fade_in()
 
 
 func _flee_battle() -> void:
+	await _screen_fade.fade_out(BATTLE_EXIT_FADE_TIME)
 	_current_enemy.global_position = _enemy_return_position
 	_current_enemy.exit_battle()
 	_return_to_overworld()
 	_player.start_invincibility()
+	await _screen_fade.fade_in()
 
 
 func _return_to_overworld() -> void:
