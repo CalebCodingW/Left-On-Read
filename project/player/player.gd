@@ -8,6 +8,8 @@ const WALK_SPEED_THRESHOLD := 0.1
 const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
 
+var _is_posing_for_battle := false
+
 var is_invincible := false
 
 var _can_move := true
@@ -49,6 +51,7 @@ func enter_battle() -> void:
 
 
 func exit_battle() -> void:
+	_is_posing_for_battle = false
 	unlock_movement()
 	_camera.make_current()
 
@@ -66,6 +69,12 @@ func unlock_movement() -> void:
 func start_auto_walk() -> void:
 	_can_move = false
 	_auto_walk_input = Vector2(velocity.x, velocity.z).normalized()
+	
+	
+func start_battle_pose() -> void:
+	_is_posing_for_battle = true
+	_is_facing_right = true
+	_sprite.play("battle")
 
 
 func start_invincibility() -> void:
@@ -99,6 +108,8 @@ func _update_facing(horizontal_input: float, delta: float) -> void:
 
 
 func _update_animation() -> void:
+	if _is_posing_for_battle:
+		return
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var is_walking := is_on_floor() and horizontal_speed > WALK_SPEED_THRESHOLD
 	var animation_name := &"walk" if is_walking else &"idle"

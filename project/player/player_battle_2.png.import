@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy5hqm1811q1a"
-path.s3tc="res://.godot/imported/player_idle_2.png-cef00ae9a25f1785ae2cb290946150c2.s3tc.ctex"
+uid="uid://dsvjrgnocqx7o"
+path.s3tc="res://.godot/imported/player_battle_2.png-d9e19ee592cd7cf067ac50709f135d5f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://player/player_idle_2.png"
-dest_files=["res://.godot/imported/player_idle_2.png-cef00ae9a25f1785ae2cb290946150c2.s3tc.ctex"]
+source_file="res://player/player_battle_2.png"
+dest_files=["res://.godot/imported/player_battle_2.png-d9e19ee592cd7cf067ac50709f135d5f.s3tc.ctex"]
 
 [params]
 

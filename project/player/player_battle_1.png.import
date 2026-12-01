@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drvcfldcqyjln"
-path.s3tc="res://.godot/imported/Walk_2.png-20bcdbc6050244a333ef34350ecef862.s3tc.ctex"
+uid="uid://p64mj3u5m33j"
+path.s3tc="res://.godot/imported/player_battle_1.png-4075898341907adda22428e7de22c75e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://player/Walk_2.png"
-dest_files=["res://.godot/imported/Walk_2.png-20bcdbc6050244a333ef34350ecef862.s3tc.ctex"]
+source_file="res://player/player_battle_1.png"
+dest_files=["res://.godot/imported/player_battle_1.png-4075898341907adda22428e7de22c75e.s3tc.ctex"]
 
 [params]
 

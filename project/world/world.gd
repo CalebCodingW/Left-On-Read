@@ -70,6 +70,7 @@ func _start_battle(enemy: Enemy) -> void:
 	await _battle_transition.cover()
 
 	_player.global_position = _stage.get_player_position()
+	_player.start_battle_pose()
 	enemy.global_position = _stage.get_enemy_position()
 	_stage.activate_camera()
 	_battle_hud.show_player_health(_player.health.current, _player.health.maximum)
