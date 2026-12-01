@@ -1,17 +1,18 @@
 extends EnemyState
 
-const WAIT_TIME := 3.0
 const MOVING_STATE := &"Moving"
+
+@export var wait_time := 3.0
 
 var _time_left := 0.0
 
 
 func enter() -> void:
 	super.enter()
-	_time_left = WAIT_TIME
+	_time_left = wait_time
 
 
 func _physics_process(delta: float) -> void:
 	_time_left -= delta
 	if _time_left <= 0.0:
-		transition_requested.emit(MOVING_STATE)
+		request_transition(MOVING_STATE)

@@ -7,12 +7,16 @@
 [ext_resource type="Script" uid="uid://c2mn6clnrd3h5" path="res://common/state_machine.gd" id="4_y5vj3"]
 [ext_resource type="Script" uid="uid://d16n4dmov8jxw" path="res://enemy/waiting_state.gd" id="5_y5vj3"]
 [ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="6_5ffra"]
+[ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_5ffra"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
 size = Vector3(0.9410095, 1, 0.17045593)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
 size = Vector3(0.6592865, 0.6699219, 0.48718262)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
+size = Vector3(4.9890747, 1, 4.9059544)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_ofsxj")
@@ -48,3 +52,15 @@ script = ExtResource("5_y5vj3")
 
 [node name="InBattle" type="Node3D" parent="StateMachine" unique_id=1639962157]
 script = ExtResource("6_5ffra")
+
+[node name="Chasing" type="Node3D" parent="StateMachine" unique_id=951087111]
+script = ExtResource("8_5ffra")
+
+[node name="Recovering" type="Node3D" parent="StateMachine" unique_id=239895827]
+script = ExtResource("5_y5vj3")
+
+[node name="SightArea" type="Area3D" parent="." unique_id=1545578769]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SightArea" unique_id=1596398913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025848389, 0.503, 0.041611493)
+shape = SubResource("BoxShape3D_r5c1i")

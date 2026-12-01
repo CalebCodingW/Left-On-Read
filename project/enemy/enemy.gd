@@ -6,6 +6,13 @@ signal player_touched(enemy: Enemy)
 const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const IN_BATTLE_STATE := &"InBattle"
 const WAITING_STATE := &"Waiting"
+const CHASING_STATE := &"Chasing"
+const MOVING_STATE := &"Moving"
+const RECOVERING_STATE := &"Recovering"
+const NOTICING_STATES: Array[StringName] = [MOVING_STATE, WAITING_STATE]
+
+@onready var _sight_area: Area3D = $SightArea
+@onready var _chasing_state: ChasingState = $StateMachine/Chasing
 
 @export var direction := Vector3.RIGHT
 @export var patrol_distance := 2.25
@@ -27,6 +34,8 @@ func _ready() -> void:
 	_is_facing_right = direction.x >= 0.0
 	_sprite.rotation_degrees.y = 0.0 if _is_facing_right else 180.0
 	_touch_area.body_entered.connect(_on_touch_area_body_entered)
+	_sight_area.body_entered.connect(_on_sight_area_body_entered)
+	_sight_area.body_exited.connect(_on_sight_area_body_exited)
 
 
 func _physics_process(delta: float) -> void:
@@ -49,7 +58,7 @@ func enter_battle() -> void:
 
 
 func exit_battle() -> void:
-	_state_machine.transition_to(WAITING_STATE)
+	_state_machine.transition_to(RECOVERING_STATE)
 
 
 func _update_facing(delta: float) -> void:
@@ -69,3 +78,14 @@ func _update_facing(delta: float) -> void:
 func _on_touch_area_body_entered(body: Node3D) -> void:
 	if _state_machine.current_state.name != IN_BATTLE_STATE and body is Player:
 		player_touched.emit(self)
+
+
+func _on_sight_area_body_entered(body: Node3D) -> void:
+	if body is Player and _state_machine.current_state.name in NOTICING_STATES:
+		_chasing_state.target = body
+		_state_machine.transition_to(CHASING_STATE)
+
+
+func _on_sight_area_body_exited(body: Node3D) -> void:
+	if body is Player and _state_machine.current_state.name == CHASING_STATE:
+		_state_machine.transition_to(WAITING_STATE)
