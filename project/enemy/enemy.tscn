@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b143ko3waf1im" path="res://enemy/enemy.gd" id="1_ofsxj"]
 [ext_resource type="Texture2D" uid="uid://5mf821ju1ew0" path="res://enemy/enemy_scribble.png" id="2_ppra6"]
 [ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_ppra6"]
+[ext_resource type="Script" uid="uid://b14t3ps5kyt1u" path="res://enemy/moving_state.gd" id="4_1wwld"]
+[ext_resource type="Script" uid="uid://c2mn6clnrd3h5" path="res://common/state_machine.gd" id="4_y5vj3"]
+[ext_resource type="Script" uid="uid://d16n4dmov8jxw" path="res://enemy/waiting_state.gd" id="5_y5vj3"]
+[ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="6_5ffra"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
 size = Vector3(0.9410095, 1, 0.17045593)
@@ -31,3 +35,16 @@ shape = SubResource("BoxShape3D_oyive")
 
 [node name="Health" type="Node" parent="." unique_id=625281821]
 script = ExtResource("3_ppra6")
+
+[node name="StateMachine" type="Node3D" parent="." unique_id=1510731041 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_y5vj3")
+initial_state = NodePath("Moving")
+
+[node name="Moving" type="Node3D" parent="StateMachine" unique_id=2112515436]
+script = ExtResource("4_1wwld")
+
+[node name="Waiting" type="Node3D" parent="StateMachine" unique_id=862443870]
+script = ExtResource("5_y5vj3")
+
+[node name="InBattle" type="Node3D" parent="StateMachine" unique_id=1639962157]
+script = ExtResource("6_5ffra")

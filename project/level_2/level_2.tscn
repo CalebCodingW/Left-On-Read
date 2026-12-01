@@ -20,14 +20,16 @@ size = Vector3(10.0052185, 9.671387, 9.996197)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(10.037109, 1, 10.009064)
 
+[sub_resource type="QuadMesh" id="QuadMesh_oyive"]
+
 [node name="Level2" type="Node3D" unique_id=693254459]
 script = ExtResource("1_hs8la")
 
 [node name="Level1Spawn" type="Marker3D" parent="." unique_id=88533210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5518017, 0.47903264, -2.850566)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5518017, 0.47903264, -0.09510946)
 
 [node name="LevelExit" parent="." unique_id=397645361 instance=ExtResource("2_th2oh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.0112677, -0.03533481, -3.337074)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.0112677, -0.03533481, -0.58161783)
 next_level_path = "uid://j7n3oo6aufcy"
 spawn_name = &"Level2Spawn"
 
@@ -44,21 +46,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9240396, -1.0170851)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0021743774, 0.042519808, -0.08666515)
 shape = SubResource("BoxShape3D_cimb1")
 
-[node name="UpperFloor" type="StaticBody3D" parent="." unique_id=1189875302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -5.7689443)
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1189875302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -3.0134878)
 
-[node name="PaperFloor" type="MeshInstance3D" parent="UpperFloor" unique_id=725800954]
+[node name="PaperFloor" type="MeshInstance3D" parent="Floor" unique_id=725800954]
 transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
 mesh = SubResource("QuadMesh_r5c1i")
 
-[node name="PaperSidewall" type="MeshInstance3D" parent="UpperFloor" unique_id=1878275481]
+[node name="PaperSidewall" type="MeshInstance3D" parent="Floor" unique_id=1878275481]
 transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
 mesh = SubResource("QuadMesh_r5c1i")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="UpperFloor" unique_id=1416777075]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1416777075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
 mesh = SubResource("BoxMesh_r5c1i")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperFloor" unique_id=991004031]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=991004031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
 shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="Floor2" type="StaticBody3D" parent="." unique_id=428304962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -44.82487)
+
+[node name="PaperFloor" type="MeshInstance3D" parent="Floor2" unique_id=31913937]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="PaperSidewall" type="MeshInstance3D" parent="Floor2" unique_id=1410923013]
+transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2" unique_id=899956581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2" unique_id=1345125933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1043479675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.97556)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=198049546]
+transform = Transform3D(1.985, 0, 0, 0, -1.4016056e-06, 1, 0, -32.065, -4.371139e-08, 0, 0.493, 0)
+mesh = SubResource("QuadMesh_oyive")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1759576858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6912243, 0)
