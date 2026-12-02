@@ -10,6 +10,19 @@
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_h6o2l"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="9_fa6r1"]
 
+[sub_resource type="Sky" id="Sky_bb4w7"]
+
+[sub_resource type="Environment" id="Environment_fwm0x"]
+background_mode = 2
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 1.08
+sky = SubResource("Sky_bb4w7")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.8
+tonemap_exposure = 0.26
+fog_light_color = Color(0.28260073, 0.30919397, 0.35057074, 1)
+
 [sub_resource type="QuadMesh" id="QuadMesh_r5c1i"]
 material = ExtResource("3_bjimt")
 size = Vector2(3.455, 3.345)
@@ -100,6 +113,16 @@ size = Vector3(16.319824, 7.5478516, 1)
 
 [node name="Stage" type="Node3D" unique_id=1295124641]
 script = ExtResource("1_x2gog")
+
+[node name="PlayerSpot" type="Marker3D" parent="." unique_id=375110981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
+
+[node name="EnemySpot" type="Marker3D" parent="." unique_id=161583992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, 0)
+
+[node name="BattleCamera" type="Camera3D" parent="." unique_id=2105641484]
+transform = Transform3D(1, 0, 0, 0, 0.99904823, 0.043619387, 0, -0.043619387, 0.99904823, 0, 1.7927057, 4.3301826)
+environment = SubResource("Environment_fwm0x")
 
 [node name="StageCurtain" type="StaticBody3D" parent="." unique_id=87772751]
 
@@ -408,15 +431,6 @@ mesh = SubResource("PlaneMesh_oyive")
 [node name="CommandMenu" parent="." unique_id=1363264371 instance=ExtResource("2_s1463")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.0708952, 2.1262627, 0)
 
-[node name="PlayerSpot" type="Marker3D" parent="." unique_id=375110981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
-
-[node name="EnemySpot" type="Marker3D" parent="." unique_id=161583992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, 0)
-
-[node name="BattleCamera" type="Camera3D" parent="." unique_id=2105641484]
-transform = Transform3D(1, 0, 0, 0, 0.99904823, 0.043619387, 0, -0.043619387, 0.99904823, 0, 1.7927057, 4.3301826)
-
 [node name="StageElements" type="Node3D" parent="." unique_id=494074836]
 
 [node name="Tree1" type="StaticBody3D" parent="StageElements" unique_id=1112296823]
@@ -676,7 +690,7 @@ mesh = SubResource("BoxMesh_efmc6")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1246030324]
 transform = Transform3D(0.8660254, -0.31125733, 0.39130408, 0, 0.78260815, 0.62251467, -0.5, -0.5391135, 0.6777585, 0.08937782, 4.649933, 4.0048714)
-light_energy = 7.949
+light_energy = 16.0
 distance_fade_enabled = true
 spot_range = 33.234
 spot_attenuation = 1.4
@@ -685,7 +699,7 @@ spot_angle_attenuation = 0.039830267
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=531425163]
 transform = Transform3D(0.8571673, 0.32061875, -0.40307298, 0, 0.78260815, 0.62251467, 0.5150381, -0.5335992, 0.67082614, -5.9536, 4.649933, 4.0048714)
-light_energy = 5.454
+light_energy = 16.0
 distance_fade_enabled = true
 spot_range = 33.234
 spot_attenuation = 1.4
@@ -694,7 +708,7 @@ spot_angle_attenuation = 0.034674197
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1086851162]
 transform = Transform3D(0.88294756, 0.29862064, -0.36225578, 0, 0.77162457, 0.6360782, 0.46947157, -0.56162375, 0.681304, 0.12726438, 4.649933, 4.0048714)
-light_energy = 7.949
+light_energy = 16.0
 distance_fade_enabled = true
 spot_range = 33.234
 spot_attenuation = 1.4
@@ -703,7 +717,7 @@ spot_angle_attenuation = 0.041234665
 
 [node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=1506645923]
 transform = Transform3D(0.9135454, -0.26415431, 0.30928496, 0, 0.76040596, 0.64944804, -0.40673664, -0.5933003, 0.6946654, 4.970243, 4.649933, 4.0048714)
-light_energy = 5.454
+light_energy = 16.0
 distance_fade_enabled = true
 spot_range = 33.234
 spot_attenuation = 1.4

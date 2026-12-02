@@ -19,7 +19,17 @@ sky_material = SubResource("PanoramaSkyMaterial_qr8yy")
 
 [sub_resource type="Environment" id="Environment_oyive"]
 background_mode = 2
+background_energy_multiplier = 0.15
 sky = SubResource("Sky_r5c1i")
+ambient_light_source = 2
+ambient_light_color = Color(0.04805558, 0.062668435, 0.0666611, 1)
+ambient_light_energy = 0.77
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.28260073, 0.30919397, 0.35057074, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1123
 
 [node name="World" type="Node3D" unique_id=1508749024]
 script = ExtResource("1_4717r")
@@ -30,7 +40,8 @@ environment = SubResource("Environment_oyive")
 
 [node name="Sunlight" type="DirectionalLight3D" parent="." unique_id=1938607050]
 transform = Transform3D(0.9961947, 0.052936286, -0.06923779, 0, 0.79441464, 0.6073758, 0.08715574, -0.6050646, 0.7913917, -1.0511656, 5.755, 4.582)
-light_energy = 0.935
+light_color = Color(0.21362045, 0.29793623, 0.5231699, 1)
+light_energy = 0.2
 shadow_enabled = true
 shadow_normal_bias = 0.0
 sky_mode = 1
