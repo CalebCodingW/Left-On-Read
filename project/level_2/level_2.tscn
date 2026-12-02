@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://mi3wuc5ic4rs" path="res://world/textures/waterfall.png" id="10_w6h6m"]
 [ext_resource type="Script" uid="uid://yhlqu0qr71ex" path="res://waterfall/waterfall.gd" id="11_r8tqj"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="12_n3u2w"]
+[ext_resource type="PackedScene" uid="uid://c4131asqbog7i" path="res://level_goal/level_goal.tscn" id="13_q0u48"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -71,12 +72,6 @@ size = Vector3(1, 2.62, 7.395)
 [sub_resource type="BoxShape3D" id="BoxShape3D_6x405"]
 size = Vector3(1, 2.5, 2.025)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_efmc6"]
-size = Vector3(1, 3.53, 9.975)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_072dy"]
-size = Vector3(3.39, 3.5, 0.58)
-
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_r5c1i"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_r5c1i"]
@@ -125,6 +120,12 @@ height = 3.1157227
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
 size = Vector3(32.317383, 1, 0.17138672)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_efmc6"]
+size = Vector3(1, 3.53, 9.975)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_072dy"]
+size = Vector3(3.39, 3.5, 0.58)
 
 [node name="Level2" type="Node3D" unique_id=693254459]
 script = ExtResource("1_hs8la")
@@ -518,234 +519,6 @@ shape = SubResource("BoxShape3D_fuhuk")
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="Level2Entrance" unique_id=263151317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4401493, 1.0975149, 4.4607244)
 shape = SubResource("BoxShape3D_6x405")
-
-[node name="Level2Exit" type="StaticBody3D" parent="." unique_id=428304962]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -44.82487)
-
-[node name="ExitTrees" type="Node3D" parent="Level2Exit" unique_id=1286846797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48121047, 44.82487)
-
-[node name="Tree1" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1412363664]
-transform = Transform3D(1.4861705, 0, 0.44022378, 0, 1.55, 0, -0.44022378, 0, 1.4861705, -2.624, 1.851, -43.856)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=208759648]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=720527695]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1274676767]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=896568222]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1364976345]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1388626819]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=116197961]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree2" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=905353568]
-transform = Transform3D(1.4741375, 0, -0.47897634, 0, 1.55, 0, 0.47897634, 0, 1.4741375, 2.499, 1.761, -43.856)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=218015922]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1451616017]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=2025873358]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=944155870]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1880512362]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=351608827]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1798801475]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree3" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1024127688]
-transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, -2.006363, 1.8488256, -45.074677)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=996853054]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=96587893]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=1536950508]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=577118578]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=619926600]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=709234313]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=1029909398]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree4" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1023927473]
-transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, 1.8998826, 2.223661, -45.074677)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=1384373954]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=84604405]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=1802355713]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=2005509630]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=890850032]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=927470716]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=729105781]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree5" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=797933582]
-transform = Transform3D(1.2644306, 0, 1.1586372, 0, 1.715, 0, -1.1586372, 0, 1.2644306, -3.5167193, 2.0444098, -42.650623)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=11587874]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=844972182]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=258210415]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=788519550]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=1866898590]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=1204695669]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=109133893]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree6" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1259698119]
-transform = Transform3D(1.6005541, 0, -0.8872016, 0, 1.83, 0, 0.8872016, 0, 1.6005541, 3.5600014, 2.0600357, -42.812275)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1724129062]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1400945542]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1698702409]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=80251941]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=223819800]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1653316758]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=847650712]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="PaperFloor" type="MeshInstance3D" parent="Level2Exit" unique_id=31913937]
-transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
-mesh = SubResource("QuadMesh_r5c1i")
-
-[node name="PaperSidewall" type="MeshInstance3D" parent="Level2Exit" unique_id=1410923013]
-transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
-mesh = SubResource("QuadMesh_r5c1i")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level2Exit" unique_id=899956581]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
-mesh = SubResource("BoxMesh_r5c1i")
-
-[node name="GroundCollision" type="CollisionShape3D" parent="Level2Exit" unique_id=1345125933]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
-shape = SubResource("BoxShape3D_qr8yy")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit" unique_id=396222368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5565963, 1.493408, 0)
-shape = SubResource("BoxShape3D_efmc6")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Level2Exit" unique_id=2120542326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.487237, 1.493408, 0)
-shape = SubResource("BoxShape3D_efmc6")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Level2Exit" unique_id=375361329]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.00082969666, 1.493408, -4.4918976)
-shape = SubResource("BoxShape3D_efmc6")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Level2Exit" unique_id=427035081]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2472653, 1.5064125, 4.935898)
-shape = SubResource("BoxShape3D_072dy")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="Level2Exit" unique_id=664862551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.223425, 1.5064125, 4.935898)
-shape = SubResource("BoxShape3D_072dy")
 
 [node name="ExitLight" type="OmniLight3D" parent="." unique_id=943937322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9511919, -47.46188)
@@ -1380,7 +1153,7 @@ visible = false
 mesh = SubResource("BoxMesh_oyive")
 
 [node name="Lines4" type="Node3D" parent="Spikes" unique_id=1204832944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5547352)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2281132)
 
 [node name="Spike" type="Node3D" parent="Spikes/Lines4" unique_id=299270798]
 transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 0, 2.6545315, -0.01938057)
@@ -5422,273 +5195,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
 visible = false
 mesh = SubResource("BoxMesh_oyive")
 
-[node name="Lines2" type="Node3D" parent="Spikes" unique_id=572110716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5849814, 0, 1.8181648)
-
-[node name="Spike" type="Node3D" parent="Spikes/Lines2" unique_id=550251072]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 0, 2.6545315, -0.01938057)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=835675464]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=372560918]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=1382052424]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=23551371]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=934581080]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=1288541426]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=1480090968]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=118969481]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=1570594499]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike" unique_id=1129520976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
-[node name="Spike4" type="Node3D" parent="Spikes/Lines2" unique_id=723348377]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -5.258372, 2.6545315, -2.1326714)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=269760759]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=409936872]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=940970482]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=1173820643]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=754692742]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=1975591279]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=1959477060]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=1708489419]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=956063521]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike4" unique_id=1522823805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
-[node name="Spike5" type="Node3D" parent="Spikes/Lines2" unique_id=2006718456]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -2.3837435, 2.6545315, -1.2569027)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=1476155994]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=1728294252]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=918609850]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=558370521]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=1417337955]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=2688844]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=971385377]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=789122937]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=292557124]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike5" unique_id=990523796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
-[node name="Spike2" type="Node3D" parent="Spikes/Lines2" unique_id=402432068]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 1.348089, 1.5924397, 0.53279305)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1931429461]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=413096301]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1324859711]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1919102587]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1967594311]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1226902808]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1348841669]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1922495008]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=351679626]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike2" unique_id=1616340815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
-[node name="Spike3" type="Node3D" parent="Spikes/Lines2" unique_id=1382110855]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -1.2067063, 1.5924397, -0.65202713)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1457425750]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1210677563]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=72956751]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=343738201]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=426561532]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=394003187]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1636815390]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1420947299]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1522849590]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike3" unique_id=1397115823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
-[node name="Spike7" type="Node3D" parent="Spikes/Lines2" unique_id=111718882]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -3.7855592, 1.5924397, -1.9538612)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=564847024]
-transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
-mesh = SubResource("TubeTrailMesh_r5c1i")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=83303474]
-transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=251976224]
-transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=1592069869]
-transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=1804937530]
-transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=566666152]
-transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=890769282]
-transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=1002739052]
-transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=2123647921]
-transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
-mesh = SubResource("PrismMesh_r5c1i")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines2/Spike7" unique_id=664482850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
-visible = false
-mesh = SubResource("BoxMesh_oyive")
-
 [node name="Lines17" type="Node3D" parent="Spikes" unique_id=679649766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2620368, 0, -8.502121)
 
@@ -7024,9 +6530,417 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
 visible = false
 mesh = SubResource("BoxMesh_oyive")
 
+[node name="Lines22" type="Node3D" parent="Spikes" unique_id=1269978720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.209478, 0, -8.780968)
+
+[node name="Spike4" type="Node3D" parent="Spikes/Lines22" unique_id=588164694]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -6.9118557, 2.6545315, 3.2453213)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=174706699]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=589102191]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=2141151413]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=604029301]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=1404035736]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=1907320803]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=572965163]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=1006138486]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=210393777]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike4" unique_id=796956182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike5" type="Node3D" parent="Spikes/Lines22" unique_id=1495282744]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -2.3837433, -0.11721325, 12.7155075)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=1158893493]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=327381796]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=1441773163]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=646720635]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=807810986]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=1675110971]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=694683676]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=624491768]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=1445105214]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike5" unique_id=455066133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike2" type="Node3D" parent="Spikes/Lines22" unique_id=1373782947]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 4.081993, -0.8237076, 11.265875)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=313337243]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=896293219]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=708769928]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=819431686]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=1847008564]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=1417225724]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=432101929]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=793681081]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=561430585]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike2" unique_id=651259891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike3" type="Node3D" parent="Spikes/Lines22" unique_id=46414778]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 0.74192524, 0.32252216, -2.9412155)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=1460563645]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=505238321]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=1171591326]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=763546219]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=605355659]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=894352681]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=2130032122]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=722136836]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=929527003]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike3" unique_id=404584639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike7" type="Node3D" parent="Spikes/Lines22" unique_id=1815331247]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -9.181816, 0.784811, 18.200806)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=111436291]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1405656498]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=977450600]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1995201944]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1211021646]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1732019080]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1581720175]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=1526251877]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=2054037456]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike7" unique_id=575371041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike8" type="Node3D" parent="Spikes/Lines22" unique_id=1380360192]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, 0.52996445, -0.24752712, 20.120754)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1529613817]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1491396611]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=624871580]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=161221744]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1649519679]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1800631453]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1689744632]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=618644572]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=161748469]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike8" unique_id=1388783163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike9" type="Node3D" parent="Spikes/Lines22" unique_id=1259570608]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -14.054825, 2.1387901, 7.0927353)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=236127289]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=426189975]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=1133329435]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=1005247751]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=2028644147]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=615684754]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=463251096]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=1351963098]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=1262791578]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike9" unique_id=479582837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike10" type="Node3D" parent="Spikes/Lines22" unique_id=1069677909]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -21.131086, 1.3346863, 15.429497)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=63811709]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=1913722237]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=2131163080]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=2099843203]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=735182912]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=819246238]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=1678272381]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=2013117995]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=1035126705]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike10" unique_id=1471144082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
+[node name="Spike11" type="Node3D" parent="Spikes/Lines22" unique_id=232416005]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.552714e-15, 0, 0.99999994, -24.351812, 1.3346863, 3.6228542)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=1949631919]
+transform = Transform3D(1.38, 0, 0, 0, 3.675, 0, 0, 0, 1.38, 0.015590608, -0.90855455, -0.0148944855)
+mesh = SubResource("TubeTrailMesh_r5c1i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=176977051]
+transform = Transform3D(0.9205048, 0.10112867, 0.37741724, 0, 0.9659258, -0.258819, -0.39073113, 0.23824419, 0.8891393, -0.102, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=1146098142]
+transform = Transform3D(0.92718387, -0.09695531, -0.36184213, 0, 0.96592575, -0.258819, 0.37460658, 0.23997283, 0.8955908, 0.143, 2.125, -0.307)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=606213812]
+transform = Transform3D(0.39073107, -0.23824416, -0.88913935, 0, 0.9659257, -0.258819, 0.92050487, 0.10112862, 0.3774172, 0.308, 2.125, -0.132)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=1552094338]
+transform = Transform3D(-0.3746066, -0.2399728, -0.8955907, 0, 0.96592563, -0.258819, 0.92718387, -0.09695531, -0.36184216, 0.308, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=905604213]
+transform = Transform3D(-0.9170601, -0.103203826, -0.38516194, 0, 0.9659256, -0.258819, 0.39874905, -0.23735255, -0.88581187, 0.138, 2.125, 0.295)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=637170796]
+transform = Transform3D(-0.92050487, 0.101128615, 0.3774172, 0, 0.9659255, -0.25881898, -0.3907311, -0.23824412, -0.88913924, -0.092, 2.125, 0.29)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=421285415]
+transform = Transform3D(-0.3746066, 0.23997277, 0.89559066, 0, 0.9659255, -0.25881898, -0.92718387, -0.09695529, -0.36184213, -0.272, 2.125, 0.11)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=2135902319]
+transform = Transform3D(0.37460664, 0.23997276, 0.89559066, 0, 0.96592546, -0.25881898, -0.92718387, 0.09695529, 0.36184216, -0.272, 2.125, -0.14)
+mesh = SubResource("PrismMesh_r5c1i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Spikes/Lines22/Spike11" unique_id=300829213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4651494, 0)
+visible = false
+mesh = SubResource("BoxMesh_oyive")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Spikes" unique_id=1336729672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3676357, 0)
 mesh = SubResource("BoxMesh_7wblf")
+
+[node name="WaterfallLight" type="AreaLight3D" parent="." unique_id=1453737184]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8625603, 2.5035064, -24.054)
+light_energy = 11.931
+light_indirect_energy = 4.168
+light_volumetric_fog_energy = 16.0
+light_size = 0.53
+area_range = 2.021
+area_size = Vector2(31.53484, 27.779627)
 
 [node name="WaterfallSide" type="MeshInstance3D" parent="." unique_id=996250973]
 transform = Transform3D(-1.4610531e-06, 0, -33.425, 0, 33.425, 0, 33.425, 0, -1.4610531e-06, 5.391307, 0, -24.072617)
@@ -7251,11 +7165,233 @@ transform = Transform3D(-4.371139e-08, 0.26723838, -0.96363044, 0, 0.96363044, 0
 transform = Transform3D(15.61, 0, 0, 0, 15.61, 0, 0, 0, 15.61, 0, 0.10222709, -24)
 camera = NodePath("../BridgeCamera")
 
-[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1453737184]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8625603, 2.5035067, -24.054)
-light_energy = 11.931
-light_indirect_energy = 4.168
-light_volumetric_fog_energy = 16.0
-light_size = 0.53
-area_range = 2.021
-area_size = Vector2(31.53484, 27.779627)
+[node name="Level2Exit" type="StaticBody3D" parent="." unique_id=428304962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -44.82487)
+
+[node name="ExitTrees" type="Node3D" parent="Level2Exit" unique_id=1286846797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48121047, 44.82487)
+
+[node name="Tree1" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1412363664]
+transform = Transform3D(1.4861705, 0, 0.44022378, 0, 1.55, 0, -0.44022378, 0, 1.4861705, -2.624, 1.851, -43.856)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=208759648]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=720527695]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1274676767]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=896568222]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1364976345]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=1388626819]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree1" unique_id=116197961]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree2" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=905353568]
+transform = Transform3D(1.4741375, 0, -0.47897634, 0, 1.55, 0, 0.47897634, 0, 1.4741375, 2.499, 1.761, -43.856)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=218015922]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1451616017]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=2025873358]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=944155870]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1880512362]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=351608827]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree2" unique_id=1798801475]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree3" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1024127688]
+transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, -2.006363, 1.8488256, -45.074677)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=996853054]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=96587893]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=1536950508]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=577118578]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=619926600]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=709234313]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree3" unique_id=1029909398]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree4" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1023927473]
+transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, 1.8998826, 2.223661, -45.074677)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=1384373954]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=84604405]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=1802355713]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=2005509630]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=890850032]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=927470716]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree4" unique_id=729105781]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree5" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=797933582]
+transform = Transform3D(1.2644306, 0, 1.1586372, 0, 1.715, 0, -1.1586372, 0, 1.2644306, -3.5167193, 2.0444098, -42.650623)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=11587874]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=844972182]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=258210415]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=788519550]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=1866898590]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=1204695669]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree5" unique_id=109133893]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree6" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1259698119]
+transform = Transform3D(1.6005541, 0, -0.8872016, 0, 1.83, 0, 0.8872016, 0, 1.6005541, 3.5600014, 2.0600357, -42.812275)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1724129062]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1400945542]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1698702409]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=80251941]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=223819800]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=1653316758]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=847650712]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="PaperFloor" type="MeshInstance3D" parent="Level2Exit" unique_id=31913937]
+transform = Transform3D(10.01, 0, 0, 0, -4.37551e-07, 10.01, 0, -10.01, -4.37551e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="PaperSidewall" type="MeshInstance3D" parent="Level2Exit" unique_id=1410923013]
+transform = Transform3D(10.01, 0, 0, 0, 10.01, 0, 0, 0, 10.01, 0, -5.005, 5)
+mesh = SubResource("QuadMesh_r5c1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level2Exit" unique_id=899956581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, -4.8419256, -0.005678177)
+mesh = SubResource("BoxMesh_r5c1i")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Level2Exit" unique_id=1345125933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
+shape = SubResource("BoxShape3D_qr8yy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit" unique_id=396222368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5565963, 1.493408, 0)
+shape = SubResource("BoxShape3D_efmc6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Level2Exit" unique_id=2120542326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.487237, 1.493408, 0)
+shape = SubResource("BoxShape3D_efmc6")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Level2Exit" unique_id=375361329]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.00082969666, 1.493408, -4.4918976)
+shape = SubResource("BoxShape3D_efmc6")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Level2Exit" unique_id=427035081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2472653, 1.5064125, 4.935898)
+shape = SubResource("BoxShape3D_072dy")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Level2Exit" unique_id=664862551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.223425, 1.5064125, 4.935898)
+shape = SubResource("BoxShape3D_072dy")
+
+[node name="LevelGoal" parent="." unique_id=1314102817 instance=ExtResource("13_q0u48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45.024376)

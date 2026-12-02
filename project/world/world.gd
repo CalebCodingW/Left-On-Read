@@ -4,8 +4,11 @@ const GAME_START_FADE_TIME := 2.0
 const EXIT_WALK_TIME := 1.0
 const STARTING_SPAWN_NAME := &"PlayerSpawn"
 const BATTLE_EXIT_FADE_TIME := 2.0
+const ENDING_FADE_TIME := 1.0
+const ENDING_HOLD_TIME := 2.0
 
 @export var starting_level: PackedScene
+@export_file("*.tscn") var title_scene_path: String
 
 var _is_in_battle := false
 var _is_changing_level := false
@@ -21,6 +24,8 @@ var _enemy_return_position := Vector3.ZERO
 @onready var _battle_transition: BattleTransition = $BattleTransition
 @onready var _level_holder: Node3D = $LevelHolder
 @onready var _screen_fade: ScreenFade = $ScreenFade
+@onready var _ending_fade: ScreenFade = $EndingFade
+@onready var _end_screen: EndScreen = $EndScreen
 
 
 func _ready() -> void:
@@ -29,6 +34,7 @@ func _ready() -> void:
 	_stage.command_selected.connect(_battle.choose_command)
 	_battle.enemy_defeated.connect(_end_battle)
 	_battle.fled.connect(_flee_battle)
+	_end_screen.menu_requested.connect(_return_to_title)
 	_load_level(starting_level, STARTING_SPAWN_NAME)
 	_player.lock_movement()
 	await _screen_fade.fade_in(GAME_START_FADE_TIME)
@@ -43,11 +49,26 @@ func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
 	_current_level = level_scene.instantiate() as Level
 	_level_holder.add_child(_current_level)
 	_current_level.exit_reached.connect(_change_level)
+	_current_level.goal_reached.connect(_end_game)
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.player_touched.connect(_start_battle)
 		enemy.health.changed.connect(_battle_hud.show_enemy_health)
 
 	_player.global_position = _current_level.get_spawn_position(spawn_name)
+
+
+func _end_game() -> void:
+	if _is_in_battle or _is_changing_level:
+		return
+	_is_changing_level = true
+	_player.start_auto_walk()
+	await _ending_fade.fade_out(ENDING_FADE_TIME)
+	await get_tree().create_timer(ENDING_HOLD_TIME).timeout
+	await _end_screen.reveal()
+
+
+func _return_to_title() -> void:
+	get_tree().change_scene_to_file(title_scene_path)
 
 
 func _change_level(next_level_path: String, spawn_name: StringName) -> void:

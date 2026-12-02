@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4131asqbog7i"]
+
+[ext_resource type="Script" uid="uid://c5040qtei4h7b" path="res://level_goal/level_goal.gd" id="1_e1g4x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+size = Vector3(1, 2, 2.01)
+
+[node name="LevelGoal" type="Area3D" unique_id=1314102817]
+script = ExtResource("1_e1g4x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1862181896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_oyive")

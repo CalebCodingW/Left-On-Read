@@ -16,5 +16,5 @@ func _ready() -> void:
 
 func _on_play_button_pressed() -> void:
 	_play_button.disabled = true
-	await _screen_fade.fade_out(FADE_OUT_TIME)
+	await _screen_fade.fade_out()
 	get_tree().change_scene_to_packed(world_scene)

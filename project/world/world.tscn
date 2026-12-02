@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cxt15cmb6vsrs" path="res://flee/flee.tscn" id="8_4papg"]
 [ext_resource type="PackedScene" uid="uid://q1utgg1m24g8" path="res://screen_fade/screen_fade.tscn" id="8_ai45w"]
 [ext_resource type="PackedScene" uid="uid://dd26g5gxqiamf" path="res://battle_transition/battle_transition.tscn" id="9_fyhu2"]
+[ext_resource type="PackedScene" uid="uid://du5c3irqyjibq" path="res://end_screen/end_screen.tscn" id="11_ov2xu"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qr8yy"]
 panorama = ExtResource("2_sc4t8")
@@ -34,6 +35,7 @@ volumetric_fog_density = 0.1123
 [node name="World" type="Node3D" unique_id=1508749024]
 script = ExtResource("1_4717r")
 starting_level = ExtResource("2_4papg")
+title_scene_path = "uid://cg5cy25nkhxwu"
 
 [node name="SkyBox" type="WorldEnvironment" parent="." unique_id=285094234]
 environment = SubResource("Environment_oyive")
@@ -62,5 +64,11 @@ script = ExtResource("6_fn3g3")
 [node name="BattleTransition" parent="." unique_id=1984522030 instance=ExtResource("9_fyhu2")]
 
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("8_ai45w")]
+
+[node name="EndingFade" parent="." unique_id=55337088 instance=ExtResource("8_ai45w")]
+layer = 101
+color = Color(1, 1, 1, 1)
+
+[node name="EndScreen" parent="." unique_id=999323557 instance=ExtResource("11_ov2xu")]
 
 [node name="LevelHolder" type="Node3D" parent="." unique_id=726593302]

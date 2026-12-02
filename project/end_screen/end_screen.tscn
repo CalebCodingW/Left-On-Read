@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://du5c3irqyjibq"]
+
+[ext_resource type="Script" uid="uid://ul350epj2ia8" path="res://end_screen/end_screen.gd" id="1_72q5w"]
+
+[node name="EndScreen" type="CanvasLayer" unique_id=999323557]
+layer = 101
+script = ExtResource("1_72q5w")
+
+[node name="Label" type="Label" parent="." unique_id=391268045]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -344.0
+offset_top = -55.0
+offset_right = 344.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
+text = "To be continued..."
+
+[node name="MenuButton" type="Button" parent="." unique_id=866581906]
+custom_minimum_size = Vector2(300, 45)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = 73.26999
+offset_right = 65.0
+offset_bottom = 104.26999
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 31
+text = "Return to Menu"
