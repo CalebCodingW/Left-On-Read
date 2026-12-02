@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bakb7u3lg7lsr"]
 
-[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://level_1/level_1.gd" id="1_hs8la"]
+[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://common/level.gd" id="1_hs8la"]
 [ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/textures/paper_ground.tres" id="2_cimb1"]
 [ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_th2oh"]
 [ext_resource type="Material" uid="uid://30q8kmissj8c" path="res://world/textures/bridge_log.tres" id="4_th2oh"]

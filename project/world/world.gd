@@ -4,11 +4,14 @@ const GAME_START_FADE_TIME := 2.0
 const EXIT_WALK_TIME := 1.0
 const STARTING_SPAWN_NAME := &"PlayerSpawn"
 const BATTLE_EXIT_FADE_TIME := 2.0
+const DEFEAT_HOLD_TIME := 1.0
+const DEFEAT_FADE_TIME := 2.0
 const ENDING_FADE_TIME := 1.0
 const ENDING_HOLD_TIME := 2.0
 
 @export var starting_level: PackedScene
 @export_file("*.tscn") var title_scene_path: String
+@export_file("*.tscn") var game_over_scene_path: String
 
 var _is_in_battle := false
 var _is_changing_level := false
@@ -33,11 +36,17 @@ func _ready() -> void:
 	_player.health.changed.connect(_battle_hud.show_player_health)
 	_stage.command_selected.connect(_battle.choose_command)
 	_battle.enemy_defeated.connect(_end_battle)
+	_battle.player_defeated.connect(_lose_battle)
 	_battle.fled.connect(_flee_battle)
 	_end_screen.menu_requested.connect(_return_to_title)
 	_load_level(starting_level, STARTING_SPAWN_NAME)
 	_player.lock_movement()
+	var intro := _current_level.intro_cutscene
+	if intro:
+		intro.prepare(_player)
 	await _screen_fade.fade_in(GAME_START_FADE_TIME)
+	if intro:
+		await intro.play(_player)
 	_player.unlock_movement()
 
 
@@ -113,6 +122,12 @@ func _end_battle() -> void:
 	_current_enemy.queue_free()
 	_return_to_overworld()
 	await _screen_fade.fade_in()
+	
+
+func _lose_battle() -> void:
+	await get_tree().create_timer(DEFEAT_HOLD_TIME).timeout
+	await _screen_fade.fade_out(DEFEAT_FADE_TIME)
+	get_tree().change_scene_to_file(game_over_scene_path)
 
 
 func _flee_battle() -> void:

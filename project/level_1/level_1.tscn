@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://j7n3oo6aufcy"]
 
-[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://level_1/level_1.gd" id="1_10lpg"]
+[ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://common/level.gd" id="1_10lpg"]
 [ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/textures/paper_ground.tres" id="1_kw4bk"]
 [ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_3ockh"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="2_10lpg"]
+[ext_resource type="PackedScene" uid="uid://cfb5qg6h410dv" path="res://intro_cutscene/intro_cutscene.tscn" id="2_rqqjs"]
 [ext_resource type="PackedScene" uid="uid://brisjj30l5gan" path="res://enemy/enemy.tscn" id="3_3ockh"]
 [ext_resource type="Material" uid="uid://m4jlcmc52aop" path="res://world/textures/tree_base.tres" id="6_ifsuo"]
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_vrrqt"]
@@ -126,8 +127,9 @@ size = Vector2(0.84, 1.585)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5nlmj"]
 
-[node name="Level1" type="Node3D" unique_id=693254459]
+[node name="Level1" type="Node3D" unique_id=693254459 node_paths=PackedStringArray("intro_cutscene")]
 script = ExtResource("1_10lpg")
+intro_cutscene = NodePath("IntroCutscene")
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=297678476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20632339, 0.18524647, 3.3973157)
@@ -1692,3 +1694,5 @@ spot_range = 17.561
 spot_attenuation = 2.35
 spot_angle = 14.56
 spot_angle_attenuation = 2.1435297
+
+[node name="IntroCutscene" parent="." unique_id=416251691 instance=ExtResource("2_rqqjs")]

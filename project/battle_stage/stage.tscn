@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0qxfeijumub" path="res://battle_stage/stage.gd" id="1_x2gog"]
 [ext_resource type="Material" uid="uid://cijvxxq0nyomk" path="res://world/textures/stage_side_curtain.tres" id="2_6gjfy"]
+[ext_resource type="Script" uid="uid://b827wujihe53n" path="res://battle_stage/battle_camera.gd" id="2_h6o2l"]
 [ext_resource type="PackedScene" uid="uid://d4grngn7rebkr" path="res://command_menu/command_menu.tscn" id="2_s1463"]
 [ext_resource type="Material" uid="uid://cd7fehxbmjemj" path="res://world/textures/stage_top_curtain.tres" id="3_bjimt"]
 [ext_resource type="Material" uid="uid://cbux64itgwl0b" path="res://world/textures/stage_planks.tres" id="5_tv71f"]
@@ -123,6 +124,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, 0)
 [node name="BattleCamera" type="Camera3D" parent="." unique_id=2105641484]
 transform = Transform3D(1, 0, 0, 0, 0.99904823, 0.043619387, 0, -0.043619387, 0.99904823, 0, 1.7927057, 4.3301826)
 environment = SubResource("Environment_fwm0x")
+script = ExtResource("2_h6o2l")
 
 [node name="StageCurtain" type="StaticBody3D" parent="." unique_id=87772751]
 

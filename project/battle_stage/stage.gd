@@ -7,6 +7,7 @@ signal command_selected(command: CommandBlock.Command)
 @onready var _enemy_spot: Marker3D = $EnemySpot
 @onready var _battle_camera: Camera3D = $BattleCamera
 @onready var _command_menu: CommandMenu = $CommandMenu
+@onready var _camera: BattleCamera = $BattleCamera
 
 
 func _ready() -> void:
@@ -29,5 +30,14 @@ func activate_camera() -> void:
 func open_command_menu() -> void:
 	_command_menu.open()
 	
+	
 func close_command_menu() -> void:
 	_command_menu.close()
+	
+	
+func follow(target: Node3D) -> void:
+	_camera.follow(target)
+
+
+func stop_following() -> void:
+	_camera.stop_following()

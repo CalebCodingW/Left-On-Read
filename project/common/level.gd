@@ -4,6 +4,7 @@ extends Node3D
 signal exit_reached(next_level_path: String, spawn_name: StringName)
 signal goal_reached
 
+@export var intro_cutscene: IntroCutscene
 
 func _ready() -> void:
 	for area in find_children("*", "Area3D", true, false):

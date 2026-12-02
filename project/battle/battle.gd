@@ -1,9 +1,11 @@
 class_name Battle
 extends Node
 
+signal player_defeated
 signal enemy_defeated
 signal fled
 
+const ATTACK_STANDOFF_DISTANCE := 0.75
 const ATTACK_DAMAGE := 2
 const ENEMY_DAMAGE := 2
 const ENEMY_TURN_DELAY := 1.0
@@ -51,11 +53,27 @@ func _begin_player_turn() -> void:
 func _attack() -> void:
 	_is_player_turn = false
 	_stage.close_command_menu()
-	_enemy.health.take_damage(ATTACK_DAMAGE)
+	var start_position := _player.global_position
+	_stage.follow(_player)
+	await _player.run_to(_get_attack_position())
+	_player.attack_hit.connect(_hit_enemy, CONNECT_ONE_SHOT)
+	await _player.attack()
 	if _enemy.health.current == 0:
+		_stage.stop_following()
 		enemy_defeated.emit()
 		return
-	await _run_enemy_turn()
+	await _player.run_to(start_position)
+	_stage.stop_following()
+	_player.start_battle_pose()
+	_run_enemy_turn()
+
+
+func _get_attack_position() -> Vector3:
+	return _enemy.global_position + Vector3.LEFT * ATTACK_STANDOFF_DISTANCE
+
+
+func _hit_enemy() -> void:
+	_enemy.health.take_damage(ATTACK_DAMAGE)
 	
 
 func _block() -> void:
@@ -76,6 +94,8 @@ func _run_enemy_turn() -> void:
 	await get_tree().create_timer(ENEMY_TURN_DELAY).timeout
 	_player.health.take_damage(_get_incoming_damage())
 	if _player.health.current == 0:
+		_player.start_defeat_pose()
+		player_defeated.emit()
 		return
 	if _is_blocking:
 		_is_blocking = false

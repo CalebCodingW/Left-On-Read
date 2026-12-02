@@ -36,6 +36,7 @@ volumetric_fog_density = 0.1123
 script = ExtResource("1_4717r")
 starting_level = ExtResource("2_4papg")
 title_scene_path = "uid://cg5cy25nkhxwu"
+game_over_scene_path = "uid://dtrnle571ed0y"
 
 [node name="SkyBox" type="WorldEnvironment" parent="." unique_id=285094234]
 environment = SubResource("Environment_oyive")
@@ -54,12 +55,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07969165, 0)
 [node name="Stage" parent="." unique_id=1295124641 instance=ExtResource("4_h5o24")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.043056, 0, 0)
 
-[node name="BattleHud" parent="." unique_id=766972459 instance=ExtResource("5_mmdvd")]
+[node name="LevelHolder" type="Node3D" parent="." unique_id=726593302]
 
 [node name="Battle" type="Node" parent="." unique_id=440677244]
 script = ExtResource("6_fn3g3")
 
 [node name="Flee" parent="Battle" unique_id=466754963 instance=ExtResource("8_4papg")]
+
+[node name="BattleHud" parent="." unique_id=766972459 instance=ExtResource("5_mmdvd")]
 
 [node name="BattleTransition" parent="." unique_id=1984522030 instance=ExtResource("9_fyhu2")]
 
@@ -70,5 +73,3 @@ layer = 101
 color = Color(1, 1, 1, 1)
 
 [node name="EndScreen" parent="." unique_id=999323557 instance=ExtResource("11_ov2xu")]
-
-[node name="LevelHolder" type="Node3D" parent="." unique_id=726593302]

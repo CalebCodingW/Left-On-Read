@@ -1,6 +1,10 @@
 class_name Player
 extends CharacterBody3D
 
+signal attack_hit
+
+const RUN_SPEED := 4.0
+const ATTACK_HIT_FRAME := 1
 const SPEED := 4.0
 const JUMP_VELOCITY := 3.5
 const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
@@ -8,7 +12,7 @@ const WALK_SPEED_THRESHOLD := 0.1
 const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
 
-var _is_posing_for_battle := false
+var _is_holding_pose := false
 
 var is_invincible := false
 
@@ -55,7 +59,7 @@ func enter_battle() -> void:
 
 
 func exit_battle() -> void:
-	_is_posing_for_battle = false
+	_is_holding_pose = false
 	unlock_movement()
 	_camera.make_current()
 
@@ -76,13 +80,47 @@ func start_auto_walk() -> void:
 	
 	
 func start_battle_pose() -> void:
-	_is_posing_for_battle = true
+	_is_holding_pose = true
 	_is_facing_right = true
 	_sprite.play("battle")
 	
 
 func start_block_pose() -> void:
 	_sprite.play("block")
+	
+
+func start_defeat_pose() -> void:
+	_is_holding_pose = true
+	_sprite.play("defeat")
+
+
+func release_pose() -> void:
+	_is_holding_pose = false
+
+
+func jump_in_place() -> void:
+	velocity.y = JUMP_VELOCITY
+
+
+func face(is_right: bool) -> void:
+	_is_facing_right = is_right
+	
+
+func run_to(target_position: Vector3) -> void:
+	_is_facing_right = target_position.x > global_position.x
+	_sprite.play("run")
+	var duration := global_position.distance_to(target_position) / RUN_SPEED
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(self, "global_position", target_position, duration)
+	await tween.finished
+
+
+func attack() -> void:
+	_sprite.play("attack")
+	while _sprite.frame < ATTACK_HIT_FRAME:
+		await _sprite.frame_changed
+	attack_hit.emit()
+	await _sprite.animation_finished
 
 
 func start_invincibility() -> void:
@@ -120,7 +158,7 @@ func _update_facing(delta: float) -> void:
 	
 	
 func _update_animation() -> void:
-	if _is_posing_for_battle:
+	if _is_holding_pose:
 		return
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var is_walking := is_on_floor() and horizontal_speed > WALK_SPEED_THRESHOLD
