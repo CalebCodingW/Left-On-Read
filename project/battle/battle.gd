@@ -7,11 +7,14 @@ signal fled
 const ATTACK_DAMAGE := 2
 const ENEMY_DAMAGE := 2
 const ENEMY_TURN_DELAY := 1.0
+const BLOCK_DAMAGE_MULTIPLIER := 0.5
+
 
 var _player: Player
 var _enemy: Enemy
 var _stage: BattleStage
 var _is_player_turn := false
+var _is_blocking := false
 
 @onready var _flee_prompt: Flee = $Flee
 
@@ -36,6 +39,8 @@ func choose_command(command: CommandBlock.Command) -> void:
 			_attack()
 		CommandBlock.Command.FLEE:
 			_start_flee()
+		CommandBlock.Command.BLOCK:
+			_block()
 
 
 func _begin_player_turn() -> void:
@@ -51,6 +56,14 @@ func _attack() -> void:
 		enemy_defeated.emit()
 		return
 	await _run_enemy_turn()
+	
+
+func _block() -> void:
+	_is_player_turn = false
+	_is_blocking = true
+	_stage.close_command_menu()
+	_player.start_block_pose()
+	_run_enemy_turn()
 
 
 func _start_flee() -> void:
@@ -61,7 +74,16 @@ func _start_flee() -> void:
 
 func _run_enemy_turn() -> void:
 	await get_tree().create_timer(ENEMY_TURN_DELAY).timeout
-	_player.health.take_damage(ENEMY_DAMAGE)
+	_player.health.take_damage(_get_incoming_damage())
 	if _player.health.current == 0:
 		return
+	if _is_blocking:
+		_is_blocking = false
+		_player.start_battle_pose()
 	_begin_player_turn()
+	
+
+func _get_incoming_damage() -> int:
+	if _is_blocking:
+		return ceili(ENEMY_DAMAGE * BLOCK_DAMAGE_MULTIPLIER)
+	return ENEMY_DAMAGE

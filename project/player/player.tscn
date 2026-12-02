@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dmqm1w2tcllm1" path="res://player/player_walk.png" id="3_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://5wjhxo6g41fa" path="res://player/player_battle_3.png" id="4_8t03j"]
 [ext_resource type="Texture2D" uid="uid://rjp8a353m0b8" path="res://player/player_walk_2.png" id="4_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://bkf3nlfhgqxow" path="res://player/player_block.png" id="5_hg6s5"]
 [ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="5_qjkh3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qjkh3"]
@@ -33,6 +34,14 @@ animations = [{
 "loop": 1,
 "name": &"battle",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_hg6s5")
+}],
+"loop": 0,
+"name": &"block",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -72,7 +81,7 @@ pixel_size = 0.001
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_oyive")
-animation = &"idle"
+animation = &"block"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=473443194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044047758, 0.47753906, 0.006)

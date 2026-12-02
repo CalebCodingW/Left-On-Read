@@ -79,6 +79,10 @@ func start_battle_pose() -> void:
 	_is_posing_for_battle = true
 	_is_facing_right = true
 	_sprite.play("battle")
+	
+
+func start_block_pose() -> void:
+	_sprite.play("block")
 
 
 func start_invincibility() -> void:

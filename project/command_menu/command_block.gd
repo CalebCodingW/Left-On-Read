@@ -1,7 +1,7 @@
 class_name CommandBlock
 extends Node3D
 
-enum Command { ATTACK, FLEE }
+enum Command { ATTACK, FLEE, BLOCK }
 
 const SELECTED_SCALE := 1.25
 const SCALE_TIME := 0.1

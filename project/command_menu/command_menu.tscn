@@ -14,3 +14,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
 command = 1
 label_text = "FLEE"
 block_color = Color(0.4680791, 0.28659004, 0.47122753, 1)
+
+[node name="BlockBlock" parent="." unique_id=419597255 instance=ExtResource("1_xp78k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0)
+command = 2
+label_text = "BLOCK"
+block_color = Color(0.2591956, 0.36872458, 0.51175565, 1)
