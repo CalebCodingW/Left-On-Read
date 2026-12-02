@@ -17,6 +17,7 @@ var _is_facing_right := true
 
 var _auto_walk_input := Vector2.ZERO
 
+
 @onready var health: Health = $Health
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
 @onready var _camera: Camera3D = $Camera3D
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 		velocity.z = move_toward(velocity.z, 0.0, SPEED)
 
-	_update_facing(input_direction.x, delta)
+	_update_facing(delta)
 	move_and_slide()
 	_update_animation()
 	
@@ -96,20 +97,24 @@ func _blink() -> void:
 	blink_tween.tween_interval(BLINK_INTERVAL)
 
 
-func _update_facing(horizontal_input: float, delta: float) -> void:
-	if horizontal_input > 0.0:
+func _update_facing(delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var screen_speed := velocity.dot(camera.global_basis.x)
+	if screen_speed > WALK_SPEED_THRESHOLD:
 		_is_facing_right = true
-	elif horizontal_input < 0.0:
+	elif screen_speed < -WALK_SPEED_THRESHOLD:
 		_is_facing_right = false
 
-	var target_rotation := 0.0 if _is_facing_right else 180.0
-	_sprite.rotation_degrees.y = move_toward(
-		_sprite.rotation_degrees.y,
+	var target_rotation := camera.global_rotation.y
+	if not _is_facing_right:
+		target_rotation += PI
+	_sprite.rotation.y = rotate_toward(
+		_sprite.rotation.y,
 		target_rotation,
-		FLIP_SPEED_DEGREES_PER_SECOND * delta
+		deg_to_rad(FLIP_SPEED_DEGREES_PER_SECOND) * delta
 	)
-
-
+	
+	
 func _update_animation() -> void:
 	if _is_posing_for_battle:
 		return

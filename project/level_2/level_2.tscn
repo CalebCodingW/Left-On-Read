@@ -5,9 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_th2oh"]
 [ext_resource type="Material" uid="uid://30q8kmissj8c" path="res://world/textures/bridge_log.tres" id="4_th2oh"]
 [ext_resource type="PackedScene" uid="uid://bmlej3eu48okx" path="res://camera_zone/camera_zone.tscn" id="5_7wblf"]
+[ext_resource type="Material" uid="uid://q12iswtxm0ay" path="res://world/textures/log_texture.tres" id="5_tktbf"]
 [ext_resource type="Material" uid="uid://m4jlcmc52aop" path="res://world/textures/tree_base.tres" id="6_smeo2"]
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_tktbf"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_w6h6m"]
+[ext_resource type="Texture2D" uid="uid://mi3wuc5ic4rs" path="res://world/textures/waterfall.png" id="10_w6h6m"]
+[ext_resource type="Script" uid="uid://yhlqu0qr71ex" path="res://waterfall/waterfall.gd" id="11_r8tqj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -25,6 +28,18 @@ size = Vector3(10.0052185, 9.671387, 9.996197)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qr8yy"]
 size = Vector3(10.037109, 1, 10.009064)
 
+[sub_resource type="QuadMesh" id="QuadMesh_r8tqj"]
+lightmap_size_hint = Vector2i(7, 7)
+material = ExtResource("6_smeo2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_n3u2w"]
+material = ExtResource("7_tktbf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_q0u48"]
+material = ExtResource("8_w6h6m")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cjp30"]
+
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_r5c1i"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_r5c1i"]
@@ -35,6 +50,13 @@ size = Vector3(0.065, 3.1646118, 0.065)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7wblf"]
 size = Vector3(10.61, 2.6, 34.055)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upxrs"]
+resource_local_to_scene = true
+albedo_texture = ExtResource("10_w6h6m")
+emission_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_oyive"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ncbsg"]
 albedo_color = Color(0.5251013, 0.5251013, 0.5251013, 1)
@@ -50,6 +72,7 @@ material = ExtResource("4_th2oh")
 size = Vector3(2.6791382, 1, 31.821884)
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_oyive"]
+material = ExtResource("5_tktbf")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oyive"]
 height = 3.1157227
@@ -57,19 +80,7 @@ height = 3.1157227
 [sub_resource type="QuadMesh" id="QuadMesh_5nlmj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
-size = Vector3(1, 1, 0.17138672)
-
-[sub_resource type="QuadMesh" id="QuadMesh_r8tqj"]
-lightmap_size_hint = Vector2i(7, 7)
-material = ExtResource("6_smeo2")
-
-[sub_resource type="QuadMesh" id="QuadMesh_n3u2w"]
-material = ExtResource("7_tktbf")
-
-[sub_resource type="QuadMesh" id="QuadMesh_q0u48"]
-material = ExtResource("8_w6h6m")
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_cjp30"]
+size = Vector3(32.317383, 1, 0.17138672)
 
 [node name="Level2" type="Node3D" unique_id=693254459]
 script = ExtResource("1_hs8la")
@@ -133,8 +144,142 @@ mesh = SubResource("BoxMesh_r5c1i")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0023040771)
 shape = SubResource("BoxShape3D_qr8yy")
 
+[node name="ExitTrees" type="Node3D" parent="Floor2" unique_id=1286846797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48121047, 44.82487)
+
+[node name="Tree1" type="StaticBody3D" parent="Floor2/ExitTrees" unique_id=1412363664]
+transform = Transform3D(1.4861705, 0, 0.44022378, 0, 1.55, 0, -0.44022378, 0, 1.4861705, -2.624, 1.851, -43.856)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=208759648]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=720527695]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=1274676767]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=896568222]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=1364976345]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree1" unique_id=1388626819]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2/ExitTrees/Tree1" unique_id=116197961]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree2" type="StaticBody3D" parent="Floor2/ExitTrees" unique_id=905353568]
+transform = Transform3D(1.4741375, 0, -0.47897634, 0, 1.55, 0, 0.47897634, 0, 1.4741375, 2.499, 1.761, -43.856)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=218015922]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=1451616017]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=2025873358]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=944155870]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=1880512362]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree2" unique_id=351608827]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2/ExitTrees/Tree2" unique_id=1798801475]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree3" type="StaticBody3D" parent="Floor2/ExitTrees" unique_id=1024127688]
+transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, -2.006363, 1.8488256, -45.074677)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=996853054]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=96587893]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=1536950508]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=577118578]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=619926600]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree3" unique_id=709234313]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2/ExitTrees/Tree3" unique_id=1029909398]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree4" type="StaticBody3D" parent="Floor2/ExitTrees" unique_id=1023927473]
+transform = Transform3D(2.0250003, 0, 0, 0, 2.025, 0, 0, 0, 2.0250003, 1.8998826, 2.223661, -45.074677)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=1384373954]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=84604405]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=1802355713]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=2005509630]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=890850032]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Floor2/ExitTrees/Tree4" unique_id=927470716]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2/ExitTrees/Tree4" unique_id=729105781]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="ExitLight" type="OmniLight3D" parent="." unique_id=943937322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9511919, -47.46188)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 2.743
+light_specular = 4.46
+
 [node name="Spikes" type="Node3D" parent="." unique_id=541054036]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.406261, -24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.966378, -24)
 
 [node name="Lines" type="Node3D" parent="Spikes" unique_id=1781320308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.37017822)
@@ -6407,6 +6552,18 @@ mesh = SubResource("BoxMesh_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3676357, 0)
 mesh = SubResource("BoxMesh_7wblf")
 
+[node name="WaterfallWall" type="MeshInstance3D" parent="." unique_id=996250973]
+transform = Transform3D(-1.4610531e-06, 0, -33.425, 0, 33.425, 0, 33.425, 0, -1.4610531e-06, 5.391307, 0, -24.072617)
+material_override = SubResource("StandardMaterial3D_upxrs")
+mesh = SubResource("QuadMesh_oyive")
+script = ExtResource("11_r8tqj")
+
+[node name="WaterfallLower" type="MeshInstance3D" parent="." unique_id=587199645]
+transform = Transform3D(-1.4610531e-06, 33.425, 1.4610531e-06, 0, -1.4610531e-06, 33.425, 33.425, 1.4610531e-06, 6.386466e-14, -7.831378, -7.6762896, -24.072617)
+material_override = SubResource("StandardMaterial3D_upxrs")
+mesh = SubResource("QuadMesh_oyive")
+script = ExtResource("11_r8tqj")
+
 [node name="Bridge" type="Node3D" parent="." unique_id=1674862628]
 
 [node name="BridgePlanks" type="StaticBody3D" parent="Bridge" unique_id=1043479675]
@@ -6537,7 +6694,7 @@ shape = SubResource("BoxShape3D_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49235058, -7.429227)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bridge/BridgePoles" unique_id=2096220387]
-transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, -1.5634007, 0.788, -0.26873207)
+transform = Transform3D(-0.10068079, 0, -0.48996237, 0, 1.585, 0, 0.494862, 0, -0.099683955, -1.5634007, 0.788, -0.26873207)
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgePoles" unique_id=1120532953]
@@ -6545,7 +6702,7 @@ transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, -1.572406, 0.7870252
 shape = SubResource("CylinderShape3D_oyive")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Bridge/BridgePoles" unique_id=724306877]
-transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, 1.5538163, 0.788, -0.26873207)
+transform = Transform3D(-0.10930201, 0, -0.488148, 0, 1.585, 0, 0.49302948, 0, -0.10821981, 1.5538163, 0.788, -0.26873207)
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Bridge/BridgePoles" unique_id=531726615]
@@ -6556,7 +6713,7 @@ shape = SubResource("CylinderShape3D_oyive")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49235058, -39.87261)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bridge/BridgePolesEnd" unique_id=556577573]
-transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, -1.5634007, 0.788, -0.26873207)
+transform = Transform3D(-0.13495535, 0, -0.48181525, 0, 1.585, 0, 0.4866334, 0, -0.13361916, -1.5634007, 0.788, -0.26873207)
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgePolesEnd" unique_id=297461660]
@@ -6564,7 +6721,7 @@ transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, -1.572406, 0.7870252
 shape = SubResource("CylinderShape3D_oyive")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Bridge/BridgePolesEnd" unique_id=224381842]
-transform = Transform3D(0.505, 0, 0, 0, 1.585, 0, 0, 0, 0.5, 1.5538163, 0.788, -0.26873207)
+transform = Transform3D(-0.11788992, 0, -0.48618495, 0, 1.585, 0, 0.4910468, 0, -0.116722696, 1.5538163, 0.788, -0.26873207)
 mesh = SubResource("TubeTrailMesh_oyive")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Bridge/BridgePolesEnd" unique_id=1566347223]
@@ -6572,27 +6729,29 @@ transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, 1.5569826, 0.7870252
 shape = SubResource("CylinderShape3D_oyive")
 
 [node name="BridgeRopesLeft" type="StaticBody3D" parent="Bridge" unique_id=194934723]
-transform = Transform3D(-1.4177789e-06, 0, -1, 0, 0.155, 0, 32.435, 0, -4.371139e-08, -1.593, 1.3066515, -24.003)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.593, 1.3066515, -24.003)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bridge/BridgeRopesLeft" unique_id=1228834902]
+transform = Transform3D(32.5, 0, 0, 0, -0.15, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("QuadMesh_5nlmj")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Bridge/BridgeRopesLeft" unique_id=157663912]
-transform = Transform3D(-0.99999994, 0, 8.742278e-08, 0, 0.99999994, 0, -8.742277e-08, 0, -1, 0, 0, -0.0635854)
+transform = Transform3D(-32.4, 0, 1.509958e-07, 0, 0.15, 0, -4.8922643e-06, 0, -1, 0, 0, -0.0635854)
 mesh = SubResource("QuadMesh_5nlmj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgeRopesLeft" unique_id=257615164]
-transform = Transform3D(0.99999905, 0, 0, 0, 0.99999976, 0, -1.0345502e-11, 0, 1, 0, 0, 0.00024414063)
+transform = Transform3D(0.99999905, 0, 0, 0, 0.99999976, 0, -1.0345502e-11, 0, 1, 0.20263672, 0, 0.00024414063)
 shape = SubResource("BoxShape3D_r5c1i")
 
 [node name="BridgeRopesRight" type="StaticBody3D" parent="Bridge" unique_id=1050297218]
-transform = Transform3D(-1.4177789e-06, 0, -1, 0, 0.155, 0, 32.435, 0, -4.371139e-08, 1.532, 1.3066515, -24.003)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.532, 1.3066515, -24.003)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bridge/BridgeRopesRight" unique_id=1487493687]
+transform = Transform3D(32.4, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("QuadMesh_5nlmj")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Bridge/BridgeRopesRight" unique_id=449191356]
-transform = Transform3D(-0.99999994, 0, 8.742278e-08, 0, 0.99999994, 0, -8.742277e-08, 0, -1, 0, 0, -0.0635854)
+transform = Transform3D(-32.4, 0, 1.509958e-07, 0, 0.15, 0, -4.8922643e-06, 0, -1, 0, 0, -0.0635854)
 mesh = SubResource("QuadMesh_5nlmj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgeRopesRight" unique_id=1929895519]
@@ -6606,73 +6765,11 @@ transform = Transform3D(-4.371139e-08, 0.26723838, -0.96363044, 0, 0.96363044, 0
 transform = Transform3D(15.61, 0, 0, 0, 15.61, 0, 0, 0, 15.61, 0, 0.10222709, -24)
 camera = NodePath("../BridgeCamera")
 
-[node name="ExitLight" type="OmniLight3D" parent="." unique_id=943937322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9511919, -47.46188)
-light_energy = 16.0
-light_indirect_energy = 0.0
-light_volumetric_fog_energy = 2.743
-light_specular = 4.46
-
-[node name="Node3D" type="Node3D" parent="." unique_id=1286846797]
-
-[node name="Tree1" type="StaticBody3D" parent="Node3D" unique_id=1412363664]
-transform = Transform3D(1.4861705, 0, 0.44022378, 0, 1.55, 0, -0.44022378, 0, 1.4861705, -2.624, 1.851, -43.856)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=208759648]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=720527695]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=1274676767]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=896568222]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=1364976345]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Node3D/Tree1" unique_id=1388626819]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tree1" unique_id=116197961]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
-
-[node name="Tree2" type="StaticBody3D" parent="Node3D" unique_id=905353568]
-transform = Transform3D(1.4741375, 0, -0.47897634, 0, 1.55, 0, 0.47897634, 0, 1.4741375, 2.499, 1.761, -43.856)
-
-[node name="TreeBaseFront" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=218015922]
-transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseRight" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=1451616017]
-transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeBaseLeft" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=2025873358]
-transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
-mesh = SubResource("QuadMesh_r8tqj")
-
-[node name="TreeLeafFront" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=944155870]
-transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafMid" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=1880512362]
-transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
-mesh = SubResource("QuadMesh_n3u2w")
-
-[node name="TreeLeafBack" type="MeshInstance3D" parent="Node3D/Tree2" unique_id=351608827]
-transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
-mesh = SubResource("QuadMesh_q0u48")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tree2" unique_id=1798801475]
-transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
-shape = SubResource("CylinderShape3D_cjp30")
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1453737184]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8625603, 2.5035067, -24.054)
+light_energy = 11.931
+light_indirect_energy = 4.168
+light_volumetric_fog_energy = 16.0
+light_size = 0.53
+area_range = 2.021
+area_size = Vector2(31.53484, 27.779627)
