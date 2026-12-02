@@ -8,14 +8,18 @@ const FADE_TIME := 0.2
 
 func _ready() -> void:
 	_overlay.modulate.a = 0.0
+	
+	
+func start_black() -> void:
+	_overlay.modulate.a = 1.0
 
 
 func fade_out(duration: float = FADE_TIME) -> void:
 	await _fade_to(3.0, duration)
 
 
-func fade_in() -> void:
-	await _fade_to(0.0, FADE_TIME)
+func fade_in(duration: float = FADE_TIME) -> void:
+	await _fade_to(0.0, duration)
 
 
 func _fade_to(target_alpha: float, duration: float) -> void:

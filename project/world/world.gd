@@ -1,5 +1,6 @@
 extends Node3D
 
+const GAME_START_FADE_TIME := 2.0
 const EXIT_WALK_TIME := 1.0
 const STARTING_SPAWN_NAME := &"PlayerSpawn"
 const BATTLE_EXIT_FADE_TIME := 2.0
@@ -23,11 +24,15 @@ var _enemy_return_position := Vector3.ZERO
 
 
 func _ready() -> void:
+	_screen_fade.start_black()
 	_player.health.changed.connect(_battle_hud.show_player_health)
 	_stage.command_selected.connect(_battle.choose_command)
 	_battle.enemy_defeated.connect(_end_battle)
 	_battle.fled.connect(_flee_battle)
 	_load_level(starting_level, STARTING_SPAWN_NAME)
+	_player.lock_movement()
+	await _screen_fade.fade_in(GAME_START_FADE_TIME)
+	_player.unlock_movement()
 
 
 func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
