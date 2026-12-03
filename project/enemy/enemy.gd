@@ -19,6 +19,7 @@ const WAITING_STATE := &"Waiting"
 const CHASING_STATE := &"Chasing"
 const MOVING_STATE := &"Moving"
 const RECOVERING_STATE := &"Recovering"
+const DEFEAT_TIME := 0.5
 const NOTICING_STATES: Array[StringName] = [MOVING_STATE, WAITING_STATE]
 
 @export var direction := Vector3.RIGHT
@@ -94,6 +95,13 @@ func take_turn(player: Player, stage: BattleStage) -> void:
 func receive_attack(damage: int) -> void:
 	health.take_damage(damage)
 	HurtFlash.play(_sprite)
+	
+	
+func defeat() -> void:
+	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tween.tween_property(_sprite, "scale", Vector3.ZERO, DEFEAT_TIME)
+	await tween.finished
+	_sprite.hide()
 
 
 func _headbutt() -> void:

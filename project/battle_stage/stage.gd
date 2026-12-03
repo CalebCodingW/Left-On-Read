@@ -5,8 +5,10 @@ signal command_selected(command: CommandBlock.Command)
 
 const MUSIC_FADE_TIME := 1.0
 const SILENT_DECIBELS := -60.0
+const VICTORY_POP_TIME := 0.4
 
 @export var step_sounds: Array[AudioStream] = []
+
 @onready var _player_spot: Marker3D = $PlayerSpot
 @onready var _enemy_spot: Marker3D = $EnemySpot
 @onready var _camera: BattleCamera = $BattleCamera
@@ -14,6 +16,7 @@ const SILENT_DECIBELS := -60.0
 @onready var _music: AudioStreamPlayer = $Music
 @onready var _select_sound: AudioStreamPlayer = $SelectSound
 @onready var _hit_sound: AudioStreamPlayer = $HitSound
+@onready var _victory_label: Label = $VictoryLayer/VictoryLabel
 @onready var _music_volume: float = _music.volume_db
 
 
@@ -52,6 +55,18 @@ func stop_following() -> void:
 
 func play_hit_sound() -> void:
 	_hit_sound.play()
+
+
+func show_victory() -> void:
+	_victory_label.pivot_offset = _victory_label.size / 2.0
+	_victory_label.scale = Vector2.ZERO
+	_victory_label.show()
+	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_victory_label, "scale", Vector2.ONE, VICTORY_POP_TIME)
+
+
+func hide_victory() -> void:
+	_victory_label.hide()
 
 
 func start_music() -> void:

@@ -7,6 +7,7 @@ signal fled
 
 const ATTACK_DAMAGE := 3
 const BLOCK_DAMAGE_MULTIPLIER := 0.5
+const VICTORY_HOLD_TIME := 2.0
 
 var _player: Player
 var _enemy: Enemy
@@ -59,15 +60,24 @@ func _attack() -> void:
 	await _player.run_to(_get_attack_position())
 	_player.attack_hit.connect(_hit_enemy, CONNECT_ONE_SHOT)
 	await _player.attack()
-	if _enemy.health.current == 0:
-		_stage.stop_following()
+	var is_enemy_defeated := _enemy.health.current == 0
+	if is_enemy_defeated:
 		_stage.stop_music()
-		enemy_defeated.emit()
-		return
+		await _enemy.defeat()
 	await _player.run_to(start_position)
 	_stage.stop_following()
 	_player.start_battle_pose()
+	if is_enemy_defeated:
+		await _celebrate_victory()
+		return
 	_run_enemy_turn()
+
+
+func _celebrate_victory() -> void:
+	_stage.show_victory()
+	await get_tree().create_timer(VICTORY_HOLD_TIME).timeout
+	_stage.hide_victory()
+	enemy_defeated.emit()
 
 
 func _get_attack_position() -> Vector3:

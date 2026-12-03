@@ -5,7 +5,7 @@ signal triggered(cutscene: BossCutscene)
 
 const DIVE_TIME := 0.3
 const LANDING_HOLD_TIME := 0.2
-const ROAR_PAUSE := 2
+const ROAR_PAUSE := 2.0
 const ROAR_LINE := "[shake rate=30.0 level=12]ROAAAARRRR![/shake]"
 const PLAYER_SPEAK_LINE := "Come on, I was so close!"
 const PLAYER_BATTLE_LINE := "I don't know what's going on...BUT GET OUTTA MY WAY!"

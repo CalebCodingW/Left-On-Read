@@ -38,6 +38,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0
 pixel_size = 0.00095
 texture = ExtResource("3_xyk8k")
 
+[node name="Sprite3D6" type="Sprite3D" parent="AttackBlock" unique_id=799046025]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.006779313, -0.46121943, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("3_xyk8k")
+
 [node name="FleeBlock" parent="." unique_id=1283668654 instance=ExtResource("1_xp78k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005591929, 0, 0)
 command = 1
@@ -70,6 +75,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.00
 pixel_size = 0.00095
 texture = ExtResource("4_x2yvq")
 
+[node name="Sprite3D10" type="Sprite3D" parent="FleeBlock" unique_id=111951951]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0022576451, -0.47750425, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
 [node name="BlockBlock" parent="." unique_id=419597255 instance=ExtResource("1_xp78k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5944082, 0, 0)
 command = 2
@@ -99,5 +109,10 @@ texture = ExtResource("5_behoy")
 
 [node name="Sprite3D13" type="Sprite3D" parent="BlockBlock" unique_id=1177379336]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.008690953, 0.4875927, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")
+
+[node name="Sprite3D14" type="Sprite3D" parent="BlockBlock" unique_id=721223257]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.008690953, -0.47843224, 0.017991424)
 pixel_size = 0.00095
 texture = ExtResource("5_behoy")

@@ -744,3 +744,18 @@ bus = &"SFX"
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=842400566]
 stream = ExtResource("13_e7sfy")
 bus = &"SFX"
+
+[node name="VictoryLayer" type="CanvasLayer" parent="." unique_id=318187478]
+layer = 5
+
+[node name="VictoryLabel" type="Label" parent="VictoryLayer" unique_id=1808839487]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 107
+text = "VICTORY!"
+horizontal_alignment = 1
+vertical_alignment = 1
