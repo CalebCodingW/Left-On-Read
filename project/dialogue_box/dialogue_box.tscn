@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bvfnygkwcd2ae"]
+
+[ext_resource type="Script" uid="uid://csfello74dtwu" path="res://dialogue_box/dialogue_box.gd" id="1_rgaxe"]
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1429660644]
+layer = 10
+script = ExtResource("1_rgaxe")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1893167250]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -562.46497
+offset_right = 350.0
+offset_bottom = -482.46405
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Text" type="RichTextLabel" parent="Panel" unique_id=1194249275]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/bold_font_size = 35
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

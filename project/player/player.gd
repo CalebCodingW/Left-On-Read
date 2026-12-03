@@ -92,6 +92,11 @@ func start_block_pose() -> void:
 func start_defeat_pose() -> void:
 	_is_holding_pose = true
 	_sprite.play("defeat")
+	
+
+func start_speak_pose() -> void:
+	_is_holding_pose = true
+	_sprite.play("speak")
 
 
 func release_pose() -> void:
@@ -159,6 +164,9 @@ func _update_facing(delta: float) -> void:
 	
 func _update_animation() -> void:
 	if _is_holding_pose:
+		return
+	if not is_on_floor():
+		_sprite.play("jump" if velocity.y > 0.0 else "fall")
 		return
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var is_walking := is_on_floor() and horizontal_speed > WALK_SPEED_THRESHOLD

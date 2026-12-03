@@ -127,6 +127,20 @@ size = Vector2(0.84, 1.585)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5nlmj"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kc2v0"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r8kyd"]
+material = SubResource("StandardMaterial3D_kc2v0")
+top_radius = 0.0
+bottom_radius = 1.323
+height = 9.310425
+
 [node name="Level1" type="Node3D" unique_id=693254459 node_paths=PackedStringArray("intro_cutscene")]
 script = ExtResource("1_10lpg")
 intro_cutscene = NodePath("IntroCutscene")
@@ -1683,6 +1697,10 @@ spot_attenuation = 2.35
 spot_angle = 14.56
 spot_angle_attenuation = 2.1435297
 
+[node name="SpotlightCone" type="MeshInstance3D" parent="." unique_id=1344505530]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 0.17594361, 3.4008079, 3.5104856)
+mesh = SubResource("CylinderMesh_r8kyd")
+
 [node name="ForestSpotlight2" type="SpotLight3D" parent="." unique_id=425040394]
 transform = Transform3D(0.9998477, -0.017409893, 0.0012174189, 0, 0.06975651, 0.9975641, -0.017452406, -0.99741215, 0.06974588, 5.88843, 5.683516, -4.2560906)
 light_energy = 4.603
@@ -1694,5 +1712,9 @@ spot_range = 17.561
 spot_attenuation = 2.35
 spot_angle = 14.56
 spot_angle_attenuation = 2.1435297
+
+[node name="SpotlightCone2" type="MeshInstance3D" parent="." unique_id=412698215]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 5.967386, 5.0449944, -4.4759083)
+mesh = SubResource("CylinderMesh_r8kyd")
 
 [node name="IntroCutscene" parent="." unique_id=416251691 instance=ExtResource("2_rqqjs")]

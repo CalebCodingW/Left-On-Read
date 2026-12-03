@@ -31,9 +31,11 @@ func play(player: Player) -> void:
 	await get_tree().create_timer(LOOK_PAUSE).timeout
 	player.face(true)
 	await get_tree().create_timer(LOOK_PAUSE).timeout
+	player.start_speak_pose()
 	await _reveal_text()
 	await get_tree().create_timer(TEXT_HOLD_TIME).timeout
 	_text_box.hide()
+	player.release_pose()
 	_retract_bars()
 
 

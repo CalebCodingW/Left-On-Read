@@ -5,6 +5,7 @@ const EXIT_WALK_TIME := 1.0
 const STARTING_SPAWN_NAME := &"PlayerSpawn"
 const BATTLE_EXIT_FADE_TIME := 2.0
 const DEFEAT_HOLD_TIME := 1.0
+const RESPAWN_FADE_TIME := 0.5
 const DEFEAT_FADE_TIME := 2.0
 const ENDING_FADE_TIME := 1.0
 const ENDING_HOLD_TIME := 2.0
@@ -15,6 +16,7 @@ const ENDING_HOLD_TIME := 2.0
 
 var _is_in_battle := false
 var _is_changing_level := false
+var _is_in_cutscene := false
 var _current_level: Level
 var _current_enemy: Enemy
 var _player_return_position := Vector3.ZERO
@@ -59,11 +61,35 @@ func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
 	_level_holder.add_child(_current_level)
 	_current_level.exit_reached.connect(_change_level)
 	_current_level.goal_reached.connect(_end_game)
+	_current_level.player_fell.connect(_respawn_player)
+	var boss_cutscene := _current_level.boss_cutscene
+	print("boss cutscene: ", boss_cutscene)
+	if boss_cutscene:
+		boss_cutscene.triggered.connect(_play_boss_cutscene)
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.player_touched.connect(_start_battle)
 		enemy.health.changed.connect(_battle_hud.show_enemy_health)
 
 	_player.global_position = _current_level.get_spawn_position(spawn_name)
+
+
+func _respawn_player(spawn_name: StringName) -> void:
+	_player.lock_movement()
+	await _screen_fade.fade_out(RESPAWN_FADE_TIME)
+	_player.velocity = Vector3.ZERO
+	_player.global_position = _current_level.get_spawn_position(spawn_name)
+	await _screen_fade.fade_in(RESPAWN_FADE_TIME)
+	_player.unlock_movement()
+
+
+func _play_boss_cutscene(cutscene: BossCutscene) -> void:
+	if _is_in_battle or _is_changing_level or _is_in_cutscene:
+		return
+	_is_in_cutscene = true
+	_player.lock_movement()
+	await cutscene.play(_player)
+	_is_in_cutscene = false
+	_start_battle(cutscene.boss)
 
 
 func _end_game() -> void:
@@ -94,7 +120,7 @@ func _change_level(next_level_path: String, spawn_name: StringName) -> void:
 
 
 func _start_battle(enemy: Enemy) -> void:
-	if _is_in_battle or _is_changing_level or _player.is_invincible:
+	if _is_in_battle or _is_changing_level or _is_in_cutscene or _player.is_invincible:
 		return
 	_is_in_battle = true
 	_current_enemy = enemy
@@ -122,7 +148,7 @@ func _end_battle() -> void:
 	_current_enemy.queue_free()
 	_return_to_overworld()
 	await _screen_fade.fade_in()
-	
+
 
 func _lose_battle() -> void:
 	await get_tree().create_timer(DEFEAT_HOLD_TIME).timeout
