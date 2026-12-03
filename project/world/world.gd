@@ -62,6 +62,8 @@ func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
 	_current_level.exit_reached.connect(_change_level)
 	_current_level.goal_reached.connect(_end_game)
 	_current_level.player_fell.connect(_respawn_player)
+	_current_level.step_sounds_changed.connect(_player.set_step_sounds)
+	_player.set_step_sounds(_current_level.default_step_sounds)
 	var boss_cutscene := _current_level.boss_cutscene
 	if boss_cutscene:
 		boss_cutscene.triggered.connect(_play_boss_cutscene)
@@ -103,8 +105,8 @@ func _end_game() -> void:
 
 func _return_to_title() -> void:
 	get_tree().change_scene_to_file(title_scene_path)
-
-
+	
+	
 func _change_level(next_level_path: String, spawn_name: StringName) -> void:
 	if _is_changing_level or _is_in_battle:
 		return
@@ -116,8 +118,8 @@ func _change_level(next_level_path: String, spawn_name: StringName) -> void:
 	await _screen_fade.fade_in()
 	_player.unlock_movement()
 	_is_changing_level = false
-
-
+	
+	
 func _start_battle(enemy: Enemy) -> void:
 	if _is_in_battle or _is_changing_level or _is_in_cutscene or _player.is_invincible:
 		return
@@ -125,11 +127,11 @@ func _start_battle(enemy: Enemy) -> void:
 	_current_enemy = enemy
 	_player_return_position = _player.global_position
 	_enemy_return_position = enemy.global_position
-
+	
 	_player.enter_battle()
 	enemy.enter_battle()
 	await _battle_transition.cover()
-
+	
 	_player.global_position = _stage.get_player_position()
 	_player.start_battle_pose()
 	enemy.global_position = _stage.get_enemy_position()
@@ -138,23 +140,23 @@ func _start_battle(enemy: Enemy) -> void:
 	_battle_hud.show_enemy_health(enemy.health.current, enemy.health.maximum)
 	_battle_hud.open()
 	await _battle_transition.reveal()
-
+	
 	_battle.start(_player, enemy, _stage)
-
-
+	
+	
 func _end_battle() -> void:
 	await _screen_fade.fade_out(BATTLE_EXIT_FADE_TIME)
 	_current_enemy.queue_free()
 	_return_to_overworld()
 	await _screen_fade.fade_in()
-
-
+	
+	
 func _lose_battle() -> void:
 	await get_tree().create_timer(DEFEAT_HOLD_TIME).timeout
 	await _screen_fade.fade_out(DEFEAT_FADE_TIME)
 	get_tree().change_scene_to_file(game_over_scene_path)
-
-
+	
+	
 func _flee_battle() -> void:
 	await _screen_fade.fade_out(BATTLE_EXIT_FADE_TIME)
 	_current_enemy.global_position = _enemy_return_position
@@ -162,8 +164,8 @@ func _flee_battle() -> void:
 	_return_to_overworld()
 	_player.start_invincibility()
 	await _screen_fade.fade_in()
-
-
+	
+	
 func _return_to_overworld() -> void:
 	_battle_hud.close()
 	_player.global_position = _player_return_position

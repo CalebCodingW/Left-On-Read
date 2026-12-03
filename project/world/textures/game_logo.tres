@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://d2j1oohugxg8m"]
 
-[ext_resource type="Texture2D" uid="uid://dftb2r8xhtr4f" path="res://world/textures/game_logo.png" id="1_fngkb"]
+[ext_resource type="Texture2D" uid="uid://btm66llbxc6bq" path="res://title_screen/game_logo.png" id="1_fngkb"]
 
 [resource]
 transparency = 2

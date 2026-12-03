@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bid37og2n8ast" path="res://title_screen/title_screen.gd" id="1_vbjqi"]
 [ext_resource type="PackedScene" uid="uid://bh1lbdwrw0f01" path="res://world/world.tscn" id="2_0m3ch"]
 [ext_resource type="PackedScene" uid="uid://q1utgg1m24g8" path="res://screen_fade/screen_fade.tscn" id="4_0m3ch"]
+[ext_resource type="AudioStream" uid="uid://fp3jfbfk0sgi" path="res://title_screen/title_screen_theme.ogg" id="6_fk0fn"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_oyive"]
 material = ExtResource("1_dxpbd")
@@ -13,11 +14,19 @@ material = ExtResource("1_dxpbd")
 material = ExtResource("1_g2mvh")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5c1i"]
-albedo_color = Color(0.35363743, 0.2958517, 0.28289577, 1)
+albedo_color = Color(0.068633065, 0.06430489, 0.05603371, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_oyive"]
 material = SubResource("StandardMaterial3D_r5c1i")
 size = Vector3(2.1689453, 0.084106445, 1.6834869)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fk0fn"]
+albedo_color = Color(0.47007585, 0.47007585, 0.47007585, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_oyive"]
+material = SubResource("StandardMaterial3D_fk0fn")
+rings = 12
+ring_segments = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8yy"]
 albedo_color = Color(0.39793774, 0.25011054, 0.09838838, 1)
@@ -32,6 +41,13 @@ albedo_color = Color(0.37000024, 0.19870579, 0.062081695, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_21tev"]
 material = SubResource("StandardMaterial3D_5nlmj")
 size = Vector3(0.75, 4.665, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqrgu"]
+albedo_color = Color(0.26057214, 0.05146844, 0.040804528, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oyive"]
+material = SubResource("StandardMaterial3D_oqrgu")
+size = Vector2(3.375, 5.715)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21tev"]
 albedo_color = Color(0, 0, 0, 1)
@@ -66,6 +82,26 @@ mesh = SubResource("BoxMesh_oyive")
 transform = Transform3D(0.97992456, 0.19936793, 0, -0.19633904, 0.9650374, 0.17364818, 0.034619875, -0.17016214, 0.9848077, -0.011727445, 0.38670498, 0.8510152)
 mesh = SubResource("BoxMesh_oyive")
 
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Book" unique_id=247988703]
+transform = Transform3D(3.129896e-09, 0.26897258, -0.023531971, -2.0572302e-09, -0.023531971, -0.26897258, -0.27, 3.2972858e-09, 1.7766145e-09, 0.7002981, 0.06699097, 0)
+mesh = SubResource("TorusMesh_oyive")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Book" unique_id=410583822]
+transform = Transform3D(3.129896e-09, 0.26897258, -0.023531971, -2.0572302e-09, -0.023531971, -0.26897258, -0.27, 3.2972858e-09, 1.7766145e-09, 0.3161692, 0.17449832, 0)
+mesh = SubResource("TorusMesh_oyive")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Book" unique_id=1602100375]
+transform = Transform3D(3.129896e-09, 0.26897258, -0.023531971, -2.0572302e-09, -0.023531971, -0.26897258, -0.27, 3.2972858e-09, 1.7766145e-09, -0.00038075447, 0.23174024, 0)
+mesh = SubResource("TorusMesh_oyive")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Book" unique_id=1039894815]
+transform = Transform3D(3.129896e-09, 0.26897258, -0.023531971, -2.0572302e-09, -0.023531971, -0.26897258, -0.27, 3.2972858e-09, 1.7766145e-09, -0.38396358, 0.3251845, 0)
+mesh = SubResource("TorusMesh_oyive")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Book" unique_id=1554612340]
+transform = Transform3D(3.129896e-09, 0.26897258, -0.023531971, -2.0572302e-09, -0.023531971, -0.26897258, -0.27, 3.2972858e-09, 1.7766145e-09, -0.7810638, 0.37166414, 0)
+mesh = SubResource("TorusMesh_oyive")
+
 [node name="Table" type="Node3D" parent="." unique_id=1277705920]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Table" unique_id=1440968431]
@@ -87,6 +123,10 @@ mesh = SubResource("BoxMesh_21tev")
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="Table" unique_id=1130891628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.779, -2.67, -3.9)
 mesh = SubResource("BoxMesh_21tev")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Table" unique_id=1218800988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21476698, 0, 0)
+mesh = SubResource("PlaneMesh_oyive")
 
 [node name="Walls" type="Node3D" parent="." unique_id=451798610]
 
@@ -118,11 +158,18 @@ mesh = SubResource("BoxMesh_qr8yy")
 transform = Transform3D(-4.371139e-08, -0.9935719, 0.11320324, 0, 0.11320324, 0.9935719, -1, 4.3430408e-08, -4.9482707e-09, 0.46878886, 5.2473164, 0)
 spot_range = 307.091
 spot_attenuation = -0.19
-spot_angle = 37.88
+spot_angle = 24.33
 spot_angle_attenuation = 1.2311447
 
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=498416791]
+transform = Transform3D(-4.371139e-08, -0.9935719, 0.11320324, 0, 0.11320324, 0.9935719, -1, 4.3430408e-08, -4.9482707e-09, 0.46878886, 5.2473164, 0)
+spot_range = 307.091
+spot_attenuation = -0.19
+spot_angle = 36.11
+spot_angle_attenuation = 3.363585
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1687971380]
-transform = Transform3D(-4.371139e-08, -0.5075384, 0.8616291, 0, 0.8616291, 0.5075384, -1, 2.2185207e-08, -3.7663007e-08, 3.1151776, 2.765583, 0)
+transform = Transform3D(-4.371139e-08, -0.5075384, 0.8616291, 0, 0.8616291, 0.5075384, -1, 2.2185207e-08, -3.7663007e-08, 3.1151776, 2.433667, 0)
 current = true
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=442723363]
@@ -135,11 +182,16 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -110.0
-offset_top = -223.94
+offset_top = -137.20999
 offset_right = 110.0
-offset_bottom = -159.93973
+offset_bottom = -73.20947
 grow_horizontal = 2
 grow_vertical = 0
 text = "Play"
 
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("4_0m3ch")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1709980097]
+stream = ExtResource("6_fk0fn")
+volume_db = -6.386
+autoplay = true

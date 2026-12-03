@@ -181,3 +181,6 @@ transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.996
 [node name="Health" type="Node" parent="." unique_id=566680274]
 script = ExtResource("5_qjkh3")
 maximum = 20
+
+[node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=2004818756]
+volume_db = -5.025

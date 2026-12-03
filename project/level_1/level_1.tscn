@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_vrrqt"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_rqqjs"]
 [ext_resource type="Material" uid="uid://q12iswtxm0ay" path="res://world/textures/log_texture.tres" id="9_vrrqt"]
+[ext_resource type="AudioStream" uid="uid://c5ioriocg3n6h" path="res://level_1/a_sticky_encounter.ogg" id="11_6qdp0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -1718,3 +1719,8 @@ transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9
 mesh = SubResource("CylinderMesh_r8kyd")
 
 [node name="IntroCutscene" parent="." unique_id=416251691 instance=ExtResource("2_rqqjs")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=82114378]
+stream = ExtResource("11_6qdp0")
+volume_db = -15.291
+autoplay = true

@@ -12,6 +12,10 @@ const WALK_SPEED_THRESHOLD := 0.1
 const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
 const FLINCH_TIME := 0.4
+const WALK_ANIMATION := &"walk"
+
+var _step_sounds: Array[AudioStream] = []
+var _next_step_index := 0
 
 var _is_holding_pose := false
 
@@ -22,11 +26,15 @@ var _is_facing_right := true
 
 var _auto_walk_input := Vector2.ZERO
 
-
+@onready var _step_player: AudioStreamPlayer = $StepPlayer
 @onready var health: Health = $Health
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
 @onready var _camera: Camera3D = $Camera3D
 
+
+func _ready() -> void:
+	_sprite.frame_changed.connect(_on_sprite_frame_changed)
+	
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -144,6 +152,19 @@ func flinch() -> void:
 
 func flash_hurt() -> void:
 	HurtFlash.play(_sprite)
+	
+	
+func set_step_sounds(step_sounds: Array[AudioStream]) -> void:
+	_step_sounds = step_sounds
+	_next_step_index = 0
+	
+	
+func _on_sprite_frame_changed() -> void:
+	if _sprite.animation != WALK_ANIMATION or _step_sounds.is_empty():
+		return
+	_step_player.stream = _step_sounds[_next_step_index]
+	_step_player.play()
+	_next_step_index = (_next_step_index + 1) % _step_sounds.size()
 
 
 func start_invincibility() -> void:
@@ -188,6 +209,6 @@ func _update_animation() -> void:
 		return
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var is_walking := is_on_floor() and horizontal_speed > WALK_SPEED_THRESHOLD
-	var animation_name := &"walk" if is_walking else &"idle"
+	var animation_name := WALK_ANIMATION if is_walking else &"idle"
 	if _sprite.animation != animation_name:
 		_sprite.play(animation_name)
