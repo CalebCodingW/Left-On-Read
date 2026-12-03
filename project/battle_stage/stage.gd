@@ -3,11 +3,16 @@ extends Node3D
 
 signal command_selected(command: CommandBlock.Command)
 
+const MUSIC_FADE_TIME := 1.0
+const SILENT_DECIBELS := -60.0
+
 @onready var _player_spot: Marker3D = $PlayerSpot
 @onready var _enemy_spot: Marker3D = $EnemySpot
 @onready var _battle_camera: Camera3D = $BattleCamera
 @onready var _command_menu: CommandMenu = $CommandMenu
 @onready var _camera: BattleCamera = $BattleCamera
+@onready var _music: AudioStreamPlayer = $Music
+@onready var _music_volume: float = _music.volume_db
 
 
 func _ready() -> void:
@@ -29,15 +34,26 @@ func activate_camera() -> void:
 
 func open_command_menu() -> void:
 	_command_menu.open()
-	
-	
+
+
 func close_command_menu() -> void:
 	_command_menu.close()
-	
-	
+
+
 func follow(target: Node3D) -> void:
 	_camera.follow(target)
 
 
 func stop_following() -> void:
 	_camera.stop_following()
+
+
+func start_music() -> void:
+	_music.volume_db = _music_volume
+	_music.play()
+
+
+func stop_music() -> void:
+	var tween := create_tween()
+	tween.tween_property(_music, "volume_db", SILENT_DECIBELS, MUSIC_FADE_TIME)
+	tween.tween_callback(_music.stop)

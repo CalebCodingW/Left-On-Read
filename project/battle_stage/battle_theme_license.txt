@@ -1,0 +1,12 @@
+Title:    Backfoot
+Author:   Centurion_of_war
+Source:   https://opengameart.org/node/188894
+Published on OpenGameArt: 2026-05-30
+Licence:  CC0 1.0 Universal (Public Domain Dedication)
+          https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded: 2026-12-03
+
+The author has dedicated this work to the public domain under CC0 1.0.
+No attribution is required. Credit is given in the game.
+
+Used as: battle music (res://battle_stage/battle_theme.ogg)

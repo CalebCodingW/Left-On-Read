@@ -18,7 +18,7 @@ var _is_blocking := false
 
 
 func _ready() -> void:
-	_flee_prompt.succeeded.connect(fled.emit)
+	_flee_prompt.succeeded.connect(_on_flee_succeeded)
 	_flee_prompt.failed.connect(_run_enemy_turn)
 
 
@@ -28,6 +28,7 @@ func start(player: Player, enemy: Enemy, stage: BattleStage) -> void:
 	_stage = stage
 	if not _enemy.attack_landed.is_connected(_hurt_player):
 		_enemy.attack_landed.connect(_hurt_player)
+	_stage.start_music()
 	_begin_player_turn()
 
 
@@ -58,6 +59,7 @@ func _attack() -> void:
 	await _player.attack()
 	if _enemy.health.current == 0:
 		_stage.stop_following()
+		_stage.stop_music()
 		enemy_defeated.emit()
 		return
 	await _player.run_to(start_position)
@@ -88,10 +90,16 @@ func _start_flee() -> void:
 	_flee_prompt.start()
 
 
+func _on_flee_succeeded() -> void:
+	_stage.stop_music()
+	fled.emit()
+
+
 func _run_enemy_turn() -> void:
 	await _enemy.take_turn(_player, _stage)
 	if _player.health.current == 0:
 		_player.start_defeat_pose()
+		_stage.stop_music()
 		player_defeated.emit()
 		return
 	if _is_blocking:

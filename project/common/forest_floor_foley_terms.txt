@@ -1,0 +1,13 @@
+Forest Floor Foley Vol. 1
+Author: Benjamin Kirk (benjaminkirk)
+Source: https://benjaminkirk.itch.io/forest-floor-foley-vol-1
+Terms copied from the page on 2026-12-03
+
+License:
+Free to use in commercial and non-commercial games, videos and other projects. Credit ("Sounds by Benjamin Kirk") is appreciated, not required. Don't resell or redistribute the sound files themselves, alone or as part of another sound library.
+
+Files used in this project:
+OneShot_Footsteps_On_Wooden_Bridge_08.wav
+OneShot_Footsteps_On_Wooden_Bridge_09.wav
+OneShot_The_Grass_01.wav
+OneShot_The_Grass_02.wav

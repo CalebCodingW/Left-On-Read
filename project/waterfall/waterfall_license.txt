@@ -1,0 +1,28 @@
+Title:      Stream Sounds (file used: waterfall_3)
+Author:     kurt
+Source:     https://opengameart.org/content/stream-sounds
+License:    Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+            https://creativecommons.org/licenses/by/3.0/
+            Legal code: https://creativecommons.org/licenses/by/3.0/legalcode
+Downloaded: 2026-12-03
+
+Summary of the license:
+
+You are free to share and adapt the material for any purpose, including
+commercially, under the following term:
+
+Attribution: you must give appropriate credit to the author, provide a link to
+the license, and indicate if changes were made. You may do so in any reasonable
+manner, but not in any way that suggests the author endorses you or your use.
+
+The license is a summary of, and not a substitute for, the legal code linked
+above.
+
+Credit in this game:
+"Waterfall sound by kurt (opengameart.org/content/stream-sounds), CC BY 3.0".
+
+Changes made
+NONE:
+
+Used as: ambient sound for the waterfall in Level 2
+(res://waterfall/waterfall_3.ogg)

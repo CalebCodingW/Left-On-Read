@@ -142,9 +142,10 @@ top_radius = 0.0
 bottom_radius = 1.323
 height = 9.310425
 
-[node name="Level1" type="Node3D" unique_id=693254459 node_paths=PackedStringArray("intro_cutscene")]
+[node name="Level1" type="Node3D" unique_id=693254459 node_paths=PackedStringArray("intro_cutscene", "music")]
 script = ExtResource("1_10lpg")
 intro_cutscene = NodePath("IntroCutscene")
+music = NodePath("Music")
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=297678476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20632339, 0.18524647, 3.3973157)
@@ -1724,3 +1725,4 @@ mesh = SubResource("CylinderMesh_r8kyd")
 stream = ExtResource("11_6qdp0")
 volume_db = -15.291
 autoplay = true
+bus = &"Music"

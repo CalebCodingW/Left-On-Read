@@ -184,3 +184,4 @@ maximum = 20
 
 [node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=2004818756]
 volume_db = -5.025
+bus = &"SFX"

@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_tktbf"]
 [ext_resource type="PackedScene" uid="uid://clny2mlhn0wbw" path="res://kill_box/kill_box.tscn" id="8_cjp30"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_w6h6m"]
+[ext_resource type="AudioStream" uid="uid://o2ery2rd1onf" path="res://waterfall/waterfall.ogg" id="9_bti32"]
 [ext_resource type="Texture2D" uid="uid://mi3wuc5ic4rs" path="res://world/textures/waterfall.png" id="10_w6h6m"]
 [ext_resource type="Script" uid="uid://yhlqu0qr71ex" path="res://waterfall/waterfall.gd" id="11_r8tqj"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="12_n3u2w"]
@@ -6989,6 +6990,36 @@ mesh = SubResource("BoxMesh_7wblf")
 [node name="KillBox" parent="." unique_id=1269388553 instance=ExtResource("8_cjp30")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0595613, -11.619095, -25.239298)
 
+[node name="WaterfallSound" type="AudioStreamPlayer3D" parent="." unique_id=1368351687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.176515, 4.2726145, -23.547672)
+stream = ExtResource("9_bti32")
+volume_db = 7.476
+unit_size = 15.6
+max_db = 6.0
+autoplay = true
+max_distance = 34.66
+bus = &"SFX"
+
+[node name="WaterfallSound2" type="AudioStreamPlayer3D" parent="." unique_id=780799859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8450708, 2.9336205, -5.646075)
+stream = ExtResource("9_bti32")
+volume_db = 6.756
+unit_size = 41.74
+max_db = 6.0
+autoplay = true
+max_distance = 9.76
+bus = &"SFX"
+
+[node name="WaterfallSound3" type="AudioStreamPlayer3D" parent="." unique_id=939114007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9202585, 2.9336205, -40.448452)
+stream = ExtResource("9_bti32")
+volume_db = 11.962
+unit_size = 15.6
+max_db = 6.0
+autoplay = true
+max_distance = 5.76
+bus = &"SFX"
+
 [node name="WaterfallLight" type="AreaLight3D" parent="." unique_id=1453737184]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8625603, 2.5035064, -24.054)
 light_energy = 11.931
@@ -7229,6 +7260,7 @@ shape = SubResource("BoxShape3D_r5c1i")
 
 [node name="BridgeSounds" type="Area3D" parent="." unique_id=344809733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27176905, -23.914078)
+audio_bus_name = &"SFX"
 script = ExtResource("13_2m50i")
 step_sounds = Array[AudioStream]([ExtResource("14_enmhl"), ExtResource("15_bti32")])
 

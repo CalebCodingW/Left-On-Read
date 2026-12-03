@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_fa6r1"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_h6o2l"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="9_fa6r1"]
+[ext_resource type="AudioStream" uid="uid://b5e6igbsna8le" path="res://battle_stage/battle_theme.ogg" id="11_hv5e3"]
 
 [sub_resource type="Sky" id="Sky_bb4w7"]
 
@@ -725,3 +726,8 @@ spot_range = 33.234
 spot_attenuation = 1.4
 spot_angle = 13.5
 spot_angle_attenuation = 0.041234694
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1541459705]
+stream = ExtResource("11_hv5e3")
+volume_db = -15.509
+bus = &"Music"
