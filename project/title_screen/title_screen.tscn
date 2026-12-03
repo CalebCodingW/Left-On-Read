@@ -198,6 +198,14 @@ offset_right = 1024.0
 offset_bottom = 575.0
 text = "Instructions"
 
+[node name="CreditsButton" type="Button" parent="Menu" unique_id=871993864]
+custom_minimum_size = Vector2(220, 64)
+offset_left = 143.0
+offset_top = 510.0
+offset_right = 363.0
+offset_bottom = 574.0
+text = "Credits"
+
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("4_0m3ch")]
 visible = false
 
@@ -231,4 +239,66 @@ offset_left = 897.0
 offset_top = 557.0
 offset_right = 1117.0
 offset_bottom = 621.0
+text = "Close"
+
+[node name="CreditsLayer" type="CanvasLayer" parent="." unique_id=448508821]
+visible = false
+
+[node name="Dimmer" type="ColorRect" parent="CreditsLayer" unique_id=2112805010]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="CreditsLayer" unique_id=1662637723]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Credits" type="RichTextLabel" parent="CreditsLayer/Panel" unique_id=1221311155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -12.140015
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "[center][font_size=36][b]Credits[/b][/font_size]
+Left On Read by Caleb Wilson[/center]
+
+[b]Music[/b]
+Title theme: Caleb Wilson
+\"A Sticky Encounter\" and \"By The River\": Clement Panchout, CC BY 4.0 (creativecommons.org/licenses/by/4.0), converted to Ogg
+\"backfoot\": Centurion_Of_War (CC0)
+\"Just a random fanfare\": Spring Spring (CC0)
+\"Game Over Theme II\": Cleyton Kauffman (CC0)
+
+[b]Sound[/b]
+Slam: Caleb Wilson
+Waterfall (\"Stream Sounds\"): kurt, CC BY 3.0 (creativecommons.org/licenses/by/3.0), converted to WAV
+Enemy hit (\"Knife sharpening slice 1\"): The Berklee College of Music, CC BY 3.0, converted to WAV
+Block select (\"Impact\"): qubodup (CC0)
+Minotaur roar (\"Big scary troll sounds\"): Darsycho (CC0)
+Footsteps: Sounds by Benjamin Kirk
+
+[b]Tools[/b]
+Ink Brush Screen Transition shader: pixeldreamerstudio (MIT)
+Paper flip technique: smolblockboi
+Font: Fredoka, The Fredoka Project Authors (OFL 1.1)
+Made with Godot Engine, MIT License (godotengine.org). Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CreditsLayer" unique_id=2091704675]
+custom_minimum_size = Vector2(220, 64)
+offset_left = 893.0
+offset_top = 515.0
+offset_right = 1113.0
+offset_bottom = 579.0
 text = "Close"
