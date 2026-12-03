@@ -17,6 +17,7 @@ const VICTORY_POP_TIME := 0.4
 @onready var _select_sound: AudioStreamPlayer = $SelectSound
 @onready var _hit_sound: AudioStreamPlayer = $HitSound
 @onready var _victory_label: Label = $VictoryLayer/VictoryLabel
+@onready var _victory_fanfare: AudioStreamPlayer = $VictoryFanfare
 @onready var _music_volume: float = _music.volume_db
 
 
@@ -61,12 +62,18 @@ func show_victory() -> void:
 	_victory_label.pivot_offset = _victory_label.size / 2.0
 	_victory_label.scale = Vector2.ZERO
 	_victory_label.show()
+	_victory_fanfare.play()
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_victory_label, "scale", Vector2.ONE, VICTORY_POP_TIME)
 
 
 func hide_victory() -> void:
 	_victory_label.hide()
+	
+
+func wait_for_victory_fanfare() -> void:
+	if _victory_fanfare.playing:
+		await _victory_fanfare.finished
 
 
 func start_music() -> void:

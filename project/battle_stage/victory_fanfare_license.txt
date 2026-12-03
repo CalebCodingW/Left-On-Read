@@ -1,0 +1,10 @@
+Asset: "Just a random fanfare" (fanfare.ogg)
+Author: Spring Spring
+Source: https://opengameart.org/node/78965
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Used as: Victory music, played when the player defeats an enemy in battle
+Changes: None
+
+The author has dedicated this work to the public domain. Credit is not
+required, but it is given here and in the README.

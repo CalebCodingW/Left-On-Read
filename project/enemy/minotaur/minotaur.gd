@@ -14,6 +14,8 @@ const SLAM_RECOVERY_TIME := 0.6
 var _is_airborne := false
 var _rest_height := 0.0
 
+@onready var _slam_sound: AudioStreamPlayer = $SlamSound
+
 
 func _ready() -> void:
 	super()
@@ -66,6 +68,7 @@ func _slam(player: Player, stage: BattleStage) -> void:
 	tween.tween_property(_sprite, "position:y", _rest_height, SLAM_TIME)
 	await tween.finished
 	_is_airborne = false
+	_slam_sound.play()
 	attack_landed.emit(SLAM_DAMAGE)
 	await get_tree().create_timer(SLAM_RECOVERY_TIME).timeout
 	stage.follow(self)

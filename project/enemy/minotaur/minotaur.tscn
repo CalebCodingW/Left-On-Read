@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="7_jcxr6"]
 [ext_resource type="Texture2D" uid="uid://c3v778ybybrpm" path="res://enemy/minotaur/minotaur_jump.png" id="8_fytl8"]
 [ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_jlunu"]
+[ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="17_fytl8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
 animations = [{
@@ -84,6 +85,7 @@ size = Vector3(4.9890747, 1, 4.9059544)
 [node name="Minotaur" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_agdkc")
 battle_standoff = 1.25
+is_escapable = false
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1864677974]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 1.0230626, 0)
@@ -130,3 +132,11 @@ script = ExtResource("6_v30st")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SightArea" unique_id=2047928452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025848389, 0.503, 0.041611493)
 shape = SubResource("BoxShape3D_2ehhq")
+
+[node name="StepPlayer" type="AudioStreamPlayer3D" parent="." unique_id=656250004]
+bus = &"SFX"
+
+[node name="SlamSound" type="AudioStreamPlayer" parent="." unique_id=1663786955]
+stream = ExtResource("17_fytl8")
+volume_db = 3.025
+bus = &"SFX"

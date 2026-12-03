@@ -1,25 +1,22 @@
 Both sounds were downloaded from OpenGameArt on 2026-12-03.
 
 1. Impact
-Author:   qubodup
-Source:   https://opengameart.org/content/impact
-Licence:  CC0 1.0 Universal (Public Domain Dedication)
-          https://creativecommons.org/publicdomain/zero/1.0/
-Credit:   Not required. Credited in the game anyway.
-Used as:  <describe where, for example: hit sound when an attack lands>
-Changes:  <for example: converted to WAV>
+Author: qubodup
+Source: https://opengameart.org/content/impact
+Licence: CC0 1.0 Universal (Public Domain Dedication) https://creativecommons.org/publicdomain/zero/1.0/
+Credit: Not required. Credited in the game anyway.
+Used as: hit sound when an attack lands
+Changes: converted to WAV
 
 2. Knife sharpening slice 1
-Author:   The Berklee College of Music (as listed on the page)
-Source:   https://opengameart.org/content/knife-sharpening-slice-1
-Licence:  Creative Commons Attribution 3.0 Unported (CC BY 3.0)
-          https://creativecommons.org/licenses/by/3.0/
-          Legal code: https://creativecommons.org/licenses/by/3.0/legalcode
-Credit:   Required. Shown on the credits screen of the game:
-          "Sword slash: "Knife sharpening slice 1" by The Berklee College of
-          Music (opengameart.org/content/knife-sharpening-slice-1), CC BY 3.0"
-Used as:  <describe where, for example: sword slash>
-Changes:  <for example: converted WAV>
+Author: The Berklee College of Music (as listed on the page)
+Source: https://opengameart.org/content/knife-sharpening-slice-1
+Licence: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+		  https://creativecommons.org/licenses/by/3.0/
+		  Legal code: https://creativecommons.org/licenses/by/3.0/legalcode
+Credit:   Required. Shown on the credits screen of the game: "Sword slash: "Knife sharpening slice 1" by The Berklee College of Music (opengameart.org/content/knife-sharpening-slice-1), CC BY 3.0"
+Used as: axe slash
+Changes: converted to WAV
 
 Summary of CC BY 3.0
 

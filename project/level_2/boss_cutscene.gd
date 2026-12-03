@@ -18,6 +18,7 @@ const PLAYER_BATTLE_LINE := "I don't know what's going on...BUT GET OUTTA MY WAY
 @onready var _landing_spot: Marker3D = $LandingSpot
 @onready var _minotaur: AnimatedSprite3D = $Minotaur
 @onready var _dialogue: DialogueBox = $DialogueBox
+@onready var _slam_sound: AudioStreamPlayer = $SlamSound
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _dive() -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_property(_minotaur, "global_position", _landing_spot.global_position, DIVE_TIME)
 	await tween.finished
+	_slam_sound.play()
 
 
 func _hand_over_to_boss() -> void:

@@ -9,6 +9,7 @@ const SPEED := 4.0
 const JUMP_VELOCITY := 3.5
 const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const WALK_SPEED_THRESHOLD := 0.1
+const FLEE_FAIL_TIME := 1.0
 const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
 const FLINCH_TIME := 0.4
@@ -154,6 +155,12 @@ func flinch() -> void:
 	await get_tree().create_timer(FLINCH_TIME).timeout
 	if _sprite.animation == &"hit":
 		start_battle_pose()
+		
+func fail_to_escape() -> void:
+	face(false)
+	start_defeat_pose()
+	await get_tree().create_timer(FLEE_FAIL_TIME).timeout
+	start_battle_pose()
 
 
 func flash_hurt() -> void:

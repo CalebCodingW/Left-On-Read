@@ -8,6 +8,12 @@ const FIRST_LOOK_DELAY := 2.0
 const LOOK_PAUSE := 1.0
 const SECONDS_PER_CHARACTER := 0.08
 const TEXT_HOLD_TIME := 1.5
+const DIALOGUE_LINES: Array[String] = [
+	"Where am I?",
+	"The whole forest has been drained of color....",
+	"..So have I.",
+	"Well, better find a way out of here first.",
+]
 
 @onready var _top_bar: ColorRect = $TopBar
 @onready var _bottom_bar: ColorRect = $BottomBar
@@ -32,20 +38,23 @@ func play(player: Player) -> void:
 	player.face(true)
 	await get_tree().create_timer(LOOK_PAUSE).timeout
 	player.start_speak_pose()
-	await _reveal_text()
-	await get_tree().create_timer(TEXT_HOLD_TIME).timeout
+	for line: String in DIALOGUE_LINES:
+		await _say(line)
 	_text_box.hide()
 	player.release_pose()
 	_retract_bars()
 
 
-func _reveal_text() -> void:
+func _say(line: String) -> void:
+	_text.text = line
 	_text.visible_ratio = 0.0
+	_text_box.reset_size()
 	_text_box.show()
-	var duration := _text.text.length() * SECONDS_PER_CHARACTER
+	var duration := line.length() * SECONDS_PER_CHARACTER
 	var tween := create_tween()
 	tween.tween_property(_text, "visible_ratio", 1.0, duration)
 	await tween.finished
+	await get_tree().create_timer(TEXT_HOLD_TIME).timeout
 
 
 func _retract_bars() -> void:

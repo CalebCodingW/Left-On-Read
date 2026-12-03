@@ -40,6 +40,7 @@ var _step_index := 0
 @onready var _state_machine: StateMachine = $StateMachine
 @onready var _moving_state: MovingState = $StateMachine/Moving
 @onready var _chasing_state: ChasingState = $StateMachine/Chasing
+@export var is_escapable := true
 
 
 func _ready() -> void:

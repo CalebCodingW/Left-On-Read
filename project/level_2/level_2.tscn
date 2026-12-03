@@ -1,19 +1,22 @@
 [gd_scene format=3 uid="uid://bakb7u3lg7lsr"]
 
 [ext_resource type="Script" uid="uid://qpbnu6leo5ol" path="res://common/level.gd" id="1_hs8la"]
+[ext_resource type="AudioStream" uid="uid://blw0ib0wtv4em" path="res://common/grass_step_1.wav" id="2_5j5u4"]
 [ext_resource type="Material" uid="uid://pamcw0osyqw4" path="res://world/textures/paper_ground.tres" id="2_cimb1"]
 [ext_resource type="PackedScene" uid="uid://da0vssqoo43vh" path="res://level_exit/level_exit.tscn" id="2_th2oh"]
+[ext_resource type="AudioStream" uid="uid://xontuhr4yla4" path="res://common/grass_step_2.wav" id="3_s4lcv"]
 [ext_resource type="Material" uid="uid://30q8kmissj8c" path="res://world/textures/bridge_log.tres" id="4_th2oh"]
 [ext_resource type="PackedScene" uid="uid://bmlej3eu48okx" path="res://camera_zone/camera_zone.tscn" id="5_7wblf"]
 [ext_resource type="Material" uid="uid://q12iswtxm0ay" path="res://world/textures/log_texture.tres" id="5_tktbf"]
 [ext_resource type="Material" uid="uid://m4jlcmc52aop" path="res://world/textures/tree_base.tres" id="6_smeo2"]
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_tktbf"]
 [ext_resource type="PackedScene" uid="uid://clny2mlhn0wbw" path="res://kill_box/kill_box.tscn" id="8_cjp30"]
+[ext_resource type="PackedScene" uid="uid://brisjj30l5gan" path="res://enemy/enemy.tscn" id="8_echyv"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_w6h6m"]
-[ext_resource type="AudioStream" uid="uid://o2ery2rd1onf" path="res://waterfall/waterfall.ogg" id="9_bti32"]
 [ext_resource type="Texture2D" uid="uid://mi3wuc5ic4rs" path="res://world/textures/waterfall.png" id="10_w6h6m"]
 [ext_resource type="Script" uid="uid://yhlqu0qr71ex" path="res://waterfall/waterfall.gd" id="11_r8tqj"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="12_n3u2w"]
+[ext_resource type="AudioStream" uid="uid://b3cny6j70b2c8" path="res://waterfall/waterfall_loop.wav" id="12_s4lcv"]
 [ext_resource type="Script" uid="uid://big1q84yx5vfk" path="res://footstep/footstep_zone.gd" id="13_2m50i"]
 [ext_resource type="PackedScene" uid="uid://c4131asqbog7i" path="res://level_goal/level_goal.tscn" id="13_q0u48"]
 [ext_resource type="Texture2D" uid="uid://dkvktnmx2gbio" path="res://enemy/minotaur/minotaur_dive.png" id="14_0s0te"]
@@ -28,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://bvfnygkwcd2ae" path="res://dialogue_box/dialogue_box.tscn" id="18_7qo8s"]
 [ext_resource type="PackedScene" uid="uid://d0o6den2hhry7" path="res://enemy/minotaur/minotaur.tscn" id="20_jsq8c"]
 [ext_resource type="AudioStream" uid="uid://b6s62i40ft5c6" path="res://level_2/by_the_river.ogg" id="22_38igl"]
+[ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="26_n1d7p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -86,6 +90,27 @@ size = Vector3(1, 2.62, 7.395)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6x405"]
 size = Vector3(1, 2.5, 2.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rqqjs"]
+albedo_color = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_n1d7p"]
+material = SubResource("StandardMaterial3D_rqqjs")
+size = Vector3(1.7, 0.735, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qdp0"]
+albedo_color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_echyv"]
+material = SubResource("StandardMaterial3D_6qdp0")
+size = Vector2(0.84, 1.585)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_n1d7p"]
+material = SubResource("StandardMaterial3D_6qdp0")
+size = Vector2(0.84, 1.585)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v68pe"]
+size = Vector3(1, 1, 7.01)
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_r5c1i"]
 
@@ -192,6 +217,7 @@ size = Vector3(3.39, 3.5, 0.58)
 [node name="Level2" type="Node3D" unique_id=693254459 node_paths=PackedStringArray("boss_cutscene")]
 script = ExtResource("1_hs8la")
 boss_cutscene = NodePath("BossCutscene")
+default_step_sounds = Array[AudioStream]([ExtResource("2_5j5u4"), ExtResource("3_s4lcv")])
 
 [node name="Level1Spawn" type="Marker3D" parent="." unique_id=88533210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5518017, 0.47903264, -0.09510946)
@@ -214,7 +240,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9240396, -1.0170851)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0021743774, 0.042519808, -0.08666515)
 shape = SubResource("BoxShape3D_cimb1")
 
-[node name="Level2Entrance" type="StaticBody3D" parent="." unique_id=1189875302]
+[node name="Level2Entrance" type="StaticBody3D" parent="." unique_id=1189875302 groups=["navigation_geometry"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48121047, -3.0134878)
 
 [node name="EntranceGrass" type="Node3D" parent="Level2Entrance" unique_id=1166503985]
@@ -582,6 +608,42 @@ shape = SubResource("BoxShape3D_fuhuk")
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="Level2Entrance" unique_id=263151317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4401493, 1.0975149, 4.4607244)
 shape = SubResource("BoxShape3D_6x405")
+
+[node name="Path" type="StaticBody3D" parent="Level2Entrance" unique_id=1224274173]
+transform = Transform3D(-0.9999217, 0, -0.012517922, 0, 1, 0, 0.012517922, 0, -0.9999217, -0.06727886, -0.5061734, -1.5311317)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=1174810272]
+transform = Transform3D(0.5, 0, 0, 0, -4.3711385e-08, 2.915, 0, -0.99999994, -1.274187e-07, 0.2025658, 0.5037999, -3.5709321)
+mesh = SubResource("PrismMesh_n1d7p")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=1463022338]
+transform = Transform3D(-0.25473434, 0.30871385, 3.5121353e-08, 0, -4.8956753e-08, 2.915, 0.0730439, 1.0766131, 1.2248272e-07, 1.8596107, 0.5037999, -4.3791327)
+mesh = SubResource("PrismMesh_n1d7p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=1739434983]
+transform = Transform3D(0.99775034, 0, -0.27588913, 0, 1, 0, 0.06704471, 0, 4.1057415, 0.0055318624, 0.51, 0.02270317)
+mesh = SubResource("PlaneMesh_echyv")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=1832326249]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 1.0866022, 0.51, -3.9564917)
+mesh = SubResource("PlaneMesh_echyv")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=1860678036]
+transform = Transform3D(-4.371139e-08, 0, -1.94, 0, 1, 0, 1, 0, -8.480009e-08, 3.4795759, 0.51, -4.4099436)
+mesh = SubResource("PlaneMesh_echyv")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Level2Entrance/Path" unique_id=583320140]
+transform = Transform3D(-2.2817403e-08, 0, -1.9400002, 0, 1, 0, 0.51000005, 0, -8.381903e-08, -0.108612284, 0.51, 3.2585378)
+mesh = SubResource("PlaneMesh_n1d7p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Entrance/Path" unique_id=1048022929]
+transform = Transform3D(0.99895877, 0, -0.04562572, 0, 1, 0, 0.04562572, 0, 0.99895877, 0.0011363178, 0.01076442, -0.09076929)
+shape = SubResource("BoxShape3D_v68pe")
+
+[node name="Enemy" parent="." unique_id=1075235436 instance=ExtResource("8_echyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93627214, 0.6020598, 0.8991511)
+collision_layer = 3
+collision_mask = 3
 
 [node name="ExitLight" type="OmniLight3D" parent="." unique_id=943937322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9511919, -47.46188)
@@ -7001,7 +7063,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0
 
 [node name="WaterfallSound" type="AudioStreamPlayer3D" parent="." unique_id=1368351687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.176515, 4.2726145, -23.547672)
-stream = ExtResource("9_bti32")
+stream = ExtResource("12_s4lcv")
 volume_db = 7.476
 unit_size = 15.6
 max_db = 6.0
@@ -7011,7 +7073,7 @@ bus = &"SFX"
 
 [node name="WaterfallSound2" type="AudioStreamPlayer3D" parent="." unique_id=780799859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8450708, 2.9336205, -5.646075)
-stream = ExtResource("9_bti32")
+stream = ExtResource("12_s4lcv")
 volume_db = 6.756
 unit_size = 41.74
 max_db = 6.0
@@ -7021,7 +7083,7 @@ bus = &"SFX"
 
 [node name="WaterfallSound3" type="AudioStreamPlayer3D" parent="." unique_id=939114007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9202585, 2.9336205, -40.448452)
-stream = ExtResource("9_bti32")
+stream = ExtResource("12_s4lcv")
 volume_db = 11.962
 unit_size = 15.6
 max_db = 6.0
@@ -7535,7 +7597,11 @@ frame_progress = 0.855544
 
 [node name="DialogueBox" parent="BossCutscene" unique_id=1429660644 instance=ExtResource("18_7qo8s")]
 
-[node name="Minotaur" parent="." unique_id=1075235436 instance=ExtResource("20_jsq8c")]
+[node name="SlamSound" type="AudioStreamPlayer" parent="BossCutscene" unique_id=1753086615]
+stream = ExtResource("26_n1d7p")
+bus = &"SFX"
+
+[node name="Minotaur" parent="." unique_id=1986575324 instance=ExtResource("20_jsq8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9279075, -38.180737)
 visible = false
 

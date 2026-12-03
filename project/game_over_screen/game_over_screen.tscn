@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqi67r7l72lt7" path="res://game_over_screen/game_over_screen.gd" id="1_0l81p"]
 [ext_resource type="PackedScene" uid="uid://bpv27qfqh0v11" path="res://player/player.tscn" id="1_p0dfr"]
 [ext_resource type="PackedScene" uid="uid://q1utgg1m24g8" path="res://screen_fade/screen_fade.tscn" id="2_qmd8w"]
+[ext_resource type="AudioStream" uid="uid://dl2icaya7me5" path="res://game_over_screen/game_over_theme.ogg" id="4_j0kdv"]
 
 [sub_resource type="Environment" id="Environment_oyive"]
 background_mode = 1
@@ -98,3 +99,8 @@ text = "Return to Menu"
 
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("2_qmd8w")]
 visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=663814920]
+stream = ExtResource("4_j0kdv")
+autoplay = true
+bus = &"Music"

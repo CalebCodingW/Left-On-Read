@@ -1,0 +1,11 @@
+Asset: "Game Over Theme II" (file: Game Over II (v3).wav)
+Author: Cleyton Kauffman
+Author page: https://soundcloud.com/cleytonkauffman
+Source: https://opengameart.org/content/game-over-theme-ii
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Used as: Defeat music, played on the game over screen
+Changes: Converted from WAV to Ogg Vorbis (game_over_theme.ogg)
+
+The author has dedicated this work to the public domain. Credit is not
+required, but it is given here and in the README.

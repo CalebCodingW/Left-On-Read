@@ -7,7 +7,6 @@ signal fled
 
 const ATTACK_DAMAGE := 3
 const BLOCK_DAMAGE_MULTIPLIER := 0.5
-const VICTORY_HOLD_TIME := 2.0
 
 var _player: Player
 var _enemy: Enemy
@@ -75,7 +74,7 @@ func _attack() -> void:
 
 func _celebrate_victory() -> void:
 	_stage.show_victory()
-	await get_tree().create_timer(VICTORY_HOLD_TIME).timeout
+	await _stage.wait_for_victory_fanfare()
 	_stage.hide_victory()
 	enemy_defeated.emit()
 
@@ -104,6 +103,10 @@ func _start_flee() -> void:
 
 
 func _on_flee_succeeded() -> void:
+	if not _enemy.is_escapable:
+		await _player.fail_to_escape()
+		_run_enemy_turn()
+		return
 	_stage.stop_music()
 	fled.emit()
 

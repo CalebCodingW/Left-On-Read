@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bh1lbdwrw0f01" path="res://world/world.tscn" id="2_0m3ch"]
 [ext_resource type="PackedScene" uid="uid://q1utgg1m24g8" path="res://screen_fade/screen_fade.tscn" id="4_0m3ch"]
 [ext_resource type="AudioStream" uid="uid://fp3jfbfk0sgi" path="res://title_screen/title_screen_theme.ogg" id="6_fk0fn"]
+[ext_resource type="Texture2D" uid="uid://bumgl7jgh5ltl" path="res://title_screen/game_instructions.png" id="7_oqrgu"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_oyive"]
 material = ExtResource("1_dxpbd")
@@ -189,9 +190,45 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Play"
 
+[node name="InstructionsButton" type="Button" parent="Menu" unique_id=1244625731]
+custom_minimum_size = Vector2(220, 64)
+offset_left = 804.0
+offset_top = 511.0
+offset_right = 1024.0
+offset_bottom = 575.0
+text = "Instructions"
+
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("4_0m3ch")]
+visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1709980097]
 stream = ExtResource("6_fk0fn")
 volume_db = -6.386
 autoplay = true
+
+[node name="InstructionsLayer" type="CanvasLayer" parent="." unique_id=1481844999]
+visible = false
+
+[node name="Dimmer" type="ColorRect" parent="InstructionsLayer" unique_id=1913956693]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Scroll" type="TextureRect" parent="InstructionsLayer" unique_id=891336635]
+offset_left = 335.00003
+offset_top = -23.999998
+offset_right = 1871.0
+offset_bottom = 2024.0
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("7_oqrgu")
+
+[node name="CloseButton" type="Button" parent="InstructionsLayer" unique_id=1553245279]
+custom_minimum_size = Vector2(220, 64)
+offset_left = 897.0
+offset_top = 557.0
+offset_right = 1117.0
+offset_bottom = 621.0
+text = "Close"

@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://b5e6igbsna8le" path="res://battle_stage/battle_theme.ogg" id="11_hv5e3"]
 [ext_resource type="AudioStream" uid="uid://bxtluwcje0rbx" path="res://battle_stage/block_select.wav" id="12_bb4w7"]
 [ext_resource type="AudioStream" uid="uid://ck48e6ct0obod" path="res://battle_stage/enemy_hit.wav" id="13_e7sfy"]
+[ext_resource type="AudioStream" uid="uid://coqu4ndhr2v8m" path="res://battle_stage/victory_theme.ogg" id="16_r7kek"]
 
 [sub_resource type="Sky" id="Sky_bb4w7"]
 
@@ -759,3 +760,7 @@ theme_override_font_sizes/font_size = 107
 text = "VICTORY!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VictoryFanfare" type="AudioStreamPlayer" parent="." unique_id=1538102026]
+stream = ExtResource("16_r7kek")
+bus = &"Music"
