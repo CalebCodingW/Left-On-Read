@@ -18,6 +18,7 @@ const SILENT_DECIBELS := -60.0
 @onready var _instructions_close_button: Button = $InstructionsLayer/CloseButton
 @onready var _credits_layer: CanvasLayer = $CreditsLayer
 @onready var _credits_close_button: Button = $CreditsLayer/CloseButton
+@onready var _credits_text: RichTextLabel = $CreditsLayer/Panel/Credits
 @onready var _screen_fade: ScreenFade = $ScreenFade
 
 
@@ -30,6 +31,10 @@ func _ready() -> void:
 	_play_button.grab_focus()
 	_start_bobbing(_book, 1.0)
 	_start_bobbing(_logo, -1.0)
+	_credits_text.append_text("\n\n[b]Godot Engine License[/b]\n")
+	_credits_text.add_text(Engine.get_license_text())
+	_credits_text.append_text("\n\n[b]FreeType[/b]\n")
+	_credits_text.add_text("Portions of this software are copyright (c) 2026 The FreeType Project (www.freetype.org). All rights reserved.")
 
 
 func _unhandled_input(event: InputEvent) -> void:
