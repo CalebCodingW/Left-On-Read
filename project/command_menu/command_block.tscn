@@ -10,6 +10,3 @@ script = ExtResource("1_unad6")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1518720248]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 mesh = SubResource("BoxMesh_oyive")
-
-[node name="Label" type="Label3D" parent="." unique_id=772287404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.275, 0.565)

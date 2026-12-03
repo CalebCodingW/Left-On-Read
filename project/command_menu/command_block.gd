@@ -14,14 +14,12 @@ const SCALE_TIME := 0.1
 var _scale_tween: Tween
 
 @onready var _mesh: MeshInstance3D = $Mesh
-@onready var _label: Label3D = $Label
 
 
 func _ready() -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = block_color
 	_mesh.material_override = material
-	_label.text = label_text
 
 
 func set_selected(is_selected: bool) -> void:

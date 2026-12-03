@@ -6,7 +6,8 @@ signal attack_landed(damage: int)
 
 const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const TURN_DELAY := 1.0
-const RUN_SPEED := 5.0
+const RUN_SPEED := 8.0
+const RUN_ANIMATION_SPEED := 3.0
 const ARRIVAL_DISTANCE := 0.05
 const HEADBUTT_IMPACT_TIME := 0.15
 const HEADBUTT_HOLD_TIME := 0.4
@@ -27,9 +28,12 @@ const NOTICING_STATES: Array[StringName] = [MOVING_STATE, WAITING_STATE]
 
 var _heading := Vector3.RIGHT
 var _is_facing_right := true
+var _step_sounds: Array[AudioStream] = []
+var _step_index := 0
 
 @onready var health: Health = $Health
 @onready var _sprite: AnimatedSprite3D = $Sprite
+@onready var _step_player: AudioStreamPlayer3D = $StepPlayer
 @onready var _touch_area: Area3D = $TouchArea
 @onready var _sight_area: Area3D = $SightArea
 @onready var _state_machine: StateMachine = $StateMachine
@@ -43,6 +47,7 @@ func _ready() -> void:
 	_heading = direction
 	_is_facing_right = direction.x >= 0.0
 	_sprite.rotation_degrees.y = 0.0 if _is_facing_right else 180.0
+	_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	_touch_area.body_entered.connect(_on_touch_area_body_entered)
 	_sight_area.body_entered.connect(_on_sight_area_body_entered)
 	_sight_area.body_exited.connect(_on_sight_area_body_exited)
@@ -73,6 +78,10 @@ func exit_battle() -> void:
 	_state_machine.transition_to(RECOVERING_STATE)
 
 
+func set_step_sounds(step_sounds: Array[AudioStream]) -> void:
+	_step_sounds = step_sounds
+
+
 func take_turn(player: Player, stage: BattleStage) -> void:
 	await get_tree().create_timer(TURN_DELAY).timeout
 	var home := global_position
@@ -97,11 +106,13 @@ func _headbutt() -> void:
 func _run_to(destination: Vector3) -> void:
 	var target := Vector3(destination.x, global_position.y, destination.z)
 	_heading = global_position.direction_to(target)
+	_sprite.speed_scale = RUN_ANIMATION_SPEED
 	_sprite.play(WALK_ANIMATION)
 	while global_position.distance_to(target) > ARRIVAL_DISTANCE:
 		var step := RUN_SPEED * get_physics_process_delta_time()
 		global_position = global_position.move_toward(target, step)
 		await get_tree().physics_frame
+	_sprite.speed_scale = 1.0
 
 
 func _return_home(home: Vector3, stage: BattleStage) -> void:
@@ -137,6 +148,14 @@ func _update_facing(delta: float) -> void:
 		target_rotation,
 		FLIP_SPEED_DEGREES_PER_SECOND * delta
 	)
+
+
+func _on_sprite_frame_changed() -> void:
+	if _step_sounds.is_empty() or _sprite.animation != WALK_ANIMATION or not _is_in_battle():
+		return
+	_step_player.stream = _step_sounds[_step_index]
+	_step_player.play()
+	_step_index = (_step_index + 1) % _step_sounds.size()
 
 
 func _on_touch_area_body_entered(body: Node3D) -> void:

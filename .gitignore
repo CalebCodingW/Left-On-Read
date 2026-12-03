@@ -1,0 +1,10 @@
+# Exported builds
+build/
+
+# Godot 4 generated files
+.godot/
+*.translation
+
+# Godot 4 editor-local files
+.nomedia
+export_credentials.cfg

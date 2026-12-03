@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://0qxfeijumub" path="res://battle_stage/stage.gd" id="1_x2gog"]
 [ext_resource type="Material" uid="uid://cijvxxq0nyomk" path="res://world/textures/stage_side_curtain.tres" id="2_6gjfy"]
 [ext_resource type="Script" uid="uid://b827wujihe53n" path="res://battle_stage/battle_camera.gd" id="2_h6o2l"]
+[ext_resource type="AudioStream" uid="uid://bxphidmoimqp2" path="res://level_2/bridge_step_1.wav" id="2_p4kd2"]
 [ext_resource type="PackedScene" uid="uid://d4grngn7rebkr" path="res://command_menu/command_menu.tscn" id="2_s1463"]
 [ext_resource type="Material" uid="uid://cd7fehxbmjemj" path="res://world/textures/stage_top_curtain.tres" id="3_bjimt"]
+[ext_resource type="AudioStream" uid="uid://bbwod23u0ne0g" path="res://level_2/bridge_step_2.wav" id="3_r7kek"]
 [ext_resource type="Material" uid="uid://cbux64itgwl0b" path="res://world/textures/stage_planks.tres" id="5_tv71f"]
 [ext_resource type="Material" uid="uid://m4jlcmc52aop" path="res://world/textures/tree_base.tres" id="6_mr7pq"]
 [ext_resource type="Material" uid="uid://bnje4c5ii4okv" path="res://world/textures/tree_front.tres" id="7_fa6r1"]
 [ext_resource type="Material" uid="uid://s85f4tr1y3w5" path="res://world/textures/tree_back.tres" id="8_h6o2l"]
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="9_fa6r1"]
 [ext_resource type="AudioStream" uid="uid://b5e6igbsna8le" path="res://battle_stage/battle_theme.ogg" id="11_hv5e3"]
+[ext_resource type="AudioStream" uid="uid://bxtluwcje0rbx" path="res://battle_stage/block_select.wav" id="12_bb4w7"]
+[ext_resource type="AudioStream" uid="uid://ck48e6ct0obod" path="res://battle_stage/enemy_hit.wav" id="13_e7sfy"]
 
 [sub_resource type="Sky" id="Sky_bb4w7"]
 
@@ -115,6 +119,7 @@ size = Vector3(16.319824, 7.5478516, 1)
 
 [node name="Stage" type="Node3D" unique_id=1295124641]
 script = ExtResource("1_x2gog")
+step_sounds = Array[AudioStream]([ExtResource("2_p4kd2"), ExtResource("3_r7kek")])
 
 [node name="PlayerSpot" type="Marker3D" parent="." unique_id=375110981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.75, 0)
@@ -432,7 +437,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.565783, 0.0013904572, -0.07
 mesh = SubResource("PlaneMesh_oyive")
 
 [node name="CommandMenu" parent="." unique_id=1363264371 instance=ExtResource("2_s1463")]
-transform = Transform3D(0.5481273, 0, 0.244042, 0, 0.6, 0, -0.244042, 0, 0.5481273, -2.2862139, 2.1262627, 0.4514029)
+transform = Transform3D(0.5481273, 0, 0.244042, 0, 0.6, 0, -0.244042, 0, 0.5481273, -2.2375126, 2.1262627, 0.35418355)
 
 [node name="StageElements" type="Node3D" parent="." unique_id=494074836]
 
@@ -731,3 +736,11 @@ spot_angle_attenuation = 0.041234694
 stream = ExtResource("11_hv5e3")
 volume_db = -15.509
 bus = &"Music"
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="." unique_id=850834340]
+stream = ExtResource("12_bb4w7")
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=842400566]
+stream = ExtResource("13_e7sfy")
+bus = &"SFX"

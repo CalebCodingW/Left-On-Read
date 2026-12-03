@@ -13,11 +13,14 @@ const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
 const FLINCH_TIME := 0.4
 const WALK_ANIMATION := &"walk"
+const RUN_ANIMATION := &"run"
 
 var _step_sounds: Array[AudioStream] = []
+var _battle_step_sounds: Array[AudioStream] = []
 var _next_step_index := 0
 
 var _is_holding_pose := false
+var _is_in_battle := false
 
 var is_invincible := false
 
@@ -34,7 +37,7 @@ var _auto_walk_input := Vector2.ZERO
 
 func _ready() -> void:
 	_sprite.frame_changed.connect(_on_sprite_frame_changed)
-	
+
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -57,17 +60,20 @@ func _physics_process(delta: float) -> void:
 	_update_facing(delta)
 	move_and_slide()
 	_update_animation()
-	
+
+
 func activate_camera() -> void:
 	$Camera3D.make_current()
 
 
 func enter_battle() -> void:
+	_is_in_battle = true
 	lock_movement()
 	_is_facing_right = true
 
 
 func exit_battle() -> void:
+	_is_in_battle = false
 	_is_holding_pose = false
 	unlock_movement()
 	_camera.make_current()
@@ -86,27 +92,27 @@ func unlock_movement() -> void:
 func start_auto_walk() -> void:
 	_can_move = false
 	_auto_walk_input = Vector2(velocity.x, velocity.z).normalized()
-	
-	
+
+
 func start_battle_pose() -> void:
 	_is_holding_pose = true
 	_is_facing_right = true
 	_sprite.play("battle")
-	
+
 
 func start_block_pose() -> void:
 	_sprite.play("block")
-	
+
 
 func start_defeat_pose() -> void:
 	_is_holding_pose = true
 	_sprite.play("defeat")
-	
+
 
 func start_speak_pose() -> void:
 	_is_holding_pose = true
 	_sprite.play("speak")
-	
+
 
 func start_scared_pose() -> void:
 	_is_holding_pose = true
@@ -123,11 +129,11 @@ func jump_in_place() -> void:
 
 func face(is_right: bool) -> void:
 	_is_facing_right = is_right
-	
+
 
 func run_to(target_position: Vector3) -> void:
 	_is_facing_right = target_position.x > global_position.x
-	_sprite.play("run")
+	_sprite.play(RUN_ANIMATION)
 	var duration := global_position.distance_to(target_position) / RUN_SPEED
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "global_position", target_position, duration)
@@ -140,8 +146,8 @@ func attack() -> void:
 		await _sprite.frame_changed
 	attack_hit.emit()
 	await _sprite.animation_finished
-	
-	
+
+
 func flinch() -> void:
 	_is_holding_pose = true
 	_sprite.play("hit")
@@ -152,19 +158,15 @@ func flinch() -> void:
 
 func flash_hurt() -> void:
 	HurtFlash.play(_sprite)
-	
-	
+
+
 func set_step_sounds(step_sounds: Array[AudioStream]) -> void:
 	_step_sounds = step_sounds
 	_next_step_index = 0
-	
-	
-func _on_sprite_frame_changed() -> void:
-	if _sprite.animation != WALK_ANIMATION or _step_sounds.is_empty():
-		return
-	_step_player.stream = _step_sounds[_next_step_index]
-	_step_player.play()
-	_next_step_index = (_next_step_index + 1) % _step_sounds.size()
+
+
+func set_battle_step_sounds(step_sounds: Array[AudioStream]) -> void:
+	_battle_step_sounds = step_sounds
 
 
 func start_invincibility() -> void:
@@ -199,8 +201,8 @@ func _update_facing(delta: float) -> void:
 		target_rotation,
 		deg_to_rad(FLIP_SPEED_DEGREES_PER_SECOND) * delta
 	)
-	
-	
+
+
 func _update_animation() -> void:
 	if _is_holding_pose:
 		return
@@ -212,3 +214,13 @@ func _update_animation() -> void:
 	var animation_name := WALK_ANIMATION if is_walking else &"idle"
 	if _sprite.animation != animation_name:
 		_sprite.play(animation_name)
+
+
+func _on_sprite_frame_changed() -> void:
+	var step_sounds := _battle_step_sounds if _is_in_battle else _step_sounds
+	var step_animation := RUN_ANIMATION if _is_in_battle else WALK_ANIMATION
+	if _sprite.animation != step_animation or step_sounds.is_empty():
+		return
+	_step_player.stream = step_sounds[_next_step_index % step_sounds.size()]
+	_step_player.play()
+	_next_step_index += 1

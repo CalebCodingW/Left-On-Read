@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c1kvv5m2lmxh5" path="res://command_menu/command_menu.gd" id="1_rbe84"]
 [ext_resource type="PackedScene" uid="uid://cq17aumgdh38w" path="res://command_menu/command_block.tscn" id="1_xp78k"]
 [ext_resource type="Texture2D" uid="uid://c8354npoy04kk" path="res://command_menu/attack_icon.png" id="3_xyk8k"]
+[ext_resource type="Texture2D" uid="uid://ba0qnq5j5j56" path="res://command_menu/run_icon.png" id="4_x2yvq"]
+[ext_resource type="Texture2D" uid="uid://cmfnri8lqk2mk" path="res://command_menu/block_icon.png" id="5_behoy"]
 
 [node name="CommandMenu" type="Node3D" unique_id=1363264371]
 script = ExtResource("1_rbe84")
@@ -42,8 +44,60 @@ command = 1
 label_text = "FLEE"
 block_color = Color(0.4680791, 0.28659004, 0.47122753, 1)
 
+[node name="Sprite3D" type="Sprite3D" parent="FleeBlock" unique_id=296954342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.473639)
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
+[node name="Sprite3D6" type="Sprite3D" parent="FleeBlock" unique_id=742894580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009036839, 0, -0.45668364)
+flip_h = true
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
+[node name="Sprite3D7" type="Sprite3D" parent="FleeBlock" unique_id=194051204]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4820866, 0, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
+[node name="Sprite3D8" type="Sprite3D" parent="FleeBlock" unique_id=403146482]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.48440272, 0, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
+[node name="Sprite3D9" type="Sprite3D" parent="FleeBlock" unique_id=1088667611]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0022576451, 0.4875927, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("4_x2yvq")
+
 [node name="BlockBlock" parent="." unique_id=419597255 instance=ExtResource("1_xp78k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5944082, 0, 0)
 command = 2
 label_text = "BLOCK"
 block_color = Color(0.2591956, 0.36872458, 0.51175565, 1)
+
+[node name="Sprite3D2" type="Sprite3D" parent="BlockBlock" unique_id=454537700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010948658, 0, 0.473639)
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")
+
+[node name="Sprite3D10" type="Sprite3D" parent="BlockBlock" unique_id=1566519352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0019117594, 0, -0.45668364)
+flip_h = true
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")
+
+[node name="Sprite3D11" type="Sprite3D" parent="BlockBlock" unique_id=1390699495]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.49303508, 0, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")
+
+[node name="Sprite3D12" type="Sprite3D" parent="BlockBlock" unique_id=2132850426]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.47345412, 0, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")
+
+[node name="Sprite3D13" type="Sprite3D" parent="BlockBlock" unique_id=1177379336]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.008690953, 0.4875927, 0.017991424)
+pixel_size = 0.00095
+texture = ExtResource("5_behoy")

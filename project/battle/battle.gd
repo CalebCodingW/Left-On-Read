@@ -26,6 +26,8 @@ func start(player: Player, enemy: Enemy, stage: BattleStage) -> void:
 	_player = player
 	_enemy = enemy
 	_stage = stage
+	_enemy.set_step_sounds(_stage.step_sounds)
+	_player.set_battle_step_sounds(_stage.step_sounds)
 	if not _enemy.attack_landed.is_connected(_hurt_player):
 		_enemy.attack_landed.connect(_hurt_player)
 	_stage.start_music()
@@ -73,6 +75,7 @@ func _get_attack_position() -> Vector3:
 
 
 func _hit_enemy() -> void:
+	_stage.play_hit_sound()
 	_enemy.receive_attack(ATTACK_DAMAGE)
 
 
