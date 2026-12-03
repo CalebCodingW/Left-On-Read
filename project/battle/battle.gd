@@ -5,12 +5,8 @@ signal player_defeated
 signal enemy_defeated
 signal fled
 
-const ATTACK_STANDOFF_DISTANCE := 0.75
-const ATTACK_DAMAGE := 2
-const ENEMY_DAMAGE := 2
-const ENEMY_TURN_DELAY := 1.0
+const ATTACK_DAMAGE := 3
 const BLOCK_DAMAGE_MULTIPLIER := 0.5
-
 
 var _player: Player
 var _enemy: Enemy
@@ -30,6 +26,8 @@ func start(player: Player, enemy: Enemy, stage: BattleStage) -> void:
 	_player = player
 	_enemy = enemy
 	_stage = stage
+	if not _enemy.attack_landed.is_connected(_hurt_player):
+		_enemy.attack_landed.connect(_hurt_player)
 	_begin_player_turn()
 
 
@@ -69,12 +67,12 @@ func _attack() -> void:
 
 
 func _get_attack_position() -> Vector3:
-	return _enemy.global_position + Vector3.LEFT * ATTACK_STANDOFF_DISTANCE
+	return _enemy.global_position + Vector3.LEFT * _enemy.battle_standoff
 
 
 func _hit_enemy() -> void:
-	_enemy.health.take_damage(ATTACK_DAMAGE)
-	
+	_enemy.receive_attack(ATTACK_DAMAGE)
+
 
 func _block() -> void:
 	_is_player_turn = false
@@ -91,8 +89,7 @@ func _start_flee() -> void:
 
 
 func _run_enemy_turn() -> void:
-	await get_tree().create_timer(ENEMY_TURN_DELAY).timeout
-	_player.health.take_damage(_get_incoming_damage())
+	await _enemy.take_turn(_player, _stage)
 	if _player.health.current == 0:
 		_player.start_defeat_pose()
 		player_defeated.emit()
@@ -101,9 +98,16 @@ func _run_enemy_turn() -> void:
 		_is_blocking = false
 		_player.start_battle_pose()
 	_begin_player_turn()
-	
 
-func _get_incoming_damage() -> int:
+
+func _hurt_player(damage: int) -> void:
+	_player.health.take_damage(_get_incoming_damage(damage))
+	_player.flash_hurt()
+	if not _is_blocking:
+		_player.flinch()
+
+
+func _get_incoming_damage(damage: int) -> int:
 	if _is_blocking:
-		return ceili(ENEMY_DAMAGE * BLOCK_DAMAGE_MULTIPLIER)
-	return ENEMY_DAMAGE
+		return ceili(damage * BLOCK_DAMAGE_MULTIPLIER)
+	return damage

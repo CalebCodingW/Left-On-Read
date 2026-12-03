@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bs0ymvgdb8grn" path="res://enemy/minotaur/minotaur_idle_2.png" id="16_8l6e5"]
 [ext_resource type="Texture2D" uid="uid://c517n1c5yn8rx" path="res://enemy/minotaur/minotaur_idle_3.png" id="17_jsq8c"]
 [ext_resource type="PackedScene" uid="uid://bvfnygkwcd2ae" path="res://dialogue_box/dialogue_box.tscn" id="18_7qo8s"]
-[ext_resource type="PackedScene" uid="uid://brisjj30l5gan" path="res://enemy/enemy.tscn" id="20_38igl"]
+[ext_resource type="PackedScene" uid="uid://d0o6den2hhry7" path="res://enemy/minotaur/minotaur.tscn" id="20_jsq8c"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -7227,38 +7227,38 @@ transform = Transform3D(-4.371139e-08, 0.26723838, -0.96363044, 0, 0.96363044, 0
 transform = Transform3D(15.61, 0, 0, 0, 15.61, 0, 0, 0, 15.61, 0, 0.10222709, -24)
 camera = NodePath("../BridgeCamera")
 
-[node name="BossCutscene" type="Node3D" parent="." unique_id=85173804 node_paths=PackedStringArray("boss")]
+[node name="BossCutscene" type="Node3D" parent="." unique_id=1801940071 node_paths=PackedStringArray("boss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35.35141)
 script = ExtResource("14_jsq8c")
-boss = NodePath("../Enemy")
+boss = NodePath("../Minotaur")
 
 [node name="Trigger" type="Area3D" parent="BossCutscene" unique_id=959433298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99833775, -30.160088)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99833775, 5.1913223)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BossCutscene/Trigger" unique_id=1601610999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0079267025, 0.719167, -6.230198)
 shape = SubResource("BoxShape3D_hgo4l")
 
 [node name="CutsceneCamera" type="Camera3D" parent="BossCutscene" unique_id=2146948539]
-transform = Transform3D(0.62251467, 0.18269625, -0.7609846, 0, 0.9723699, 0.23344539, 0.78260815, -0.14532317, 0.60531455, -2.9272256, 2.7697732, -34.138428)
+transform = Transform3D(0.62251467, 0.18269625, -0.7609846, 0, 0.9723699, 0.23344539, 0.78260815, -0.14532317, 0.60531455, -2.9272256, 2.7697732, 1.2129822)
 fov = 56.7
 
 [node name="DiveStart" type="Marker3D" parent="BossCutscene" unique_id=1272344563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.743168, -38.072784)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.743168, -2.7213745)
 
 [node name="LandingSpot" type="Marker3D" parent="BossCutscene" unique_id=1985165920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.012753, -38.072784)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.012753, -2.7213745)
 
 [node name="Minotaur" type="AnimatedSprite3D" parent="BossCutscene" unique_id=392154143]
-transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, 0, 1.9567156, -38.117195)
+transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, 0, 1.9567156, -2.7657852)
 sprite_frames = SubResource("SpriteFrames_oyive")
 animation = &"dive"
 frame_progress = 0.855544
 
 [node name="DialogueBox" parent="BossCutscene" unique_id=1429660644 instance=ExtResource("18_7qo8s")]
 
-[node name="Enemy" parent="." unique_id=1075235436 instance=ExtResource("20_38igl")]
-process_mode = 4
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9460294, -38.09105)
+[node name="Minotaur" parent="." unique_id=1075235436 instance=ExtResource("20_jsq8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9279075, -38.180737)
 visible = false
 
 [node name="Level2Exit" type="StaticBody3D" parent="." unique_id=428304962]

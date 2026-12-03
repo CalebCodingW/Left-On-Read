@@ -29,6 +29,7 @@ func play(player: Player) -> void:
 	_camera.make_current()
 	player.face(false)
 	await _dive()
+	player.start_scared_pose()
 	await get_tree().create_timer(LANDING_HOLD_TIME).timeout
 	_minotaur.play("idle")
 	await get_tree().create_timer(ROAR_PAUSE).timeout

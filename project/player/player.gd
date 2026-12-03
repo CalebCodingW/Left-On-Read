@@ -11,6 +11,7 @@ const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const WALK_SPEED_THRESHOLD := 0.1
 const INVINCIBILITY_TIME := 3.0
 const BLINK_INTERVAL := 0.1
+const FLINCH_TIME := 0.4
 
 var _is_holding_pose := false
 
@@ -97,6 +98,11 @@ func start_defeat_pose() -> void:
 func start_speak_pose() -> void:
 	_is_holding_pose = true
 	_sprite.play("speak")
+	
+
+func start_scared_pose() -> void:
+	_is_holding_pose = true
+	_sprite.play("scared")
 
 
 func release_pose() -> void:
@@ -126,6 +132,18 @@ func attack() -> void:
 		await _sprite.frame_changed
 	attack_hit.emit()
 	await _sprite.animation_finished
+	
+	
+func flinch() -> void:
+	_is_holding_pose = true
+	_sprite.play("hit")
+	await get_tree().create_timer(FLINCH_TIME).timeout
+	if _sprite.animation == &"hit":
+		start_battle_pose()
+
+
+func flash_hurt() -> void:
+	HurtFlash.play(_sprite)
 
 
 func start_invincibility() -> void:

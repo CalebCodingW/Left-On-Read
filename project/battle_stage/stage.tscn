@@ -431,7 +431,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.565783, 0.0013904572, -0.07
 mesh = SubResource("PlaneMesh_oyive")
 
 [node name="CommandMenu" parent="." unique_id=1363264371 instance=ExtResource("2_s1463")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.0708952, 2.1262627, 0)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.55588, 2.1262627, 0)
 
 [node name="StageElements" type="Node3D" parent="." unique_id=494074836]
 

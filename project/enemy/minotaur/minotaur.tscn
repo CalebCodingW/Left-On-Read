@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://d0o6den2hhry7"]
+
+[ext_resource type="Texture2D" uid="uid://c0apei57vkv47" path="res://enemy/minotaur/minotaur_idle_1.png" id="1_68m75"]
+[ext_resource type="Script" uid="uid://d2rwwkoiuqgh4" path="res://enemy/minotaur/minotaur.gd" id="1_agdkc"]
+[ext_resource type="Texture2D" uid="uid://bs0ymvgdb8grn" path="res://enemy/minotaur/minotaur_idle_2.png" id="2_agdkc"]
+[ext_resource type="Texture2D" uid="uid://dii1ytvofxlws" path="res://enemy/minotaur/minotaur_attack_1.png" id="2_nowv6"]
+[ext_resource type="Texture2D" uid="uid://c517n1c5yn8rx" path="res://enemy/minotaur/minotaur_idle_3.png" id="3_jlas3"]
+[ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_n6m7t"]
+[ext_resource type="Texture2D" uid="uid://ct2yai6mrqr0h" path="res://enemy/minotaur/minotaur_attack_2.png" id="3_pgn2o"]
+[ext_resource type="Texture2D" uid="uid://dkvktnmx2gbio" path="res://enemy/minotaur/minotaur_dive.png" id="4_2ehhq"]
+[ext_resource type="Script" uid="uid://c2mn6clnrd3h5" path="res://common/state_machine.gd" id="4_3ijgs"]
+[ext_resource type="Texture2D" uid="uid://ceurjidkuk12d" path="res://enemy/minotaur/minotaur_run_1.png" id="5_8ekxb"]
+[ext_resource type="Script" uid="uid://b14t3ps5kyt1u" path="res://enemy/moving_state.gd" id="5_fceql"]
+[ext_resource type="Texture2D" uid="uid://cfaixicfqvuu4" path="res://enemy/minotaur/minotaur_run_2.png" id="6_ps1mn"]
+[ext_resource type="Script" uid="uid://d16n4dmov8jxw" path="res://enemy/waiting_state.gd" id="6_v30st"]
+[ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="7_jcxr6"]
+[ext_resource type="Texture2D" uid="uid://c3v778ybybrpm" path="res://enemy/minotaur/minotaur_jump.png" id="8_fytl8"]
+[ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_jlunu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_nowv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pgn2o")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2ehhq")
+}],
+"loop": 1,
+"name": &"dive",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("1_68m75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_agdkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jlas3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_fytl8")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8ekxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ps1mn")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 4.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
+size = Vector3(2.886, 3.265, 0.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyive"]
+size = Vector3(1.714, 2, 0.487)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ehhq"]
+size = Vector3(4.9890747, 1, 4.9059544)
+
+[node name="Minotaur" type="CharacterBody3D" unique_id=1075235436]
+script = ExtResource("1_agdkc")
+battle_standoff = 1.25
+
+[node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1864677974]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 1.0230626, 0)
+shaded = true
+alpha_cut = 1
+sprite_frames = SubResource("SpriteFrames_oyive")
+animation = &"attack"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.0017486587, 0.9816995, 0.0018114634)
+shape = SubResource("BoxShape3D_2mvqj")
+
+[node name="TouchArea" type="Area3D" parent="." unique_id=1354755198]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TouchArea" unique_id=1202779265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005470276, 1.000319, 0)
+shape = SubResource("BoxShape3D_oyive")
+
+[node name="Health" type="Node" parent="." unique_id=625281821]
+script = ExtResource("3_n6m7t")
+maximum = 22
+
+[node name="StateMachine" type="Node3D" parent="." unique_id=1510731041 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_3ijgs")
+initial_state = NodePath("Moving")
+
+[node name="Moving" type="Node3D" parent="StateMachine" unique_id=2112515436]
+script = ExtResource("5_fceql")
+
+[node name="Waiting" type="Node3D" parent="StateMachine" unique_id=862443870]
+script = ExtResource("6_v30st")
+
+[node name="InBattle" type="Node3D" parent="StateMachine" unique_id=1639962157]
+script = ExtResource("7_jcxr6")
+
+[node name="Chasing" type="Node3D" parent="StateMachine" unique_id=951087111]
+script = ExtResource("8_jlunu")
+
+[node name="Recovering" type="Node3D" parent="StateMachine" unique_id=239895827]
+script = ExtResource("6_v30st")
+
+[node name="SightArea" type="Area3D" parent="." unique_id=856160047]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SightArea" unique_id=2047928452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025848389, 0.503, 0.041611493)
+shape = SubResource("BoxShape3D_2ehhq")

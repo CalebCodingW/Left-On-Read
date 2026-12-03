@@ -63,7 +63,6 @@ func _load_level(level_scene: PackedScene, spawn_name: StringName) -> void:
 	_current_level.goal_reached.connect(_end_game)
 	_current_level.player_fell.connect(_respawn_player)
 	var boss_cutscene := _current_level.boss_cutscene
-	print("boss cutscene: ", boss_cutscene)
 	if boss_cutscene:
 		boss_cutscene.triggered.connect(_play_boss_cutscene)
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):

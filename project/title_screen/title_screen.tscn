@@ -69,7 +69,7 @@ mesh = SubResource("BoxMesh_oyive")
 [node name="Table" type="Node3D" parent="." unique_id=1277705920]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Table" unique_id=1440968431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0047912598, -0.50375354, -0.0006713867)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0047912598, -0.7901591, -0.0006713867)
 mesh = SubResource("BoxMesh_r5c1i")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Table" unique_id=716418089]

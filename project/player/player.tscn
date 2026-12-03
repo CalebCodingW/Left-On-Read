@@ -17,8 +17,10 @@
 [ext_resource type="Texture2D" uid="uid://bap6r2yfiwq5h" path="res://player/player_defeat.png" id="8_wodsf"]
 [ext_resource type="Texture2D" uid="uid://dxnwsr81pcign" path="res://player/player_blink.png" id="9_32hag"]
 [ext_resource type="Texture2D" uid="uid://bf1vuvdpw46ty" path="res://player/player_fall.png" id="9_c35mf"]
+[ext_resource type="Texture2D" uid="uid://c735x6sed8nxf" path="res://player/player_hit.png" id="10_x7c3f"]
 [ext_resource type="Texture2D" uid="uid://b5u2j6juh24k1" path="res://player/player_jump.png" id="11_c35mf"]
 [ext_resource type="Texture2D" uid="uid://7b7keiwfc6wk" path="res://player/player_speak.png" id="14_tqiix"]
+[ext_resource type="Texture2D" uid="uid://c6iica43wkgmb" path="res://player/player_scared.png" id="16_65viv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
 animations = [{
@@ -78,6 +80,14 @@ animations = [{
 "speed": 1.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_x7c3f")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 1.0
+}, {
+"frames": [{
 "duration": 12.0,
 "texture": ExtResource("3_g6k8r")
 }, {
@@ -109,6 +119,14 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_65viv")
+}],
+"loop": 0,
+"name": &"scared",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -151,7 +169,7 @@ pixel_size = 0.001
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_oyive")
-animation = &"fall"
+animation = &"hit"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=473443194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044047758, 0.47753906, 0.006)
@@ -162,4 +180,4 @@ transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.996
 
 [node name="Health" type="Node" parent="." unique_id=566680274]
 script = ExtResource("5_qjkh3")
-maximum = 10
+maximum = 20

@@ -21,7 +21,7 @@ size = Vector3(4.9890747, 1, 4.9059544)
 [node name="Enemy" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_ofsxj")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=984655672]
+[node name="Sprite" type="Sprite3D" parent="." unique_id=984655672]
 transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0.33894888, 0)
 shaded = true
 alpha_cut = 1
@@ -39,6 +39,7 @@ shape = SubResource("BoxShape3D_oyive")
 
 [node name="Health" type="Node" parent="." unique_id=625281821]
 script = ExtResource("3_ppra6")
+maximum = 5
 
 [node name="StateMachine" type="Node3D" parent="." unique_id=1510731041 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("4_y5vj3")
