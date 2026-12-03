@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="7_jcxr6"]
 [ext_resource type="Texture2D" uid="uid://c3v778ybybrpm" path="res://enemy/minotaur/minotaur_jump.png" id="8_fytl8"]
 [ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_jlunu"]
+[ext_resource type="Texture2D" uid="uid://dgka4hhkuf7ve" path="res://enemy/minotaur/minotaur_roar.png" id="9_0t4a3"]
 [ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="17_fytl8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
@@ -63,6 +64,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("9_0t4a3")
+}],
+"loop": 0,
+"name": &"roar",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("5_8ekxb")
 }, {
 "duration": 1.0,
@@ -92,7 +101,7 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 1.0230626, 0)
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_oyive")
-animation = &"walk"
+animation = &"roar"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.0017486587, 0.9816995, 0.0018114634)

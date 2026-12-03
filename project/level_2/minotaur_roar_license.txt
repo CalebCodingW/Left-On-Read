@@ -1,0 +1,12 @@
+Asset: "Big scary troll sounds" (file: troll-roars.ogg)
+Author: Darsycho
+Source: https://opengameart.org/content/big-scary-troll-sounds
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Used as: The Minotaur's roar in the level 2 boss cutscene (minotaur_roar.wav)
+Changes: Cut the second-to-last roar (about 7.0 to 9.0 seconds) out of
+troll-roars.ogg, added short fades at both ends, and converted it to
+16-bit mono 44.1 kHz WAV.
+
+The author has dedicated this work to the public domain and says credit is
+appreciated. Credit is given here, in the README and on the credits screen.

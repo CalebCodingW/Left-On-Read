@@ -32,6 +32,8 @@
 [ext_resource type="PackedScene" uid="uid://d0o6den2hhry7" path="res://enemy/minotaur/minotaur.tscn" id="20_jsq8c"]
 [ext_resource type="AudioStream" uid="uid://b6s62i40ft5c6" path="res://level_2/by_the_river.ogg" id="22_38igl"]
 [ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="26_n1d7p"]
+[ext_resource type="Texture2D" uid="uid://dgka4hhkuf7ve" path="res://enemy/minotaur/minotaur_roar.png" id="28_2es18"]
+[ext_resource type="AudioStream" uid="uid://c4big4bdti0yb" path="res://level_2/minotaur_roar.wav" id="30_tbmdt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -206,6 +208,14 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_2es18")
+}],
+"loop": 1,
+"name": &"roar",
+"speed": 5.0
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_efmc6"]
@@ -7593,13 +7603,17 @@ transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, 0, 1.9567156, -2.
 shaded = true
 sprite_frames = SubResource("SpriteFrames_oyive")
 animation = &"dive"
-frame_progress = 0.855544
 
 [node name="DialogueBox" parent="BossCutscene" unique_id=1429660644 instance=ExtResource("18_7qo8s")]
 
 [node name="SlamSound" type="AudioStreamPlayer" parent="BossCutscene" unique_id=1753086615]
 stream = ExtResource("26_n1d7p")
+volume_db = 12.772
 bus = &"SFX"
+
+[node name="RoarSound" type="AudioStreamPlayer" parent="BossCutscene" unique_id=876782862]
+stream = ExtResource("30_tbmdt")
+volume_db = 4.557
 
 [node name="Minotaur" parent="." unique_id=1986575324 instance=ExtResource("20_jsq8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9279075, -38.180737)

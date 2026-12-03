@@ -19,6 +19,7 @@ const PLAYER_BATTLE_LINE := "I don't know what's going on...BUT GET OUTTA MY WAY
 @onready var _minotaur: AnimatedSprite3D = $Minotaur
 @onready var _dialogue: DialogueBox = $DialogueBox
 @onready var _slam_sound: AudioStreamPlayer = $SlamSound
+@onready var _roar_sound: AudioStreamPlayer = $RoarSound
 
 
 func _ready() -> void:
@@ -34,7 +35,10 @@ func play(player: Player) -> void:
 	await get_tree().create_timer(LANDING_HOLD_TIME).timeout
 	_minotaur.play("idle")
 	await get_tree().create_timer(ROAR_PAUSE).timeout
+	_minotaur.play("roar")
+	_roar_sound.play()
 	await _dialogue.say(ROAR_LINE)
+	_minotaur.play("idle")
 	player.start_speak_pose()
 	await _dialogue.say(PLAYER_SPEAK_LINE)
 	player.start_battle_pose()
