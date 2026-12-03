@@ -15,6 +15,7 @@ var _is_airborne := false
 var _rest_height := 0.0
 
 @onready var _slam_sound: AudioStreamPlayer = $SlamSound
+@onready var _strike_sound: AudioStreamPlayer = $StrikeSound
 
 
 func _ready() -> void:
@@ -78,5 +79,6 @@ func _slam(player: Player, stage: BattleStage) -> void:
 func _strike(damage: int) -> void:
 	_sprite.play("attack")
 	await _sprite.frame_changed
+	_strike_sound.play()
 	attack_landed.emit(damage)
 	await _sprite.animation_finished

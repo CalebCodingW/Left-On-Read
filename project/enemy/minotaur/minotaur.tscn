@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_jlunu"]
 [ext_resource type="Texture2D" uid="uid://dgka4hhkuf7ve" path="res://enemy/minotaur/minotaur_roar.png" id="9_0t4a3"]
 [ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="17_fytl8"]
+[ext_resource type="AudioStream" uid="uid://ck48e6ct0obod" path="res://common/enemy_hit.wav" id="19_qyy5g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
 animations = [{
@@ -148,4 +149,8 @@ bus = &"SFX"
 [node name="SlamSound" type="AudioStreamPlayer" parent="." unique_id=1663786955]
 stream = ExtResource("17_fytl8")
 volume_db = 3.025
+bus = &"SFX"
+
+[node name="StrikeSound" type="AudioStreamPlayer" parent="." unique_id=1664988531]
+stream = ExtResource("19_qyy5g")
 bus = &"SFX"

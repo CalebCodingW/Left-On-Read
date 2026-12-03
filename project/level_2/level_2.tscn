@@ -34,6 +34,7 @@
 [ext_resource type="AudioStream" uid="uid://b0u04x2x5060" path="res://common/slam_sound.wav" id="26_n1d7p"]
 [ext_resource type="Texture2D" uid="uid://dgka4hhkuf7ve" path="res://enemy/minotaur/minotaur_roar.png" id="28_2es18"]
 [ext_resource type="AudioStream" uid="uid://c4big4bdti0yb" path="res://level_2/minotaur_roar.wav" id="30_tbmdt"]
+[ext_resource type="PackedScene" uid="uid://s2pvwfaf3scb" path="res://common/CinematicBars.tscn" id="32_coo47"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cimb1"]
 size = Vector3(1.9893799, 1, 0.2084961)
@@ -7615,6 +7616,8 @@ bus = &"SFX"
 stream = ExtResource("30_tbmdt")
 volume_db = 6.382
 bus = &"SFX"
+
+[node name="CinematicBars" parent="BossCutscene" unique_id=1596159562 instance=ExtResource("32_coo47")]
 
 [node name="Minotaur" parent="." unique_id=1986575324 instance=ExtResource("20_jsq8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9279075, -38.180737)

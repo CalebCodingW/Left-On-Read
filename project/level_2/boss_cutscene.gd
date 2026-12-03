@@ -13,6 +13,7 @@ const PLAYER_BATTLE_LINE := "I don't know what's going on...BUT GET OUTTA MY WAY
 @export var boss: Enemy
 
 @onready var _trigger: Area3D = $Trigger
+@onready var _bars: CinematicBars = $CinematicBars
 @onready var _camera: Camera3D = $CutsceneCamera
 @onready var _dive_start: Marker3D = $DiveStart
 @onready var _landing_spot: Marker3D = $LandingSpot
@@ -30,6 +31,7 @@ func _ready() -> void:
 func play(player: Player) -> void:
 	_camera.make_current()
 	player.face(false)
+	await _bars.slide_in()
 	await _dive()
 	player.start_scared_pose()
 	await get_tree().create_timer(LANDING_HOLD_TIME).timeout
@@ -45,6 +47,7 @@ func play(player: Player) -> void:
 	player.face(false)
 	await _dialogue.say(PLAYER_BATTLE_LINE)
 	_dialogue.close()
+	await _bars.slide_out()
 	_hand_over_to_boss()
 
 

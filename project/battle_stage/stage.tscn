@@ -14,7 +14,7 @@
 [ext_resource type="Material" uid="uid://dmq5sedi7ipwj" path="res://world/textures/grass_texture.tres" id="9_fa6r1"]
 [ext_resource type="AudioStream" uid="uid://b5e6igbsna8le" path="res://battle_stage/battle_theme.ogg" id="11_hv5e3"]
 [ext_resource type="AudioStream" uid="uid://bxtluwcje0rbx" path="res://battle_stage/block_select.wav" id="12_bb4w7"]
-[ext_resource type="AudioStream" uid="uid://ck48e6ct0obod" path="res://battle_stage/enemy_hit.wav" id="13_e7sfy"]
+[ext_resource type="AudioStream" uid="uid://ck48e6ct0obod" path="res://common/enemy_hit.wav" id="13_e7sfy"]
 [ext_resource type="AudioStream" uid="uid://coqu4ndhr2v8m" path="res://battle_stage/victory_theme.ogg" id="16_r7kek"]
 
 [sub_resource type="Sky" id="Sky_bb4w7"]
