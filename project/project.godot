@@ -24,6 +24,10 @@ buses/default_bus_layout="uid://bwmeatvbqyv1c"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="uid://c6kavn5g0p0bp"
+
 [input]
 
 command_left={

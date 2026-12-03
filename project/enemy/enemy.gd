@@ -6,6 +6,13 @@ signal attack_landed(damage: int)
 
 const FLIP_SPEED_DEGREES_PER_SECOND := 900.0
 const TURN_DELAY := 1.0
+const RUN_SPEED := 5.0
+const ARRIVAL_DISTANCE := 0.05
+const HEADBUTT_IMPACT_TIME := 0.15
+const HEADBUTT_HOLD_TIME := 0.4
+const IDLE_ANIMATION := &"idle"
+const WALK_ANIMATION := &"walk"
+const HEADBUTT_ANIMATION := &"headbutt"
 const IN_BATTLE_STATE := &"InBattle"
 const WAITING_STATE := &"Waiting"
 const CHASING_STATE := &"Chasing"
@@ -22,7 +29,7 @@ var _heading := Vector3.RIGHT
 var _is_facing_right := true
 
 @onready var health: Health = $Health
-@onready var _sprite: SpriteBase3D = $Sprite
+@onready var _sprite: AnimatedSprite3D = $Sprite
 @onready var _touch_area: Area3D = $TouchArea
 @onready var _sight_area: Area3D = $SightArea
 @onready var _state_machine: StateMachine = $StateMachine
@@ -53,25 +60,69 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_update_facing(delta)
+	_update_animation(walk_velocity)
 
 
 func enter_battle() -> void:
 	_state_machine.transition_to(IN_BATTLE_STATE)
 	_heading = Vector3.LEFT
+	_sprite.play(IDLE_ANIMATION)
 
 
 func exit_battle() -> void:
 	_state_machine.transition_to(RECOVERING_STATE)
 
 
-func take_turn(_player: Player, _stage: BattleStage) -> void:
+func take_turn(player: Player, stage: BattleStage) -> void:
 	await get_tree().create_timer(TURN_DELAY).timeout
-	attack_landed.emit(attack_damage)
+	var home := global_position
+	stage.follow(self)
+	await _run_to(_get_position_beside(player, battle_standoff))
+	await _headbutt()
+	await _return_home(home, stage)
 
 
 func receive_attack(damage: int) -> void:
 	health.take_damage(damage)
 	HurtFlash.play(_sprite)
+
+
+func _headbutt() -> void:
+	_sprite.play(HEADBUTT_ANIMATION)
+	await get_tree().create_timer(HEADBUTT_IMPACT_TIME).timeout
+	attack_landed.emit(attack_damage)
+	await get_tree().create_timer(HEADBUTT_HOLD_TIME).timeout
+
+
+func _run_to(destination: Vector3) -> void:
+	var target := Vector3(destination.x, global_position.y, destination.z)
+	_heading = global_position.direction_to(target)
+	_sprite.play(WALK_ANIMATION)
+	while global_position.distance_to(target) > ARRIVAL_DISTANCE:
+		var step := RUN_SPEED * get_physics_process_delta_time()
+		global_position = global_position.move_toward(target, step)
+		await get_tree().physics_frame
+
+
+func _return_home(home: Vector3, stage: BattleStage) -> void:
+	await _run_to(home)
+	stage.stop_following()
+	_heading = Vector3.LEFT
+	_sprite.play(IDLE_ANIMATION)
+
+
+func _get_position_beside(player: Player, standoff: float) -> Vector3:
+	return player.global_position + Vector3.RIGHT * standoff
+
+
+func _is_in_battle() -> bool:
+	return _state_machine.current_state.name == IN_BATTLE_STATE
+
+
+func _update_animation(walk_velocity: Vector3) -> void:
+	if _is_in_battle():
+		return
+	_sprite.play(WALK_ANIMATION if walk_velocity != Vector3.ZERO else IDLE_ANIMATION)
 
 
 func _update_facing(delta: float) -> void:
@@ -89,7 +140,7 @@ func _update_facing(delta: float) -> void:
 
 
 func _on_touch_area_body_entered(body: Node3D) -> void:
-	if _state_machine.current_state.name != IN_BATTLE_STATE and body is Player:
+	if not _is_in_battle() and body is Player:
 		player_touched.emit(self)
 
 

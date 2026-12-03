@@ -128,7 +128,7 @@ func _start_battle(enemy: Enemy) -> void:
 	_player_return_position = _player.global_position
 	_enemy_return_position = enemy.global_position
 
-	_current_level.set_music_paused(true)
+	_current_level.set_audio_paused(true)
 	_player.enter_battle()
 	enemy.enter_battle()
 	await _battle_transition.cover()
@@ -171,5 +171,5 @@ func _return_to_overworld() -> void:
 	_battle_hud.close()
 	_player.global_position = _player_return_position
 	_player.exit_battle()
-	_current_level.set_music_paused(false)
+	_current_level.set_audio_paused(false)
 	_is_in_battle = false

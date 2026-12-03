@@ -9,7 +9,6 @@ signal step_sounds_changed(step_sounds: Array[AudioStream])
 @export var intro_cutscene: IntroCutscene
 @export var boss_cutscene: BossCutscene
 @export var default_step_sounds: Array[AudioStream] = []
-@export var music: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -34,9 +33,11 @@ func get_spawn_position(spawn_name: StringName) -> Vector3:
 	return spawn_point.global_position
 
 
-func set_music_paused(is_paused: bool) -> void:
-	if music:
-		music.stream_paused = is_paused
+func set_audio_paused(is_paused: bool) -> void:
+	for audio_player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", true, false):
+		audio_player.stream_paused = is_paused
+	for audio_player: AudioStreamPlayer3D in find_children("*", "AudioStreamPlayer3D", true, false):
+		audio_player.stream_paused = is_paused
 
 
 func _restore_default_step_sounds() -> void:

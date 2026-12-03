@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cd8av7q08bygk"]
+
+[ext_resource type="Texture2D" uid="uid://c3b4ocane0cfx" path="res://world/textures/torch_texture.png" id="1_jhxsf"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_jhxsf")

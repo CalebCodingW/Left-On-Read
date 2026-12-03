@@ -17,7 +17,7 @@ height = 0.044067383
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oyive"]
 height = 0.044677734
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8yy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0l81p"]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
@@ -26,7 +26,7 @@ shading_mode = 0
 albedo_color = Color(0.13227957, 0.12952861, 0.12207321, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_r5c1i"]
-material = SubResource("StandardMaterial3D_qr8yy")
+material = SubResource("StandardMaterial3D_0l81p")
 top_radius = 0.0
 bottom_radius = 0.848
 height = 3.5546875
@@ -77,6 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 90
 text = "GAME OVER"
+horizontal_alignment = 1
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=1573662434]
 
@@ -96,3 +97,4 @@ theme_override_font_sizes/font_size = 21
 text = "Return to Menu"
 
 [node name="ScreenFade" parent="." unique_id=1579297314 instance=ExtResource("2_qmd8w")]
+visible = false

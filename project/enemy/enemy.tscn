@@ -1,13 +1,46 @@
 [gd_scene format=3 uid="uid://brisjj30l5gan"]
 
 [ext_resource type="Script" uid="uid://b143ko3waf1im" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="Texture2D" uid="uid://bshxcg3nfm1jx" path="res://enemy/enemy_scribble_headbutt.png" id="2_o3pv7"]
 [ext_resource type="Texture2D" uid="uid://5mf821ju1ew0" path="res://enemy/enemy_scribble.png" id="2_ppra6"]
+[ext_resource type="Texture2D" uid="uid://bh5fovircffyh" path="res://enemy/enemy_sribble_left.png" id="3_78jik"]
 [ext_resource type="Script" uid="uid://b3tndbeufycf8" path="res://common/health.gd" id="3_ppra6"]
 [ext_resource type="Script" uid="uid://b14t3ps5kyt1u" path="res://enemy/moving_state.gd" id="4_1wwld"]
+[ext_resource type="Texture2D" uid="uid://cbpqt1agm34qw" path="res://enemy/enemy_scribble_right.png" id="4_o3pv7"]
 [ext_resource type="Script" uid="uid://c2mn6clnrd3h5" path="res://common/state_machine.gd" id="4_y5vj3"]
 [ext_resource type="Script" uid="uid://d16n4dmov8jxw" path="res://enemy/waiting_state.gd" id="5_y5vj3"]
 [ext_resource type="Script" uid="uid://fjw7pe8nad57" path="res://enemy/enemy_state.gd" id="6_5ffra"]
 [ext_resource type="Script" uid="uid://b4yqkgwhkfd4f" path="res://enemy/chasing_state.gd" id="8_5ffra"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oyive"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o3pv7")
+}],
+"loop": 1,
+"name": &"headbutt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ppra6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_78jik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o3pv7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 2.0
+}]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2mvqj"]
 size = Vector3(0.9410095, 1, 0.17045593)
@@ -21,11 +54,12 @@ size = Vector3(4.9890747, 1, 4.9059544)
 [node name="Enemy" type="CharacterBody3D" unique_id=1075235436]
 script = ExtResource("1_ofsxj")
 
-[node name="Sprite" type="Sprite3D" parent="." unique_id=984655672]
+[node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=786508484]
 transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0.33894888, 0)
 shaded = true
 alpha_cut = 1
-texture = ExtResource("2_ppra6")
+sprite_frames = SubResource("SpriteFrames_oyive")
+animation = &"walk"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.0017486587, 0.3, 0.0018114634)

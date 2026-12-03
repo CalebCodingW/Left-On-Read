@@ -19,8 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://dkvktnmx2gbio" path="res://enemy/minotaur/minotaur_dive.png" id="14_0s0te"]
 [ext_resource type="AudioStream" uid="uid://bxphidmoimqp2" path="res://level_2/bridge_step_1.wav" id="14_enmhl"]
 [ext_resource type="Script" uid="uid://djh1lg3j3f18i" path="res://level_2/boss_cutscene.gd" id="14_jsq8c"]
+[ext_resource type="Material" uid="uid://bqxeij1paau2c" path="res://world/textures/rope.tres" id="14_ngd4m"]
 [ext_resource type="Texture2D" uid="uid://c0apei57vkv47" path="res://enemy/minotaur/minotaur_idle_1.png" id="15_7qo8s"]
 [ext_resource type="AudioStream" uid="uid://bbwod23u0ne0g" path="res://level_2/bridge_step_2.wav" id="15_bti32"]
+[ext_resource type="Material" uid="uid://cd8av7q08bygk" path="res://world/textures/torch.tres" id="15_n1d7p"]
 [ext_resource type="Texture2D" uid="uid://bs0ymvgdb8grn" path="res://enemy/minotaur/minotaur_idle_2.png" id="16_8l6e5"]
 [ext_resource type="Texture2D" uid="uid://c517n1c5yn8rx" path="res://enemy/minotaur/minotaur_idle_3.png" id="17_jsq8c"]
 [ext_resource type="PackedScene" uid="uid://bvfnygkwcd2ae" path="res://dialogue_box/dialogue_box.tscn" id="18_7qo8s"]
@@ -139,9 +141,16 @@ material = ExtResource("5_tktbf")
 height = 3.1157227
 
 [sub_resource type="QuadMesh" id="QuadMesh_5nlmj"]
+material = ExtResource("14_ngd4m")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r5c1i"]
 size = Vector3(32.317383, 1, 0.17138672)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fuhuk"]
+material = ExtResource("15_n1d7p")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0khtc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bwoxe"]
 size = Vector3(3.005, 1, 31.615)
@@ -7239,6 +7248,14 @@ mesh = SubResource("QuadMesh_5nlmj")
 transform = Transform3D(-32.4, 0, 1.509958e-07, 0, 0.15, 0, -4.8922643e-06, 0, -1, 0, 0, -0.0635854)
 mesh = SubResource("QuadMesh_5nlmj")
 
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bridge/BridgeRopesLeft" unique_id=1000747122]
+transform = Transform3D(32.5, 0, 0, 0, -0.15, 0, 0, 0, 1, 0, -0.79087985, 0.05140972)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bridge/BridgeRopesLeft" unique_id=1385044447]
+transform = Transform3D(-32.4, 0, 1.5099579e-07, 0, 0.15, 0, -4.8922648e-06, 0, -1, 0, -0.79087985, -0.012175679)
+mesh = SubResource("QuadMesh_5nlmj")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgeRopesLeft" unique_id=257615164]
 transform = Transform3D(0.99999905, 0, 0, 0, 0.99999976, 0, -1.0345502e-11, 0, 1, 0.20263672, 0, 0.00024414063)
 shape = SubResource("BoxShape3D_r5c1i")
@@ -7254,9 +7271,221 @@ mesh = SubResource("QuadMesh_5nlmj")
 transform = Transform3D(-32.4, 0, 1.509958e-07, 0, 0.15, 0, -4.8922643e-06, 0, -1, 0, 0, -0.0635854)
 mesh = SubResource("QuadMesh_5nlmj")
 
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bridge/BridgeRopesRight" unique_id=487558181]
+transform = Transform3D(32.4, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, -0.81450665, -0.08425486)
+mesh = SubResource("QuadMesh_5nlmj")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bridge/BridgeRopesRight" unique_id=1095964931]
+transform = Transform3D(-32.4, 0, 1.5099579e-07, 0, 0.15, 0, -4.8922648e-06, 0, -1, 0, -0.81450665, -0.14784026)
+mesh = SubResource("QuadMesh_5nlmj")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgeRopesRight" unique_id=1929895519]
 transform = Transform3D(0.99999905, 0, 0, 0, 0.99999976, 0, -1.0345502e-11, 0, 1, 0, 0, 0.00024414063)
 shape = SubResource("BoxShape3D_r5c1i")
+
+[node name="BridgeTorches" type="StaticBody3D" parent="Bridge" unique_id=676093663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.839457)
+
+[node name="Torch1" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1339098375]
+transform = Transform3D(-0.96363044, 0, 0.26723844, 0, 1, 0, -0.26723844, 0, -0.96363044, -1.5598156, 2.5504649, 16.218948)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch1" unique_id=365140012]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch2" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=778374972]
+transform = Transform3D(-0.9868557, 0, -0.1616039, 0, 1, 0, 0.1616039, 0, -0.9868557, 1.5373286, 2.5504649, 16.185013)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch2" unique_id=1010141519]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch3" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1119101065]
+transform = Transform3D(0.9999619, 0, -0.008726535, 0, 1, 0, 0.008726535, 0, 0.9999619, -1.5598156, 2.5504649, -16.294367)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch3" unique_id=1787154014]
+transform = Transform3D(0.9999619, 0, 0.008726535, 0, 1, 0, -0.008726535, 0, 0.9999619, 0.008961201, -0.044970274, 0.06748581)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch4" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=482571167]
+transform = Transform3D(0.9999619, 0, -0.008726535, 0, 1, 0, 0.008726535, 0, 0.9999619, 1.5373286, 2.5504649, -16.328302)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch4" unique_id=955841071]
+transform = Transform3D(0.9999619, 0, 0.008726535, 0, 1, 0, -0.008726535, 0, 0.9999619, 0.008201957, -0.044970274, 0.040164948)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch5" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1646855504]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5598156, 1.9694159, -0.018154144)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch5" unique_id=738489378]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch6" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=396448972]
+transform = Transform3D(0.012217229, 0, 0.9999254, 0, 1, 0, -0.9999254, 0, 0.012217229, 1.5373286, 1.9787686, -0.05208969)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch6" unique_id=757797537]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch7" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=669943771]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5598156, 1.9694159, -13.067923)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch7" unique_id=1467956996]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch8" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1585371617]
+transform = Transform3D(0.012217229, 0, 0.9999254, 0, 1, 0, -0.9999254, 0, 0.012217229, 1.5373286, 1.9787686, -13.101858)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch8" unique_id=408500920]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch9" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1504383649]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5598156, 1.9694159, 12.485497)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch9" unique_id=892692259]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch10" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=2109532896]
+transform = Transform3D(0.012217229, 0, 0.9999254, 0, 1, 0, -0.9999254, 0, 0.012217229, 1.5373286, 1.9787686, 12.451562)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch10" unique_id=1151104544]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch11" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1961700296]
+transform = Transform3D(-4.377216e-08, 0, 1, 0, 1, 0, -1, 0, -4.377216e-08, -1.559816, 1.9694159, 7.079279)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch11" unique_id=1393444983]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch12" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=622910329]
+transform = Transform3D(0.012217229, 0, 0.9999254, 0, 1, 0, -0.9999254, 0, 0.012217229, 1.5373286, 1.9787686, 7.0453434)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch12" unique_id=1063554506]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="Torch13" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1553266091]
+transform = Transform3D(-4.377216e-08, 0, 1, 0, 1, 0, -1, 0, -4.377216e-08, -1.559816, 1.9694159, -5.946249)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch13" unique_id=1948782927]
+transform = Transform3D(-0.96363044, 0, -0.26723844, 0, 1, 0, 0.26723844, 0, -0.96363044, -0.019422054, -0.044970274, -0.038705826)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 7.238
+omni_range = 2.809
+omni_attenuation = 1.198
+omni_shadow_mode = 0
+
+[node name="Torch14" type="MeshInstance3D" parent="Bridge/BridgeTorches" unique_id=1035219982]
+transform = Transform3D(0.012217229, 0, 0.9999254, 0, 1, 0, -0.9999254, 0, 0.012217229, 1.5373286, 1.9787686, -5.9801846)
+mesh = SubResource("QuadMesh_fuhuk")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Bridge/BridgeTorches/Torch14" unique_id=1893600025]
+transform = Transform3D(-0.9868557, 0, 0.1616039, 0, 1, 0, -0.1616039, 0, -0.9868557, 0.004602194, -0.044970274, -0.07668781)
+light_volumetric_fog_energy = 0.63
+shadow_enabled = true
+shadow_opacity = 0.78
+shadow_blur = 7.634
+omni_range = 2.809
+omni_attenuation = 0.815
+omni_shadow_mode = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/BridgeTorches" unique_id=1133777949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.53186655, 0)
+visible = false
+shape = SubResource("BoxShape3D_0khtc")
 
 [node name="BridgeSounds" type="Area3D" parent="." unique_id=344809733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27176905, -23.914078)
@@ -7299,6 +7528,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.012753, -2.7213745)
 
 [node name="Minotaur" type="AnimatedSprite3D" parent="BossCutscene" unique_id=392154143]
 transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, 0, 1.9567156, -2.7657852)
+shaded = true
 sprite_frames = SubResource("SpriteFrames_oyive")
 animation = &"dive"
 frame_progress = 0.855544
@@ -7498,6 +7728,68 @@ transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2
 mesh = SubResource("QuadMesh_q0u48")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree6" unique_id=847650712]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree7" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=514651296]
+transform = Transform3D(2.595, 0, 0, 0, 2.595, 0, 0, 0, 2.595, -2.588264, 1.8488256, -46.343227)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=281859731]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=7755919]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=731603387]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=1387956398]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=1881059980]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=1023289607]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree7" unique_id=1522144805]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
+shape = SubResource("CylinderShape3D_cjp30")
+
+[node name="Tree8" type="StaticBody3D" parent="Level2Exit/ExitTrees" unique_id=1215879423]
+transform = Transform3D(2.595, 0, 0, 0, 2.595, 0, 0, 0, 2.595, 2.3599956, 2.223661, -46.343227)
+
+[node name="TreeBaseFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=633182409]
+transform = Transform3D(0.29, 0, 0, 0, 1.825, 0, 0, 0, 1, -0.02082491, 0.017938972, 0.19213796)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseRight" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=524477186]
+transform = Transform3D(0.23609349, 0, 0.58070296, 0, 1.825, 0, -0.16840385, 0, 0.8141155, 0.23804116, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeBaseLeft" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=250645958]
+transform = Transform3D(0.23755409, 0, -0.57357645, 0, 1.825, 0, 0.16633716, 0, 0.81915206, -0.28082418, 0.017938972, 0.106369734)
+mesh = SubResource("QuadMesh_r8tqj")
+
+[node name="TreeLeafFront" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=1547304447]
+transform = Transform3D(1.8082772, 0, 0.07895109, 0, 1.81, 0, -0.07895109, 0, 1.8082772, 0.012316704, 0.88389575, 0.24328351)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafMid" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=429483864]
+transform = Transform3D(0.6326931, 1.6922144, -0.11049782, 1.6953765, -0.6338754, 0, -0.038697153, -0.103500225, -1.8066239, -0.0062921047, 0.7719389, 0.09213805)
+mesh = SubResource("QuadMesh_n3u2w")
+
+[node name="TreeLeafBack" type="MeshInstance3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=854815513]
+transform = Transform3D(2.7245924, 0, 0.20960954, 0, 2.405, 0, -0.23837093, 0, 2.3958483, 0.1387825, 1.074457, 0.0027692318)
+mesh = SubResource("QuadMesh_q0u48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Exit/ExitTrees/Tree8" unique_id=1537252317]
 transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, -0.004048109, -0.044187784, 0.013921022)
 shape = SubResource("CylinderShape3D_cjp30")
 

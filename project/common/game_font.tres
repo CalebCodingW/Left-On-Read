@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c6kavn5g0p0bp"]
+
+[ext_resource type="FontFile" uid="uid://5y06nif3kcra" path="res://common/fonts/Fredoka_Condensed-Medium.ttf" id="1_86lw4"]
+
+[resource]
+default_font = ExtResource("1_86lw4")
+default_font_size = 24

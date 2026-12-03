@@ -68,7 +68,7 @@ animations = [{
 "texture": ExtResource("6_ps1mn")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"walk",
 "speed": 4.0
 }]
 
@@ -90,7 +90,7 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 1.0230626, 0)
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_oyive")
-animation = &"attack"
+animation = &"walk"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153129287]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.0017486587, 0.9816995, 0.0018114634)

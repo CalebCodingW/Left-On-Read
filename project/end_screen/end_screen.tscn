@@ -23,6 +23,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
 text = "To be continued..."
+horizontal_alignment = 1
 
 [node name="MenuButton" type="Button" parent="." unique_id=866581906]
 custom_minimum_size = Vector2(300, 45)
